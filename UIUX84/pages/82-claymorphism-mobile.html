@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>82 黏土拟态（移动端） · 风格演示</title>
+<meta name="description" content="多层阴影栈、渐变糖果按钮、饱满圆角与弹簧挤压交互的黏土拟态移动端风格演示">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F1FA; --card-bg:rgba(255,255,255,.7); --text:#332F3A; --muted:#635F69;
+  --accent:#7C3AED; --accent2:#DB2777; --success:#10B981; --warning:#F59E0B;
+  --radius-outer:50px; --radius-card:32px; --radius-inner:24px; --radius-button:20px;
+  --clay:12px 12px 28px rgba(160,150,180,.28),-8px -8px 20px rgba(255,255,255,.95),inset 2px 2px 6px rgba(255,255,255,.85),inset -4px -6px 12px rgba(124,58,237,.06);
+  --clay-sm:8px 8px 18px rgba(160,150,180,.25),-6px -6px 14px rgba(255,255,255,.9),inset 1px 2px 4px rgba(255,255,255,.8);
+  --grad-btn:linear-gradient(180deg,#A78BFA 0%,#7C3AED 42%,#7C3AED 100%);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --font-heading:"Nunito",sans-serif; --font-body:"DM Sans",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:linear-gradient(160deg,#EAE4F6,#F6EDF3 55%,#E9E7F8);color:var(--text);font-size:16px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid rgba(124,58,237,.65);outline-offset:3px;border-radius:8px}
+.stage{min-height:100vh;display:flex;justify-content:center;padding:30px 12px 60px}
+.phone{position:relative;width:100%;max-width:430px;background:var(--bg);border:6px solid #FFFFFF;border-radius:var(--radius-outer);box-shadow:24px 24px 60px rgba(140,125,170,.35),-14px -14px 34px rgba(255,255,255,.8);overflow:hidden;overflow:clip}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 6px;font-weight:700;font-size:13.5px;color:var(--text)}
+.statusbar .sicons{display:flex;gap:6px;align-items:center}
+/* 导航 */
+header.nav{position:sticky;top:0;z-index:9;background:rgba(244,241,250,.75);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:10px 18px 12px}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-heading);font-weight:900;font-size:18px}
+.brand .logo{width:38px;height:38px;border-radius:14px;background:var(--grad-btn);color:#fff;display:grid;place-items:center;box-shadow:var(--clay-sm)}
+.nav-links{display:flex;gap:6px;margin-top:10px}
+.nav-links a{flex:1;text-align:center;font-weight:700;font-size:13.5px;color:var(--muted);padding:10px 4px;min-height:42px;border-radius:14px;transition:transform .3s var(--spring),background .2s,color .2s}
+.nav-links a:hover{color:var(--accent);background:rgba(255,255,255,.8)}
+.nav-links a[aria-current]{color:#fff;background:var(--grad-btn);box-shadow:var(--clay-sm)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:14px 26px;border-radius:var(--radius-button);font-family:var(--font-heading);font-weight:900;font-size:16px;border:none;cursor:pointer;transition:transform .35s var(--spring),box-shadow .3s,filter .2s}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:0 14px 26px rgba(124,58,237,.35),inset 0 3px 6px rgba(255,255,255,.45),inset 0 -6px 10px rgba(0,0,0,.15)}
+.btn-primary:hover{filter:saturate(1.15);transform:translateY(-2px)}
+.btn-primary:active{transform:scale(.92)}
+.btn-secondary{background:#fff;color:var(--accent);box-shadow:var(--clay-sm)}
+.btn-secondary:hover{transform:translateY(-2px)}
+.btn-secondary:active{transform:scale(.92)}
+.btn-ghost{background:transparent;color:var(--accent);box-shadow:none}
+.btn-ghost:hover{background:rgba(124,58,237,.1)}
+.btn-ghost:active{transform:scale(.92)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;filter:grayscale(.5)}
+.btn-sm{min-height:46px;padding:10px 18px;font-size:14px;border-radius:16px}
+/* 漂浮软糖泡泡 */
+.blob{position:absolute;border-radius:50%;pointer-events:none;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(20px,-20px) scale(1.06)}}
+/* Hero */
+.hero{position:relative;padding:30px 20px 26px;overflow:hidden}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;color:var(--accent);background:rgba(124,58,237,.12);border-radius:999px;padding:8px 16px}
+.hero h1{font-family:var(--font-heading);font-weight:900;font-size:38px;line-height:1.18;margin:14px 0 10px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{color:var(--muted);font-size:16px;max-width:32ch}
+.hero-actions{display:flex;gap:12px;margin:20px 0 24px;flex-wrap:wrap}
+.card{background:var(--card-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1.5px solid rgba(255,255,255,.9);border-radius:var(--radius-card);box-shadow:var(--clay);padding:22px}
+.mascot-card{position:relative;display:flex;align-items:center;gap:16px}
+.mascot{width:78px;height:78px;flex:none;border-radius:28px;background:linear-gradient(180deg,#F9A8D4,#DB2777);box-shadow:var(--clay-sm);display:grid;place-items:center;color:#fff}
+.mascot-card h3{font-family:var(--font-heading);font-weight:900;font-size:19px}
+.mascot-card p{color:var(--muted);font-size:14.5px}
+.progress{height:16px;border-radius:999px;background:#E6E0F2;box-shadow:inset 3px 3px 6px rgba(160,150,180,.35),inset -2px -2px 4px rgba(255,255,255,.9);margin-top:10px;overflow:hidden}
+.progress i{display:block;height:100%;width:68%;border-radius:999px;background:linear-gradient(90deg,#A78BFA,#7C3AED)}
+/* 信息条 */
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:20px}
+.chip{font-weight:700;font-size:12.5px;color:var(--text);background:#fff;border-radius:999px;padding:9px 15px;box-shadow:var(--clay-sm)}
+.chip b{color:var(--accent2)}
+/* 区块通用 */
+section{padding:26px 20px}
+h2{font-family:var(--font-heading);font-weight:900;font-size:26px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Bento 特性卡片 */
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bento .span2{grid-column:1/-1}
+.fcard{transition:transform .35s var(--spring)}
+.fcard:hover{transform:translateY(-4px)}
+.fcard:active{transform:scale(.96)}
+.fcard .ic{width:52px;height:52px;border-radius:var(--radius-inner);display:grid;place-items:center;color:#fff;margin-bottom:12px;box-shadow:var(--clay-sm)}
+.ic.violet{background:linear-gradient(180deg,#A78BFA,#7C3AED)}.ic.pink{background:linear-gradient(180deg,#F9A8D4,#DB2777)}.ic.mint{background:linear-gradient(180deg,#6EE7B7,#10B981)}
+.fcard h3{font-family:var(--font-heading);font-weight:900;font-size:18px;margin-bottom:6px}
+.fcard p{color:var(--muted);font-size:14px}
+/* 控件 */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.switch-line{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--card-bg);border:1.5px solid rgba(255,255,255,.9);border-radius:var(--radius-inner);box-shadow:var(--clay-sm)}
+.switch{appearance:none;-webkit-appearance:none;width:58px;height:34px;border-radius:999px;background:#E2DBEF;box-shadow:inset 3px 3px 6px rgba(160,150,180,.4),inset -2px -2px 4px rgba(255,255,255,.9);position:relative;cursor:pointer;transition:background .3s;flex:none}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:3px 3px 8px rgba(160,150,180,.5);transition:transform .35s var(--spring)}
+.switch:checked{background:var(--grad-btn)}
+.switch:checked::after{transform:translateX(24px)}
+.badge{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:9px 15px;border-radius:999px;box-shadow:var(--clay-sm)}
+.badge.pink{background:linear-gradient(180deg,#F472B6,#DB2777);color:#fff}
+.badge.mint{background:#DDF5EC;color:#065F46}
+.badge.amber{background:#FDEFD7;color:#92400E}
+/* 表单 */
+form .field{margin-bottom:16px}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:8px}
+input[type=text],input[type=email],textarea{width:100%;min-height:54px;background:rgba(255,255,255,.85);border:2px solid transparent;border-radius:18px;box-shadow:inset 3px 3px 8px rgba(160,150,180,.28),inset -2px -2px 6px rgba(255,255,255,.9);color:var(--text);font-family:var(--font-body);font-size:15.5px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:96px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#8B8494}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(124,58,237,.18),inset 2px 2px 6px rgba(160,150,180,.2)}
+/* 配色板 */
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.swatch{background:#fff;border-radius:20px;box-shadow:var(--clay-sm);overflow:hidden}
+.swatch .c{height:54px}
+.swatch figcaption{font-size:11px;font-weight:700;color:var(--muted);padding:8px;line-height:1.4}
+/* 字体级阶 */
+.type-row{background:var(--card-bg);border:1.5px solid rgba(255,255,255,.9);border-radius:var(--radius-inner);box-shadow:var(--clay-sm);padding:16px 18px;margin-bottom:12px}
+.type-row .meta{font-size:11.5px;font-weight:700;color:var(--accent);display:block;margin-bottom:4px}
+.t-display{font-family:var(--font-heading);font-weight:900;font-size:40px;line-height:1.1}
+.t-h{font-family:var(--font-heading);font-weight:900;font-size:26px}
+.t-body{font-size:16px;color:var(--muted)}
+.t-label{font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--accent2)}
+/* 页脚 + Tab */
+footer{padding:26px 20px 18px;color:var(--muted);font-size:13.5px}
+footer .fcardt{background:var(--card-bg);border:1.5px solid rgba(255,255,255,.9);border-radius:var(--radius-card);box-shadow:var(--clay);padding:20px}
+footer .flinks{display:flex;gap:18px;margin:10px 0 12px}
+footer .flinks a{font-weight:700;padding:6px 0;min-height:32px}
+footer .flinks a:hover{color:var(--accent)}
+footer .gen{font-size:11.5px;color:#8B8494;margin-top:8px}
+.tabbar{position:sticky;bottom:0;z-index:9;padding:10px 14px 8px;background:rgba(244,241,250,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabs{display:flex;background:#fff;border-radius:26px;box-shadow:var(--clay-sm);padding:8px}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:52px;font-size:11px;font-weight:700;color:var(--muted);border-radius:18px;transition:transform .35s var(--spring)}
+.tabs a:active{transform:scale(.9)}
+.tabs a[aria-current]{color:#fff;background:var(--grad-btn);box-shadow:0 8px 16px rgba(124,58,237,.35)}
+.home-indicator{width:130px;height:5px;border-radius:3px;background:rgba(99,95,105,.35);margin:8px auto 4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="sicons">
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M1.5 10.5v-2M5.5 10.5v-4M9.5 10.5v-6M13.5 10.5v-8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 4.5a9 9 0 0 1 12 0M4.5 7a5.5 5.5 0 0 1 7 0M7 9.5a2 2 0 0 1 2 0"/></svg>
+    <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1.5" width="17" height="9" rx="3"/><rect x="3" y="3.5" width="9" height="5" rx="1.5" fill="currentColor" stroke="none"/><path d="M20 4.5v3"/></svg>
+  </span></div>
+
+  <header class="nav">
+    <div class="nav-top">
+      <a class="brand" href="#"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 0 8 2.8 8 6.5S16.5 16 12 16c-.8 0-1.6-.1-2.3-.3L6 18v-3.4c-1.8-1.2-3-3-3-5.1C3 5.8 7.5 3 12 3z"/><circle cx="9" cy="9.5" r="1"/><circle cx="15" cy="9.5" r="1"/></svg></span>黏土星球</a>
+      <button class="btn btn-primary btn-sm" type="button">领取徽章</button>
+    </div>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features" aria-current="page">乐园</a><a href="#controls">任务</a><a href="#form">创作</a><a href="#palette">商店</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-t">
+      <span class="blob" style="width:150px;height:150px;right:-40px;top:10px;background:radial-gradient(circle at 32% 28%,#F9A8D4,#DB2777);opacity:.35" aria-hidden="true"></span>
+      <span class="blob" style="width:110px;height:110px;left:-34px;bottom:60px;background:radial-gradient(circle at 32% 28%,#C4B5FD,#7C3AED);opacity:.3;animation-duration:11s" aria-hidden="true"></span>
+      <span class="eyebrow">软软的 · 可以捏的界面</span>
+      <h1 id="hero-t">像捏黏土一样<br><em>把应用捏进手心</em></h1>
+      <p>饱满圆角、多层阴影栈与果冻色渐变，让每一次按压都带着弹簧回弹的软糯手感。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button">开始捏一捏</button>
+        <button class="btn btn-secondary" type="button">看看示例</button>
+      </div>
+      <div class="card mascot-card">
+        <span class="mascot" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="9" cy="10.5" r="1"/><circle cx="15" cy="10.5" r="1"/><path d="M8.5 14.5c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/></svg></span>
+        <div style="flex:1">
+          <h3>今日软糖任务</h3>
+          <p>再完成 2 个练习，捏出你的第 8 枚黏土徽章</p>
+          <div class="progress" role="img" aria-label="进度 68%"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="info-t" style="padding:0">
+      <h2 id="info-t" class="sr-only">风格信息</h2>
+      <div class="chips">
+        <span class="chip">类别 <b>Mobile 移动端</b></span>
+        <span class="chip">年代 <b>消费 / 教育</b></span>
+        <span class="chip">复杂度 <b>高</b></span>
+        <span class="chip">最适合 <b>儿童教育 · 青少年社交 · 游戏化</b></span>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="feat-t">
+      <h2 id="feat-t">风格特性</h2>
+      <p class="sub">Bento 网格：主卡通栏，双列小卡。</p>
+      <div class="bento">
+        <article class="card fcard span2">
+          <span class="ic violet"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 4.9L19 9l-4 3.5 1.2 5.3L12 15l-4.2 2.8L9 12.5 5 9l4.8-1.1L12 3z"/></svg></span>
+          <h3>多层阴影栈 = 黏土厚度</h3>
+          <p>外投影 12px + 高光 -8px + 双内阴影同时叠加，卡片像从画布里鼓出来的软陶。</p>
+        </article>
+        <article class="card fcard">
+          <span class="ic pink"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/><path d="M13 4l7 7-8.5 8.5H7V15L13 4z" transform="translate(0 -1) scale(.9)"/></svg></span>
+          <h3>果冻渐变按钮</h3>
+          <p>#A78BFA→#7C3AED 顶部高光，按下挤压到 0.92。</p>
+        </article>
+        <article class="card fcard">
+          <span class="ic mint"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.4 2.4 4.6-5"/></svg></span>
+          <h3>玻璃黏土混合卡</h3>
+          <p>70% 白 + 背景模糊，泡泡在卡片后缓缓漂移。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls" aria-labelledby="ctrl-t">
+      <h2 id="ctrl-t">按钮与控件</h2>
+      <p class="sub">悬停上浮，按压弹簧挤压，禁用变灰变扁。</p>
+      <div class="ctrl-row">
+        <button class="btn btn-primary" type="button">主按钮 · 捏它</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="badge pink">新徽章 +1</span>
+        <span class="badge mint">已完成</span>
+        <span class="badge amber">连击 ×7</span>
+      </div>
+      <div class="switch-line">
+        <input type="checkbox" id="squish" class="switch" checked>
+        <label for="squish" style="margin:0;font-weight:700">按压时播放软糖音效</label>
+      </div>
+    </section>
+
+    <section id="form" aria-labelledby="form-t">
+      <h2 id="form-t">创作提交</h2>
+      <p class="sub">凹陷的输入槽，聚焦时点亮紫罗兰描边。</p>
+      <form>
+        <div class="field">
+          <label for="nick">小画家昵称</label>
+          <input type="text" id="nick" name="nick" placeholder="例如：捏泥小能手">
+        </div>
+        <div class="field">
+          <label for="mail">家长邮箱</label>
+          <input type="email" id="mail" name="mail" placeholder="parent@example.com">
+        </div>
+        <div class="field">
+          <label for="story">作品小故事</label>
+          <textarea id="story" name="story" placeholder="讲讲这团黏土变成了什么……"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>提交作品
+        </button>
+      </form>
+    </section>
+
+    <section id="palette" aria-labelledby="pal-t">
+      <h2 id="pal-t">配色板</h2>
+      <p class="sub">薰衣草白画布上的果冻色。</p>
+      <div class="palette">
+        <figure class="swatch"><div class="c" style="background:#7C3AED"></div><figcaption>鲜紫罗兰<br>#7C3AED</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#DB2777"></div><figcaption>热粉<br>#DB2777</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#10B981"></div><figcaption>翡翠绿<br>#10B981</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F59E0B"></div><figcaption>琥珀黄<br>#F59E0B</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F4F1FA;box-shadow:inset 0 0 0 1px #E4DEF0"></div><figcaption>画布底<br>#F4F1FA</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#332F3A"></div><figcaption>软炭黑<br>#332F3A</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#635F69"></div><figcaption>薰衣草灰<br>#635F69</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:linear-gradient(180deg,#A78BFA,#7C3AED)"></div><figcaption>按钮渐变<br>A78BFA→7C3AED</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="type" aria-labelledby="type-t">
+      <h2 id="type-t">字体级阶</h2>
+      <div class="type-row"><span class="meta">显示级 · Nunito Black 900 · 40px</span><p class="t-display">软软的世界</p></div>
+      <div class="type-row"><span class="meta">标题 · Nunito Black 900 · 26px</span><p class="t-h">今日黏土任务</p></div>
+      <div class="type-row"><span class="meta">正文 · DM Sans Medium · 16px</span><p class="t-body">圆角要饱满，阴影要多层，按下去要有弹簧一样的回弹。</p></div>
+      <div class="type-row"><span class="meta">标签 · DM Sans Bold · 13px</span><p class="t-label">连击 ×7 · 徽章 +1 · 弹性 0.92</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="fcardt">
+      <p class="brand" style="font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c4.5 0 8 2.8 8 6.5S16.5 16 12 16c-.8 0-1.6-.1-2.3-.3L6 18v-3.4c-1.8-1.2-3-3-3-5.1C3 5.8 7.5 3 12 3z"/></svg>黏土星球 · 移动端</p>
+      <div class="flinks"><a href="#">家长中心</a><a href="#">创作指南</a><a href="#">联系我们</a></div>
+      <p>© 2026 Clay Planet · 给每个孩子的软糯乐园</p>
+      <p class="gen">由 UI/UX Pro Max 风格库 · 编号 82 生成</p>
+    </div>
+  </footer>
+
+  <nav class="tabbar" aria-label="底部标签栏">
+    <div class="tabs">
+      <a href="#" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8z"/></svg>乐园</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="4"/><path d="M8.5 12.5l2.3 2.3 4.7-5"/></svg>任务</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 8.5v7M8.5 12h7"/></svg>创作</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>我的</a>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </nav>
+</div>
+</div>
+</body>
+</html>

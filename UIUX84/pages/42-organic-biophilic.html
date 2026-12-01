@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>42 有机亲生物 · 风格演示</title>
+<meta name="description" content="有机亲生物风格演示：大地色系、有机曲线圆角、自然柔和阴影与流动的植物形态，传递疗愈与可持续气质。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest-green:#228B22; --forest-deep:#1B6E1B; --earth-brown:#8B4513; --sky-blue:#87CEEB;
+  --cream-bg:#F5F5DC; --card-bg:#FDFBEF; --ink:#33261A; --ink-soft:#5C4A33;
+  --organic-radius:24px; --blob-radius:58% 42% 55% 45% / 52% 58% 42% 48%;
+  --shadow-soft:0 8px 32px rgba(0,0,0,.08);
+  --font-display:'Fraunces',serif; --font-body:'Nunito',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream-bg);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;overflow-x:hidden;
+  background-image:radial-gradient(rgba(139,69,19,.05) 1px,transparent 1px);background-size:26px 26px}
+a{color:var(--forest-deep)}
+:focus-visible{outline:3px solid var(--forest-deep);outline-offset:3px;border-radius:8px}
+.container{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink)}
+h2{font-size:clamp(24px,3.5vw,32px);margin-bottom:10px}
+.sub{color:var(--ink-soft);margin-bottom:28px;max-width:56ch}
+/* ── 导航 ── */
+header{background:rgba(245,245,220,.9);backdrop-filter:blur(8px);position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(34,139,34,.18)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px;max-width:1060px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--forest-deep);text-decoration:none}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-weight:700;font-size:15px}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--forest-deep)}
+/* ── 按钮 ── */
+.btn{display:inline-block;font-family:var(--font-body);font-weight:800;font-size:16px;padding:13px 26px;border-radius:999px;border:2px solid transparent;
+  cursor:pointer;text-decoration:none;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.btn-primary{background:var(--forest-deep);color:#FFFFFF;box-shadow:0 10px 24px rgba(27,110,27,.25)}
+.btn-primary:hover{background:var(--forest-green);transform:translateY(-3px);box-shadow:0 14px 30px rgba(27,110,27,.3)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 6px 14px rgba(27,110,27,.25)}
+.btn-secondary{border-color:var(--forest-deep);color:var(--forest-deep);background:transparent}
+.btn-secondary:hover{background:rgba(34,139,34,.1)}
+.btn-secondary:active{background:rgba(34,139,34,.18)}
+.btn-ghost{color:var(--earth-brown);background:transparent;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.btn-ghost:hover{background:rgba(139,69,19,.08)}
+.btn:disabled{background:#DAD6BC;color:#8B8670;border-color:transparent;box-shadow:none;cursor:not-allowed;transform:none}
+/* ── Hero ── */
+.hero{position:relative;padding:80px 0 72px}
+.hero-grid{display:grid;gap:44px;align-items:center}
+@media(min-width:880px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#E8F0DB;color:var(--forest-deep);font-weight:800;font-size:14px;
+  padding:8px 16px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(34px,5.5vw,54px);line-height:1.2;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--forest-deep)}
+.hero p.lead{color:var(--ink-soft);max-width:50ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.grove{position:relative;min-height:300px}
+.blob{position:absolute;border-radius:var(--blob-radius);animation:drift 8s ease-in-out infinite alternate}
+.blob-1{inset:6% 18% 22% 4%;background:linear-gradient(135deg,#2E9E46,#1B6E1B)}
+.blob-2{width:44%;height:44%;right:2%;top:0;background:linear-gradient(135deg,#A8DDF2,var(--sky-blue));animation-delay:-3s}
+.blob-3{width:36%;height:34%;right:14%;bottom:4%;background:linear-gradient(135deg,#B0703B,var(--earth-brown));animation-delay:-5.5s}
+.blob svg{position:absolute;inset:0;margin:auto;color:rgba(255,255,255,.9)}
+@keyframes drift{from{transform:translateY(-8px) rotate(-2deg)}to{transform:translateY(10px) rotate(2.5deg)}}
+/* ── 信息条 ── */
+.strip{padding:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--card-bg);border:1px solid rgba(34,139,34,.25);border-radius:999px;padding:9px 18px;font-size:14.5px;color:var(--ink-soft);box-shadow:var(--shadow-soft)}
+.chip b{color:var(--forest-deep);margin-right:6px}
+/* ── 特性卡片 ── */
+.cards{display:grid;gap:22px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card-bg);padding:30px 26px;box-shadow:var(--shadow-soft);transition:transform .3s ease,box-shadow .3s ease}
+.card:nth-child(1){border-radius:32px 22px 36px 24px}
+.card:nth-child(2){border-radius:22px 36px 24px 32px}
+.card:nth-child(3){border-radius:36px 24px 32px 22px}
+.card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,.1)}
+.card .icon{width:52px;height:52px;display:grid;place-items:center;border-radius:var(--blob-radius);background:#E8F0DB;color:var(--forest-deep);margin-bottom:16px}
+.card:nth-child(2) .icon{background:#DDF0FA;color:#2A6E8F}
+.card:nth-child(3) .icon{background:#F2E3D0;color:var(--earth-brown)}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:15.5px;color:var(--ink-soft)}
+/* ── 控件 ── */
+.panel{background:var(--card-bg);border-radius:var(--organic-radius);padding:30px 26px;box-shadow:var(--shadow-soft);display:grid;gap:24px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:700;font-size:15.5px}
+.switch input{position:absolute;opacity:0;width:54px;height:30px;cursor:pointer}
+.slider{width:54px;height:30px;border-radius:999px;background:#DAD6BC;position:relative;transition:background .25s;flex:none}
+.slider::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .25s}
+.switch input:checked+.slider{background:var(--forest-deep)}
+.switch input:checked+.slider::after{transform:translateX(24px)}
+.switch input:focus-visible+.slider{outline:3px solid var(--forest-deep);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;background:#E8F0DB;color:var(--forest-deep)}
+.badge.sky{background:#DDF0FA;color:#215D7A}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+/* ── 表单 ── */
+form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+label{font-weight:800;font-size:14.5px;color:var(--forest-deep)}
+input[type=text],input[type=email],textarea{background:#FFFFFF;border:1.5px solid #D8D2B8;border-radius:16px;color:var(--ink);
+  font-family:var(--font-body);font-size:16px;padding:13px 16px;width:100%;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#9A8F78}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--forest-deep);box-shadow:0 0 0 4px rgba(34,139,34,.18)}
+textarea{min-height:110px;resize:vertical;border-radius:20px}
+@media(min-width:760px){.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+/* ── 配色板 ── */
+.swatches{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.swatch{background:var(--card-bg);border-radius:20px;box-shadow:var(--shadow-soft);overflow:hidden}
+.sw{height:86px;border-radius:0 0 var(--blob-radius)}
+.swatch figcaption{padding:12px 14px;font-size:14px;color:var(--ink-soft)}
+.swatch figcaption b{display:block;color:var(--ink)}
+/* ── 字体级阶 ── */
+.type-row{border-top:1.5px dashed rgba(139,69,19,.3);padding:20px 0;display:grid;gap:6px}
+.type-meta{font-size:13.5px;font-weight:800;letter-spacing:.06em;color:var(--earth-brown)}
+.t-display{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,6vw,54px);line-height:1.15;color:var(--forest-deep)}
+.t-h{font-family:var(--font-display);font-weight:600;font-size:26px}
+.t-body{font-size:16.5px;max-width:60ch}
+.t-label{font-size:14px;font-weight:800;letter-spacing:.18em;color:var(--forest-deep);text-transform:uppercase}
+/* ── 页脚 ── */
+footer{background:#EDEBD3;border-top:1px solid rgba(34,139,34,.2);padding:38px 0;margin-top:20px}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;font-weight:700}
+.foot small{display:block;width:100%;color:var(--ink-soft);font-size:13.5px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="有机亲生物首页">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16z"/><path d="M5 20c3-6 7-10 11-12"/></svg>
+      有机亲生物
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">理念</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </nav>
+    <a class="btn btn-primary" href="#form">开始生长</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          可持续 · 疗愈系界面
+        </span>
+        <h1>让界面像<em>森林</em>一样<br>自由呼吸</h1>
+        <p class="lead">大地棕、森林绿与天空蓝交织，16–24px 的有机圆角与流动曲线，柔和的自然投影——为健康、冥想与环保品牌注入平静的生命力。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">加入森林计划</a>
+          <a class="btn btn-secondary" href="#features">了解设计理念</a>
+        </div>
+      </div>
+      <div class="grove" role="img" aria-label="由绿色、天蓝与大地棕的有机形状组成的装饰插画">
+        <div class="blob blob-1"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16z"/><path d="M5 20c3-6 7-10 11-12"/></svg></div>
+        <div class="blob blob-2"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></div>
+        <div class="blob blob-3"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>通用 UI</span>
+      <span class="chip"><b>年代</b>2020s 可持续设计</span>
+      <span class="chip"><b>复杂度</b>低</span>
+      <span class="chip"><b>最适合</b>健康 · 冥想 · 有机食品品牌</span>
+      <span class="chip"><b>无障碍</b>WCAG AA</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>核心视觉指纹</h2>
+      <p class="sub">自然从不使用直角——本风格的一切轮廓都在模仿溪流、叶脉与卵石。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16z"/></svg></span>
+          <h3>有机曲线</h3>
+          <p>非对称 border-radius 让每张卡片如鹅卵石般独一无二，圆角在 16–24px 间自然变化。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg></span>
+          <h3>自然光影</h3>
+          <p>0 8px 32px 的柔和投影模拟树冠下的漫射光，克制而温润，绝无生硬的黑色描边。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16c2-1 4-1 6 0s4 1 6 0 4-1 6 0M3 20c2-1 4-1 6 0s4 1 6 0 4-1 6 0M12 4a4 4 0 0 1 4 4H8a4 4 0 0 1 4-4z"/></svg></span>
+          <h3>大地色系</h3>
+          <p>森林绿、泥土棕与天空蓝取自真实自然采样，搭配米色底纹传递木与石的温度。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sub">圆润饱满的胶囊控件，交互反馈如植物生长般缓慢而确定。</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn btn-primary" type="button">种下一棵树</button>
+          <button class="btn btn-secondary" type="button">查看林地</button>
+          <button class="btn btn-ghost" type="button">稍后再说</button>
+          <button class="btn" type="button" disabled>休眠中</button>
+        </div>
+        <div class="row">
+          <label class="switch" for="sw-nature">
+            <input type="checkbox" id="sw-nature" role="switch" checked>
+            <span class="slider" aria-hidden="true"></span>
+            开启自然白噪音
+          </label>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>碳中和</span>
+          <span class="badge sky"><span class="dot" aria-hidden="true"></span>晴 22°C</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="container">
+      <h2>预约一次森林浴</h2>
+      <p class="sub">留下联系方式，向导会带你走进最近的一片原生林。</p>
+      <form class="panel" action="#" method="post">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">你的名字</label>
+            <input type="text" id="f-name" name="name" placeholder="如：林小溪" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-mail">邮箱地址</label>
+            <input type="email" id="f-mail" name="email" placeholder="you@nature.cn" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-note">想对森林说的话</label>
+          <textarea id="f-note" name="note" placeholder="写下你期待的自然体验……"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">提交预约</button>
+          <button class="btn btn-ghost" type="reset">重新填写</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <div class="swatches">
+        <figure class="swatch"><div class="sw" style="background:#228B22"></div><figcaption><b>森林绿</b>#228B22</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#1B6E1B"></div><figcaption><b>深林绿</b>#1B6E1B</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#8B4513"></div><figcaption><b>大地棕</b>#8B4513</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#87CEEB"></div><figcaption><b>天空蓝</b>#87CEEB</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#F5F5DC;border-bottom:1px solid #D8D2B8"></div><figcaption><b>亚麻米</b>#F5F5DC</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <div class="type-row"><span class="type-meta">显示级 · Fraunces 700 · clamp(36–54px)</span><p class="t-display">森林在呼吸</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Fraunces 600 · 26px</span><p class="t-h">苔藓覆盖的石阶小径</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Nunito 400 · 16.5px</span><p class="t-body">晨雾还未散去，露水沿着蕨类的叶尖滑落。走进森林的第一分钟，心率便开始随着风声与鸟鸣慢慢平缓下来。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Nunito 800 · 14px</span><p class="t-label">Grove · 第 42 号林区</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20c0-8 4-14 14-16-1 10-6 15-14 16z"/><path d="M5 20c3-6 7-10 11-12"/></svg>
+      有机亲生物
+    </a>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">理念</a><a href="#palette">配色</a><a href="#type">字体</a><a href="#top">返回顶部</a>
+    </nav>
+    <small>© 2026 林间工作室 · 与自然共生 —— 由 UI/UX Pro Max 风格库 · 编号 42 生成</small>
+  </div>
+</footer>
+</body>
+</html>

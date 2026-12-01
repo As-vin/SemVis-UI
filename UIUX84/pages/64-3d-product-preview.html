@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>64 3D 产品预览 · 风格演示</title>
+<meta name="description" content="3D 产品预览风格：360° 旋转、材质切换、热点标注与 AR 预览的电商产品展示界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas-bg:#F5F5F5; --surface:#FFFFFF; --bg:#E8E8E8;
+  --fg:#1A1A1A; --muted:#5C6470; --border:#DDE1E6;
+  --hotspot:#3B82F6; --accent:#2563EB; --accent-dark:#1D4ED8;
+  --radius:14px; --rotation-speed:18s;
+  --shadow-stage:0 24px 48px rgba(26,26,26,.18);
+  --shadow-card:0 2px 6px rgba(26,26,26,.06),0 12px 28px rgba(26,26,26,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#FFFFFF,var(--bg));color:var(--fg);
+  font-family:"Noto Sans SC",Inter,-apple-system,"Microsoft YaHei",sans-serif;line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--hotspot);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.2;margin:0}
+/* 导航 */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.nav{display:flex;align-items:center;gap:20px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800}
+.brand svg{width:26px;height:26px;color:var(--accent)}
+.nav-links{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:14.5px;font-weight:500;color:var(--muted)}
+.nav-links a:hover{color:var(--fg)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:700;
+  padding:12px 22px;border-radius:999px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease;min-height:44px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.32)}
+.btn-primary:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:var(--fg);color:#fff}
+.btn-secondary:hover{opacity:.88}
+.btn-ghost{background:transparent;color:var(--fg);border:1.5px solid var(--border)}
+.btn-ghost:hover{border-color:var(--fg)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{width:17px;height:17px}
+/* Hero 舞台 */
+.hero{padding:56px 0 40px;display:grid;gap:40px;grid-template-columns:1fr;align-items:center}
+@media(min-width:920px){.hero{grid-template-columns:1.05fr .95fr;padding:72px 0 56px}}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--accent);
+  background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.25);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:900;letter-spacing:-.02em;margin:16px 0 12px}
+.hero p.lead{color:var(--muted);max-width:46ch;margin:0 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+/* 3D 舞台 */
+.stage{position:relative;background:radial-gradient(120% 90% at 50% 20%,#FFFFFF 0%,var(--canvas-bg) 60%,#E3E3E3 100%);
+  border:1px solid var(--border);border-radius:24px;padding:34px 26px 26px;text-align:center;overflow:hidden}
+.badge-360{position:absolute;top:16px;left:16px;display:inline-flex;gap:6px;align-items:center;font-size:12.5px;
+  font-weight:700;background:var(--fg);color:#fff;padding:6px 12px;border-radius:999px}
+.badge-360 svg{width:14px;height:14px}
+.scene{perspective:1000px;height:250px;display:grid;place-items:center}
+.product{position:relative;width:150px;height:190px;transform-style:preserve-3d;
+  animation:spin var(--rotation-speed) linear infinite;cursor:grab}
+.stage:hover .product{animation-play-state:paused}
+.face{position:absolute;inset:0;border-radius:18px;border:1px solid rgba(0,0,0,.08)}
+.face.front{background:linear-gradient(160deg,var(--mat,#3B82F6) 0%,color-mix(in srgb,var(--mat,#3B82F6) 62%,#000) 100%);
+  display:grid;place-items:center;color:#fff}
+.face.front svg{width:52px;height:52px;opacity:.9}
+.face.back{background:color-mix(in srgb,var(--mat,#3B82F6) 70%,#000);transform:translateZ(-26px)}
+.face.front{transform:translateZ(26px)}
+.shadow-plane{width:170px;height:26px;margin:14px auto 0;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.30),transparent 70%)}
+.hotspot{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--hotspot);border:3px solid #fff;
+  box-shadow:0 0 0 4px rgba(59,130,246,.28);top:34%;right:22%;animation:pulse 2.4s ease-out infinite}
+@keyframes spin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(59,130,246,.45)}70%{box-shadow:0 0 0 14px rgba(59,130,246,0)}100%{box-shadow:0 0 0 0 rgba(59,130,246,0)}}
+/* 材质切换（纯 CSS radio） */
+.mats{display:flex;gap:12px;justify-content:center;margin:18px 0 6px}
+.mats input{position:absolute;opacity:0;width:1px;height:1px}
+.mats label{width:34px;height:34px;border-radius:50%;cursor:pointer;border:2px solid #fff;
+  box-shadow:0 0 0 1.5px var(--border);transition:transform .18s ease}
+.mats label:hover{transform:scale(1.12)}
+.mats input:focus-visible+label{outline:3px solid var(--hotspot);outline-offset:3px}
+.mats input:checked+label{box-shadow:0 0 0 3px var(--accent)}
+.m-blue{background:#3B82F6}.m-graphite{background:#374151}.m-amber{background:#D97706}
+#mat-blue:checked~.scene .product{--mat:#3B82F6}
+#mat-graphite:checked~.scene .product{--mat:#374151}
+#mat-amber:checked~.scene .product{--mat:#D97706}
+.orbit{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.orbit button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--border);background:#fff;cursor:pointer;
+  display:grid;place-items:center;transition:border-color .15s,transform .15s}
+.orbit button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.orbit svg{width:18px;height:18px;color:var(--fg)}
+/* 信息条 */
+.meta{display:flex;gap:10px;flex-wrap:wrap;padding:8px 0 40px}
+.chip{font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);
+  border:1px solid var(--border);padding:7px 14px;border-radius:999px}
+.chip b{color:var(--fg);font-weight:700}
+/* 分区 */
+section{padding:34px 0}
+.sec-head{margin-bottom:22px}
+.sec-head h2{font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
+.sec-head p{color:var(--muted);margin:6px 0 0;font-size:14.5px}
+/* 特性卡片 */
+.cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:24px;box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(26,26,26,.12)}
+.card .icon{width:46px;height:46px;border-radius:12px;background:rgba(37,99,235,.1);display:grid;place-items:center;margin-bottom:14px}
+.card .icon svg{width:22px;height:22px;color:var(--accent)}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px;margin:0}
+/* 控件展示 */
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.switch{position:relative;display:inline-flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;font-size:14.5px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.track{width:48px;height:28px;border-radius:999px;background:#C7CCD4;transition:background .2s;position:relative}
+.track::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+.track{background:var(--accent)}
+.switch input:checked+.track::after{transform:translateX(20px)}
+.switch input:focus-visible+.track{outline:3px solid var(--hotspot);outline-offset:3px}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;font-weight:700;color:var(--accent);
+  background:rgba(37,99,235,.08);border:1px solid rgba(37,99,235,.3);padding:5px 12px;border-radius:999px}
+.tag .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+/* 表单 */
+form{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:28px;max-width:560px;box-shadow:var(--shadow-card)}
+.field{margin-bottom:18px}
+.field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:7px}
+.field input,.field textarea{width:100%;font:inherit;color:var(--fg);background:#FAFBFC;
+  border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;min-height:44px;transition:border-color .15s}
+.field textarea{resize:vertical}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--hotspot);outline-offset:0;border-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+/* 配色板 */
+.swatches{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.swatch{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}
+.swatch .c{height:76px}
+.swatch figcaption{padding:10px 12px;font-size:12.5px}
+.swatch figcaption b{display:block;font-size:13px}
+/* 字体级阶 */
+.type-scale{display:grid;gap:16px}
+.type-row{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;border-bottom:1px dashed var(--border);padding-bottom:14px}
+.type-row .label{font-size:12.5px;color:var(--muted);min-width:150px;font-weight:600}
+/* 页脚 */
+footer{border-top:1px solid var(--border);background:var(--surface);margin-top:30px}
+footer .inner{display:flex;gap:16px;flex-wrap:wrap;align-items:center;padding:26px 0;font-size:13.5px;color:var(--muted)}
+footer nav{display:flex;gap:16px}
+footer nav a:hover{color:var(--fg)}
+.credit{width:100%;font-size:12.5px;color:#9AA1AC}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .product{transform:rotateY(-18deg)}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="回到首页">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>
+      立方甄品
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">功能</a><a href="#controls">控件</a><a href="#order">预订</a>
+      <a class="btn btn-primary" href="#order" style="padding:9px 18px;min-height:0">立即体验</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+        3D 产品预览 · 编号 64
+      </span>
+      <h1>把产品拿在手里看，<br>360° 每一面都真实</h1>
+      <p class="lead">拖拽旋转、捏合缩放、一键切换材质配色，再用 AR 放进你的客厅。为电商、家具、数码与珠宝打造的沉浸式产品展示。</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7v10l9 5 9-5V7l-9-5z"/><path d="M3 7l9 5 9-5"/></svg>
+          进入 AR 预览
+        </button>
+        <button class="btn btn-ghost" type="button">查看规格参数</button>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="产品 3D 展示台">
+      <span class="badge-360">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        360°
+      </span>
+      <input type="radio" name="mat" id="mat-blue" checked>
+      <label for="mat-blue" class="sr-only" hidden></label>
+      <input type="radio" name="mat" id="mat-graphite">
+      <label for="mat-graphite" class="sr-only" hidden></label>
+      <input type="radio" name="mat" id="mat-amber">
+      <label for="mat-amber" class="sr-only" hidden></label>
+      <div class="scene">
+        <div class="product" aria-hidden="true">
+          <div class="face back"></div>
+          <div class="face front">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 19h4"/></svg>
+          </div>
+          <span class="hotspot" title="钛合金中框"></span>
+        </div>
+      </div>
+      <div class="shadow-plane" aria-hidden="true"></div>
+      <div class="mats" role="group" aria-label="选择材质配色">
+        <input type="radio" name="mat-visual" id="mv-blue" checked onclick="document.getElementById('mat-blue').click()">
+        <label for="mv-blue" class="m-blue" aria-label="海湾蓝"></label>
+        <input type="radio" name="mat-visual" id="mv-graphite" onclick="document.getElementById('mat-graphite').click()">
+        <label for="mv-graphite" class="m-graphite" aria-label="石墨灰"></label>
+        <input type="radio" name="mat-visual" id="mv-amber" onclick="document.getElementById('mat-amber').click()">
+        <label for="mv-amber" class="m-amber" aria-label="琥珀金"></label>
+      </div>
+      <div class="orbit">
+        <button type="button" aria-label="向左旋转"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button type="button" aria-label="放大"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M11 8v6M8 11h6M21 21l-4.3-4.3"/></svg></button>
+        <button type="button" aria-label="缩小"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M8 11h6M21 21l-4.3-4.3"/></svg></button>
+        <button type="button" aria-label="向右旋转"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap meta" aria-label="风格信息">
+    <span class="chip">类别 <b>通用 / 电商 3D</b></span>
+    <span class="chip">年代 <b>2025+ 电商 3D 时代</b></span>
+    <span class="chip">复杂度 <b>高</b></span>
+    <span class="chip">最适合 <b>电商 · 家具 · 数码 · 珠宝 · 汽车</b></span>
+  </div>
+
+  <section id="features" class="wrap">
+    <div class="sec-head"><h2>核心特性</h2><p>让用户像在实体店一样端详产品的每一个细节。</p></div>
+    <div class="cards">
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg></span>
+        <h3>拖拽 360° 旋转</h3>
+        <p>指尖拖动即可环绕产品，惯性顺滑；悬停暂停自动旋转，细节尽收眼底。</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span>
+        <h3>材质与配色即时切换</h3>
+        <p>色板一点即换，渲染即时响应，配置器让每位买家都能定制自己的那一台。</p>
+      </article>
+      <article class="card">
+        <span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span>
+        <h3>AR 实景放置</h3>
+        <p>一键唤起 AR，把 1:1 的产品放进真实空间，尺寸比例一目了然，退货率随之下降。</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="controls" class="wrap">
+    <div class="sec-head"><h2>按钮与控件</h2><p>中性舞台上的克制控件：主行动高对比，辅助操作轻量化。</p></div>
+    <div class="controls">
+      <button class="btn btn-primary" type="button">加入购物车</button>
+      <button class="btn btn-secondary" type="button">立即购买</button>
+      <button class="btn btn-ghost" type="button">对比机型</button>
+      <button class="btn btn-primary" type="button" disabled>已售罄</button>
+      <label class="switch">
+        <input type="checkbox" checked>
+        <span class="track" aria-hidden="true"></span>
+        自动旋转
+      </label>
+      <span class="tag"><span class="dot" aria-hidden="true"></span>支持 AR</span>
+    </div>
+  </section>
+
+  <section id="order" class="wrap">
+    <div class="sec-head"><h2>预约到店体验</h2><p>留下联系方式，我们为你准备真机与 AR 演示。</p></div>
+    <form>
+      <div class="field">
+        <label for="name">姓名</label>
+        <input id="name" name="name" type="text" autocomplete="name" placeholder="例如：陈晓">
+      </div>
+      <div class="field">
+        <label for="phone">手机号</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="用于接收到店提醒" required>
+        <p class="hint">仅用于预约确认，不会用于营销来电。</p>
+      </div>
+      <div class="field">
+        <label for="note">想体验的产品与配色</label>
+        <textarea id="note" name="note" rows="4" placeholder="例如：旗舰款 · 琥珀金，想看 AR 摆进书房的效果"></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit">提交预约</button>
+    </form>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><h2>配色板</h2><p>中性展示底色 + 单一信任蓝热点，让产品自身成为唯一主角。</p></div>
+    <div class="swatches">
+      <figure class="swatch" style="margin:0"><div class="c" style="background:#F5F5F5"></div><figcaption><b>画布灰</b>#F5F5F5</figcaption></figure>
+      <figure class="swatch" style="margin:0"><div class="c" style="background:#FFFFFF;border-bottom:1px solid var(--border)"></div><figcaption><b>纯白</b>#FFFFFF</figcaption></figure>
+      <figure class="swatch" style="margin:0"><div class="c" style="background:#E8E8E8"></div><figcaption><b>柔灰</b>#E8E8E8</figcaption></figure>
+      <figure class="swatch" style="margin:0"><div class="c" style="background:#3B82F6"></div><figcaption><b>热点蓝</b>#3B82F6</figcaption></figure>
+      <figure class="swatch" style="margin:0"><div class="c" style="background:#1A1A1A"></div><figcaption><b>墨黑文字</b>#1A1A1A</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head"><h2>字体级阶</h2><p>Noto Sans SC / Inter，几何无衬线保持展台的干净利落。</p></div>
+    <div class="type-scale">
+      <div class="type-row"><span class="label">显示级 · 900 / 48px</span><span style="font-size:48px;font-weight:900;letter-spacing:-.02em">每一面都真实</span></div>
+      <div class="type-row"><span class="label">标题 · 800 / 28px</span><span style="font-size:28px;font-weight:800">360° 产品展示台</span></div>
+      <div class="type-row"><span class="label">正文 · 400 / 16px</span><span style="font-size:16px;color:var(--muted)">拖拽旋转、捏合缩放，像在实体店一样端详产品细节。</span></div>
+      <div class="type-row"><span class="label">标签 · 700 / 12.5px</span><span style="font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--accent)">AR READY · 360°</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap inner">
+    <span class="brand" style="font-size:15px">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+      立方甄品
+    </span>
+    <nav aria-label="页脚导航"><a href="#">帮助中心</a><a href="#">配送说明</a><a href="#">隐私政策</a></nav>
+    <span style="margin-left:auto">© 2026 立方甄品 · 保留所有权利</span>
+    <span class="credit">由 UI/UX Pro Max 风格库 · 编号 64 生成 · 3D Product Preview</span>
+  </div>
+</footer>
+
+<script>
+// 拖拽旋转（渐进增强；禁用 JS 时保留自动旋转动画）
+(function(){
+  var p=document.querySelector('.product');if(!p)return;
+  var deg=0,startX=0,dragging=false,base=0;
+  p.addEventListener('pointerdown',function(e){dragging=true;startX=e.clientX;base=deg;
+    p.style.animation='none';p.style.cursor='grabbing';p.setPointerCapture(e.pointerId);});
+  p.addEventListener('pointermove',function(e){if(!dragging)return;
+    deg=base+(e.clientX-startX)*.5;p.style.transform='rotateY('+deg+'deg)';});
+  p.addEventListener('pointerup',function(){dragging=false;p.style.cursor='grab';});
+})();
+</script>
+</body>
+</html>

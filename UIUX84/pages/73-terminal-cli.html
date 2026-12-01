@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>73 终端命令行（移动端） · 风格演示</title>
+<meta name="description" content="终端命令行移动端风格：OLED 纯黑、矩阵绿等宽字、扫描线、闪烁光标与开机日志的黑客终端界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050505; --fg-primary:#33FF00; --fg-amber:#FFB000; --fg-muted:#1A3D1A;
+  --fg-dim:#9BE58A; --fg-error:#FF3333; --border:#33FF00;
+  --radius:0px; --blink-duration:500ms; --scanline-opacity:.05;
+  --font:"JetBrains Mono",ui-monospace,"Noto Sans Mono CJK SC",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;border-radius:var(--radius)}
+body{background:#000;font-family:var(--font);color:var(--fg-primary);font-size:16px;line-height:1.55;
+  display:flex;justify-content:center;padding:28px 12px;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--fg-amber);outline-offset:3px}
+/* ── 手机框（机身圆角，屏内一律直角） ── */
+.phone{width:100%;max-width:430px;background:#0D0D0D;border:1px solid #1E1E1E;border-radius:44px!important;padding:10px;flex:none;height:fit-content;
+  box-shadow:0 0 60px rgba(51,255,0,.09),0 24px 50px rgba(0,0,0,.8)}
+.screen{background:var(--bg);border:1px solid var(--fg-muted);border-radius:34px!important;overflow:hidden;display:flex;flex-direction:column;position:relative}
+/* 扫描线 + 荧光渐晕 */
+.screen::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(51,255,0,var(--scanline-opacity)) 0 1px,transparent 1px 3px)}
+.screen::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(0,0,0,.5) 100%)}
+.screen>*{position:relative;z-index:7}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 20px 6px;font-size:12px;font-weight:700}
+.statusbar .sb-ic{display:flex;gap:8px;align-items:center}
+.home-indicator{width:120px;height:4px;background:var(--fg-muted);margin:10px auto 12px}
+.cursor{display:inline-block;width:.62em;height:1.05em;background:var(--fg-primary);vertical-align:-.16em;animation:blink var(--blink-duration) steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.amber{color:var(--fg-amber)}
+.err{color:var(--fg-error)}
+.dim{color:var(--fg-dim)}
+.ascii{color:var(--fg-dim);font-size:12px;white-space:pre;overflow:hidden;user-select:none}
+/* ── 导航 ── */
+header{border-bottom:1px solid var(--border);background:var(--bg)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.brand svg{color:var(--fg-primary)}
+nav ul{display:flex;list-style:none;border-top:1px dashed var(--fg-muted)}
+nav ul li{flex:1;border-right:1px dashed var(--fg-muted)}
+nav ul li:last-child{border-right:none}
+nav ul a{display:block;text-align:center;font-size:12px;font-weight:700;text-decoration:none;padding:11px 4px;letter-spacing:.08em}
+nav ul a::before{content:"./"}
+nav ul a:active,.brand:active{background:var(--fg-primary);color:#050505}
+main{display:flex;flex-direction:column}
+section{padding:22px 16px;border-bottom:1px dashed var(--fg-muted)}
+h2{font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+h2::before{content:"## ";color:var(--fg-dim)}
+.sec-sub{font-size:12.5px;color:var(--fg-dim);margin-bottom:14px}
+/* ── 按钮（方括号指令风） ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;
+  min-height:48px;padding:12px 18px;border:1px solid var(--border);background:var(--bg);color:var(--fg-primary);cursor:pointer;text-decoration:none}
+.btn::before{content:"[ "}.btn::after{content:" ]"}
+.btn:hover{background:rgba(51,255,0,.08)}
+.btn:active{background:var(--fg-primary)!important;color:#050505!important}
+.btn.secondary{color:var(--fg-amber);border-color:var(--fg-amber)}
+.btn.secondary:hover{background:rgba(255,176,0,.08)}
+.btn.secondary:active{background:var(--fg-amber)!important;color:#050505!important}
+.btn.ghost{border-color:transparent;color:var(--fg-dim)}
+.btn.ghost::before{content:"> "}.btn.ghost::after{content:""}
+.btn.ghost:hover{color:var(--fg-primary);background:transparent}
+.btn:disabled{color:#2E5C2E;border-color:#1A3D1A;cursor:not-allowed;background:var(--bg)!important}
+.btn.block{display:flex;width:100%}
+/* ── Hero：开机日志 ── */
+.hero{padding:24px 16px}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--fg-amber);text-transform:uppercase;margin-bottom:12px}
+.hero h1{font-size:clamp(24px,6.6vw,30px);font-weight:700;line-height:1.25;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
+.hero .sub{font-size:13.5px;color:var(--fg-dim);margin-bottom:16px}
+.boot{border:1px solid var(--fg-muted);background:rgba(51,255,0,.03);padding:12px;font-size:12.5px;line-height:1.75;margin-bottom:18px}
+.boot .ln{display:block;opacity:0;animation:bootline .01s linear forwards}
+.boot .ln:nth-child(1){animation-delay:.2s}.boot .ln:nth-child(2){animation-delay:.7s}
+.boot .ln:nth-child(3){animation-delay:1.2s}.boot .ln:nth-child(4){animation-delay:1.7s}
+.boot .ln:nth-child(5){animation-delay:2.2s}.boot .ln:nth-child(6){animation-delay:2.7s}
+@keyframes bootline{to{opacity:1}}
+.boot .ok::before{content:"[ OK ] ";color:var(--fg-primary)}
+.boot .warn::before{content:"[WARN] ";color:var(--fg-amber)}
+.hero-actions{display:flex;flex-direction:column;gap:10px}
+.progress{font-size:13px;margin-top:16px;color:var(--fg-dim)}
+.progress b{color:var(--fg-primary);font-weight:400;letter-spacing:.05em}
+/* ── 信息条 ── */
+.chips{display:flex;flex-direction:column;gap:8px}
+.chip{display:flex;gap:10px;font-size:13px;border:1px solid var(--fg-muted);padding:9px 12px;background:rgba(51,255,0,.03)}
+.chip b{color:var(--fg-amber);font-weight:700;flex:none}
+.chip b::after{content:":"}
+/* ── 特性卡片 ── */
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{border:1px solid var(--border);background:rgba(51,255,0,.03)}
+.card:active{background:var(--fg-primary);color:#050505}
+.card:active p,.card:active .ascii,.card:active h3,.card:active svg{color:#050505}
+.card .head{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px dashed var(--fg-muted)}
+.card svg{flex:none;color:var(--fg-primary)}
+.card h3{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.card p{padding:10px 12px 4px;font-size:13px;color:var(--fg-dim)}
+.card .ascii{padding:0 12px 10px}
+/* ── 控件 ── */
+.controls{display:flex;flex-direction:column;gap:12px}
+.ctl-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--fg-muted);padding:12px 14px;background:rgba(51,255,0,.03)}
+.switch{appearance:none;width:64px;height:28px;border:1px solid var(--border);background:var(--bg);position:relative;cursor:pointer;flex:none}
+.switch::before{content:"OFF";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--fg-dim);font-family:var(--font)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;background:var(--fg-muted)}
+.switch:checked{background:rgba(51,255,0,.12)}
+.switch:checked::before{content:"ON";left:8px;right:auto;color:var(--fg-primary)}
+.switch:checked::after{transform:translateX(38px);background:var(--fg-primary)}
+.switch-row label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.tag{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--fg-amber);color:var(--fg-amber)}
+.tag.ok{border-color:var(--border);color:var(--fg-primary)}
+.tag.danger{border-color:var(--fg-error);color:var(--fg-error)}
+/* ── 表单 ── */
+form{border:1px solid var(--border);padding:16px 14px;background:rgba(51,255,0,.03)}
+.field{margin-bottom:14px}
+label.f{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-amber);margin-bottom:6px}
+label.f::before{content:"$ ";color:var(--fg-dim)}
+input[type=text],input[type=email],textarea{width:100%;min-height:48px;border:1px solid var(--fg-muted);background:#020202;padding:12px;font-family:var(--font);font-size:16px;color:var(--fg-primary);caret-color:var(--fg-primary)}
+input::placeholder,textarea::placeholder{color:#2E7A1E}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--fg-primary);box-shadow:0 0 0 1px var(--fg-primary),0 0 14px rgba(51,255,0,.25)}
+textarea{min-height:92px;resize:vertical}
+.hint{font-size:12px;color:var(--fg-dim);margin-top:5px}
+.hint::before{content:"# "}
+/* ── 配色板 ── */
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.swatch{border:1px solid var(--fg-muted);background:#020202}
+.swatch .block{height:56px;border-bottom:1px solid var(--fg-muted)}
+.swatch figcaption{font-size:11px;padding:8px 10px;display:flex;justify-content:space-between;gap:6px;color:var(--fg-primary)}
+.swatch code{color:var(--fg-dim)}
+/* ── 字体级阶 ── */
+.type-row{padding:13px 0;border-bottom:1px dashed var(--fg-muted)}
+.type-meta{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fg-dim);margin-bottom:5px}
+.t-display{font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+.t-h{font-weight:700;font-size:18px;text-transform:uppercase}
+.t-body{font-size:16px;color:var(--fg-primary)}
+.t-label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-amber)}
+/* ── 页脚 + 状态栏 ── */
+footer{border-top:1px solid var(--border);padding:18px 16px 8px;background:var(--bg)}
+.foot-brand{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+footer ul{list-style:none;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+footer a{font-size:12px;font-weight:700;text-decoration:none;color:var(--fg-dim);letter-spacing:.06em}
+footer a::before{content:"> "}
+footer a:hover{color:var(--fg-primary)}
+footer a:active{background:var(--fg-primary);color:#050505}
+.legal{font-size:11px;color:var(--fg-dim);display:flex;flex-direction:column;gap:4px;border-top:1px dashed var(--fg-muted);padding-top:10px;margin-bottom:10px}
+.sysbar{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--fg-primary);border:1px solid var(--fg-muted);padding:7px 10px;background:#020202;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .cursor{animation:none}
+  .boot .ln{opacity:1;animation:none}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar" aria-hidden="true">
+      <span>23:59</span>
+      <span class="sb-ic">
+        <svg width="15" height="11" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4"/><rect x="4.5" y="5" width="3" height="7"/><rect x="9" y="2" width="3" height="10"/><rect x="13" y="0" width="3" height="12" opacity=".3"/></svg>
+        <span>[88%]</span>
+      </span>
+    </div>
+    <header>
+      <div class="nav-top">
+        <a class="brand" href="#top" id="top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16"/><polyline points="6 9 9 12 6 15"/><line x1="12" y1="15" x2="17" y2="15"/></svg>
+          NIGHTSHELL_73
+        </a>
+        <a class="btn" style="min-height:38px;padding:8px 10px;font-size:12px" href="#form">登入</a>
+      </div>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#feature">模块</a></li>
+          <li><a href="#controls">指令</a></li>
+          <li><a href="#form">接入</a></li>
+          <li><a href="#palette">色相</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="eyebrow">// TTY-73 · 移动作战终端</p>
+        <h1 id="hero-title">&gt; 你好，操作员<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="sub">OLED 纯黑之上只有一种光：矩阵绿。等宽字体、方括号按钮与 500ms 闪烁光标，把命令行装进口袋。</p>
+        <div class="boot" role="log" aria-label="开机自检日志">
+          <span class="ln ok">内核 nightshell 5.7.3 已载入</span>
+          <span class="ln ok">挂载加密卷 /dev/pocket0</span>
+          <span class="ln ok">扫描线渲染器 · 60fps</span>
+          <span class="ln warn">检测到白昼光线，建议夜间使用</span>
+          <span class="ln ok">触觉反馈通道就绪</span>
+          <span class="ln">login: operator_<span class="cursor" aria-hidden="true"></span></span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn block" href="#feature">执行任务</a>
+          <a class="btn secondary block" href="#palette">读取手册</a>
+        </div>
+        <p class="progress">同步进度 <b>[#######---]</b> 70% · eta 00:12</p>
+      </section>
+
+      <section aria-labelledby="meta-title">
+        <h2 id="meta-title">风格档案</h2>
+        <p class="sec-sub">cat /etc/style/73.conf</p>
+        <div class="chips">
+          <div class="chip"><b>类别</b><span>移动端（OLED 优化）</span></div>
+          <div class="chip"><b>年代</b><span>1980s–2020s 复古未来</span></div>
+          <div class="chip"><b>复杂度</b><span>中</span></div>
+          <div class="chip"><b>最适合</b><span>开发者工具 · Web3 · 极客文化 · ARG 游戏</span></div>
+        </div>
+      </section>
+
+      <section id="feature" aria-labelledby="feature-title">
+        <h2 id="feature-title">核心模块</h2>
+        <p class="sec-sub">ls -la ./modules · 点按卡片即反色</p>
+        <div class="cards">
+          <article class="card" tabindex="0">
+            <div class="head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              <h3>指令即界面</h3>
+            </div>
+            <p>按钮写作 [ EXECUTE ]，链接写作 &gt; proceed，一切交互都是一条待执行的命令。</p>
+            <div class="ascii" aria-hidden="true">+--[ cmd ]--------------+</div>
+          </article>
+          <article class="card" tabindex="0">
+            <div class="head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+              <h3>扫描线荧幕</h3>
+            </div>
+            <p>1px 间隔的横向扫描线以 0.05 透明度铺满屏幕，配合边缘渐晕还原 CRT 荧光管。</p>
+            <div class="ascii" aria-hidden="true">|||||||||||||||||||||||||</div>
+          </article>
+          <article class="card" tabindex="0">
+            <div class="head">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="14" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+              <h3>开机日志叙事</h3>
+            </div>
+            <p>启动时逐行打印 [ OK ] 自检记录，进度条用 [#####-----] 字符绘制，零位图依赖。</p>
+            <div class="ascii" aria-hidden="true">+-----------------[ eof ]+</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">按钮与控件</h2>
+        <p class="sec-sub">按下 = 绿底黑字瞬时反色</p>
+        <div class="controls">
+          <button class="btn block" type="button">执行 EXECUTE</button>
+          <div class="ctl-row">
+            <button class="btn secondary" type="button" style="flex:1">暂缓 HOLD</button>
+            <button class="btn ghost" type="button">查看日志</button>
+          </div>
+          <button class="btn block" type="button" disabled>权限不足 EACCES</button>
+          <div class="switch-row">
+            <label for="scan-toggle">扫描线渲染</label>
+            <input class="switch" type="checkbox" id="scan-toggle" checked>
+          </div>
+          <div class="ctl-row">
+            <span class="tag ok">NET:CONNECTED</span>
+            <span class="tag">SUDO 模式</span>
+            <span class="tag danger">警报 ×2</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" aria-labelledby="form-title">
+        <h2 id="form-title">接入申请</h2>
+        <p class="sec-sub">ssh operator@nightshell —— 填表即握手</p>
+        <form action="#" method="post">
+          <div class="field">
+            <label class="f" for="handle">代号 handle</label>
+            <input type="text" id="handle" name="handle" placeholder="operator_07" autocomplete="username">
+          </div>
+          <div class="field">
+            <label class="f" for="email">回传邮箱 mail</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <p class="hint">密钥指纹将以明文邮件回传，请核对后再信任。</p>
+          </div>
+          <div class="field">
+            <label class="f" for="msg">任务备注 note</label>
+            <textarea id="msg" name="msg" placeholder="描述你要接入的节点与用途……"></textarea>
+          </div>
+          <button class="btn block" type="submit">发送握手包</button>
+        </form>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <h2 id="palette-title">配色板</h2>
+        <p class="sec-sub">printenv COLORS</p>
+        <div class="palette">
+          <figure class="swatch"><div class="block" style="background:#33FF00"></div><figcaption>矩阵绿 <code>#33FF00</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#050505"></div><figcaption>OLED 黑 <code>#050505</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#FFB000"></div><figcaption>琥珀警示 <code>#FFB000</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#FF3333"></div><figcaption>错误红 <code>#FF3333</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#1A3D1A"></div><figcaption>暗绿描边 <code>#1A3D1A</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:repeating-linear-gradient(0deg,#0A140A 0 2px,#050505 2px 4px)"></div><figcaption>扫描线 <code>α 0.05</code></figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title" style="border-bottom:none">
+        <h2 id="type-title">字体级阶</h2>
+        <p class="sec-sub">JetBrains Mono 单一等宽 · 仅 12/14/16px</p>
+        <div class="type-row"><span class="type-meta">显示级 · JetBrains Mono 700 / 26px</span><p class="t-display">&gt; 系统上线_</p></div>
+        <div class="type-row"><span class="type-meta">标题 · JetBrains Mono 700 / 18px</span><p class="t-h">## 巡夜协议 v5.7</p></div>
+        <div class="type-row"><span class="type-meta">正文 · JetBrains Mono 400 / 16px</span><p class="t-body">正文同样使用等宽字体，绿字黑底对比高达 14:1，长日志也保持逐字符对齐。</p></div>
+        <div class="type-row" style="border-bottom:none"><span class="type-meta">标签 · JetBrains Mono 700 / 12px</span><p class="t-label">TTY-73 · SUDO · EOF</p></div>
+      </section>
+    </main>
+    <footer>
+      <p class="foot-brand">NIGHTSHELL_73 // 巡夜终端</p>
+      <ul>
+        <li><a href="#feature">模块清单</a></li>
+        <li><a href="#form">接入协议</a></li>
+        <li><a href="#palette">安全公告</a></li>
+      </ul>
+      <div class="legal">
+        <span>(c) 2026 巡夜终端 · 连接即同意审计</span>
+        <span>由 UI/UX Pro Max 风格库 · 编号 73 生成</span>
+      </div>
+      <div class="sysbar" aria-hidden="true">
+        <span>[BATTERY:88%]</span><span>[NET:CONNECTED]</span><span>[TTY:73]</span><span>[23:59:07]</span>
+      </div>
+    </footer>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>49 视差叙事 · 风格演示</title>
+<meta name="description" content="视差叙事风格演示：滚动驱动的多层景深、电影式章节与渐进式内容揭示。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --parallax-speed-bg:0.3; --parallax-speed-mid:0.6; --parallax-speed-fg:1;
+  --section-height:100vh; --transition-duration:600ms; --perspective:1px;
+  --sky-deep:#0B1B33; --sky-mid:#24406B; --dusk:#FF8C5A; --gold:#F5C97B;
+  --mist:#F6F1E7; --paper:#FBF8F2; --ink:#1C2A42; --ink-soft:#445470;
+  --font-display:'Noto Serif SC',Georgia,serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:17px;line-height:1.7;color:var(--ink);background:var(--paper);overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--dusk);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:20px;top:-60px;z-index:99;background:var(--ink);color:#fff;padding:10px 18px;border-radius:0 0 10px 10px;text-decoration:none;transition:top .3s var(--ease)}
+.skip:focus-visible{top:0}
+/* ── 顶部导航 ── */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(11,27,51,.72);backdrop-filter:blur(10px);color:var(--mist)}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:900;font-size:19px;text-decoration:none;margin-right:auto}
+.brand svg{color:var(--gold)}
+.nav a.lnk{text-decoration:none;font-size:15px;opacity:.85;display:none}
+.nav a.lnk:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--dusk)}
+@media(min-width:720px){.nav a.lnk{display:inline}}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--font-body);padding:12px 22px;border-radius:999px;border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform var(--transition-duration) var(--ease),box-shadow var(--transition-duration) var(--ease),background var(--transition-duration) var(--ease)}
+.btn-primary{background:linear-gradient(120deg,var(--dusk),var(--gold));color:#331608}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(255,140,90,.35)}
+.btn-primary:active{transform:translateY(0) scale(.98)}
+.btn-secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn-secondary:hover{background:var(--ink);color:var(--mist)}
+.hero .btn-secondary{color:var(--mist);border-color:var(--mist)}
+.hero .btn-secondary:hover{background:var(--mist);color:var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink-soft);text-decoration:underline;text-underline-offset:5px}
+.btn-ghost:hover{color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+/* ── 区块1 Hero：多层视差场景 ── */
+.hero{position:relative;min-height:var(--section-height);display:grid;place-items:center;color:var(--mist);text-align:center;overflow:hidden;background:var(--sky-deep)}
+.scene{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;inset:-18% -5%;will-change:transform}
+.l-sky{background:linear-gradient(180deg,#07132a 0%,var(--sky-deep) 38%,var(--sky-mid) 72%,#7a4a3f 100%);
+  background-size:100% 100%}
+.l-stars{background-image:radial-gradient(2px 2px at 12% 22%,#fff8 50%,transparent 51%),radial-gradient(2px 2px at 38% 12%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 64% 28%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 86% 16%,#fff5 50%,transparent 51%),radial-gradient(2px 2px at 52% 40%,#fff4 50%,transparent 51%)}
+.l-sun{background:radial-gradient(circle at 50% 68%,var(--gold) 0 64px,rgba(245,201,123,.35) 70px,transparent 150px)}
+.l-far{background:linear-gradient(180deg,#31517e,#203a5f);clip-path:polygon(0 78%,12% 62%,26% 74%,40% 58%,55% 72%,70% 56%,84% 70%,100% 60%,100% 100%,0 100%)}
+.l-near{background:linear-gradient(180deg,#152743,#0c1830);clip-path:polygon(0 88%,10% 76%,24% 86%,38% 72%,54% 84%,68% 70%,82% 82%,100% 74%,100% 100%,0 100%)}
+.l-mist{background:linear-gradient(180deg,transparent 62%,rgba(246,241,231,.16) 82%,rgba(246,241,231,.30) 100%)}
+.hero-copy{position:relative;z-index:2;padding:120px 20px 90px;max-width:760px}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,201,123,.5);padding:6px 14px;border-radius:999px;margin-bottom:22px}
+h1{font-family:var(--font-display);font-weight:900;font-size:clamp(38px,7vw,66px);line-height:1.25;text-wrap:balance}
+.hero p.lead{margin:20px auto 32px;max-width:560px;font-size:18px;color:#e9e2d4}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.scroll-hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:2;color:var(--gold);font-size:12px;letter-spacing:.3em}
+/* ── 区块2 风格信息条 ── */
+.info{background:var(--ink);color:var(--mist);padding:26px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(246,241,231,.35);border-radius:999px;padding:8px 16px;font-size:14px}
+.chip b{color:var(--gold);font-weight:600}
+/* ── 通用小节 ── */
+section.pad{padding:88px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.3em;color:#b4530f;margin-bottom:10px}
+h2{font-family:var(--font-display);font-weight:900;font-size:clamp(28px,4vw,40px);line-height:1.3;margin-bottom:14px}
+.sub{color:var(--ink-soft);max-width:640px;margin-bottom:40px}
+/* ── 区块3 特性卡片 ── */
+.cards{display:grid;gap:22px;grid-template-columns:1fr}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border-radius:20px;padding:30px 26px;box-shadow:0 2px 6px rgba(28,42,66,.06),0 18px 40px -18px rgba(28,42,66,.18);border:1px solid #ece5d8;transition:transform var(--transition-duration) var(--ease),box-shadow var(--transition-duration) var(--ease)}
+.card:hover{transform:translateY(-8px);box-shadow:0 2px 6px rgba(28,42,66,.06),0 30px 56px -20px rgba(28,42,66,.28)}
+.card .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky-mid),var(--sky-deep));color:var(--gold);margin-bottom:18px}
+.card h3{font-family:var(--font-display);font-size:20px;margin-bottom:8px}
+.card p{font-size:16px;color:var(--ink-soft)}
+.card code{font-size:13px;background:var(--mist);padding:2px 7px;border-radius:6px;color:#8a3d0c}
+/* 章节引言横幅（视差中景） */
+.band{position:relative;margin-top:64px;border-radius:24px;overflow:hidden;min-height:280px;display:grid;place-items:center;text-align:center;color:var(--mist)}
+.band .bg{position:absolute;inset:-30% 0;background:linear-gradient(160deg,var(--sky-mid),var(--sky-deep) 60%,#3d2438);will-change:transform}
+.band blockquote{position:relative;z-index:1;padding:48px 24px;font-family:var(--font-display);font-size:clamp(20px,3vw,28px);font-weight:600;max-width:620px}
+.band cite{display:block;margin-top:12px;font:400 14px/1.5 var(--font-body);color:var(--gold);font-style:normal;letter-spacing:.2em}
+/* ── 区块4 按钮与控件 ── */
+.controls-demo{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:#fff;border:1px solid #ece5d8;border-radius:20px;padding:32px}
+.toggle-field{display:flex;align-items:center;gap:12px}
+.toggle-input{position:absolute;opacity:0;width:44px;height:26px}
+.toggle{width:52px;height:30px;border-radius:999px;background:#cfc6b6;position:relative;transition:background var(--transition-duration) var(--ease);flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform var(--transition-duration) var(--ease)}
+.toggle-input:checked+.toggle{background:linear-gradient(120deg,var(--dusk),var(--gold))}
+.toggle-input:checked+.toggle::after{transform:translateX(22px)}
+.toggle-input:focus-visible+.toggle{outline:3px solid var(--dusk);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--mist);border:1px solid #e0d5be;color:#8a3d0c;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--dusk)}
+/* ── 区块5 表单 ── */
+form{background:#fff;border:1px solid #ece5d8;border-radius:24px;padding:36px;display:grid;gap:20px;max-width:640px}
+label{font-weight:600;font-size:15px;display:block;margin-bottom:6px}
+input,textarea{width:100%;font:400 16px/1.5 var(--font-body);color:var(--ink);background:var(--paper);border:1px solid #d8cdb9;border-radius:12px;padding:13px 16px;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+input:hover,textarea:hover{border-color:#b7a988}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--dusk);box-shadow:0 0 0 4px rgba(255,140,90,.25)}
+textarea{min-height:120px;resize:vertical}
+/* ── 区块6 配色板 ── */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:720px){.swatches{grid-template-columns:repeat(6,1fr)}}
+.swatch{border-radius:16px;overflow:hidden;border:1px solid #e5dcc9;background:#fff}
+.swatch .c{height:76px}
+.swatch figcaption{padding:10px 12px;font-size:13px;line-height:1.5}
+.swatch code{display:block;color:var(--ink-soft);font-size:12px}
+/* ── 区块7 字体级阶 ── */
+.type-list{display:grid;gap:0;background:#fff;border:1px solid #ece5d8;border-radius:24px;overflow:hidden}
+.type-row{padding:26px 30px;border-bottom:1px solid #f0e9db;display:grid;gap:6px}
+.type-row:last-child{border-bottom:none}
+.type-meta{font-size:13px;color:var(--ink-soft);letter-spacing:.12em}
+.t-display{font-family:var(--font-display);font-weight:900;font-size:clamp(34px,5vw,54px);line-height:1.25}
+.t-h{font-family:var(--font-display);font-weight:600;font-size:28px;line-height:1.35}
+.t-body{font-size:17px;max-width:560px}
+.t-label{font-size:13px;font-weight:600;letter-spacing:.3em;color:#8a3d0c}
+/* ── 页脚 ── */
+footer{background:var(--sky-deep);color:#c9d3e4;padding:56px 0 40px;margin-top:40px}
+.f-grid{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:flex-start}
+footer .brand{color:var(--mist)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{font-size:14px;text-decoration:none;opacity:.8}
+footer a:hover{opacity:1;text-decoration:underline}
+.f-meta{margin-top:30px;border-top:1px solid rgba(246,241,231,.18);padding-top:20px;font-size:13px;opacity:.7;display:grid;gap:4px}
+/* 滚动揭示（仅 JS 启用时） */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity var(--transition-duration) var(--ease),transform var(--transition-duration) var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .layer,.band .bg{transform:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">跳过视差动画，直达正文内容</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+      视差叙事
+    </a>
+    <a class="lnk" href="#features">叙事手法</a>
+    <a class="lnk" href="#controls">控件</a>
+    <a class="lnk" href="#form">合作</a>
+    <a class="btn btn-primary" href="#form">开始一段故事</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 区块1 Hero -->
+  <section class="hero" data-scene aria-label="首屏视差场景">
+    <div class="scene" aria-hidden="true">
+      <div class="layer l-sky" data-speed="0.2"></div>
+      <div class="layer l-stars" data-speed="0.3"></div>
+      <div class="layer l-sun" data-speed="0.35"></div>
+      <div class="layer l-far" data-speed="0.6"></div>
+      <div class="layer l-near" data-speed="0.8"></div>
+      <div class="layer l-mist" data-speed="0.9"></div>
+    </div>
+    <div class="hero-copy">
+      <span class="eyebrow">第 01 章 · 序幕</span>
+      <h1>让页面像电影，<br>随滚动缓缓展开</h1>
+      <p class="lead">背景 0.3 倍速、中景 0.6 倍速、前景 1 倍速——滚轮就是推轨镜头，层层景深把品牌故事送到眼前。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#features">进入下一章</a>
+        <a class="btn btn-secondary" href="#content">直接看内容</a>
+      </div>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">SCROLL ▾ 向下滚动</p>
+  </section>
+
+  <!-- 区块2 风格信息条 -->
+  <section class="info" id="content">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="wrap chips">
+      <span class="chip"><b>类别</b>通用风格</span>
+      <span class="chip"><b>年代</b>2020s 现代</span>
+      <span class="chip"><b>复杂度</b>高</span>
+      <span class="chip"><b>最适合</b>品牌叙事 · 产品发布 · 年度报告 · 作品集</span>
+    </div>
+  </section>
+
+  <!-- 区块3 特性卡片 -->
+  <section class="pad" id="features">
+    <div class="wrap">
+      <p class="kicker reveal">第 02 章 · 手法</p>
+      <h2 class="reveal">三种镜头语言</h2>
+      <p class="sub reveal">视差叙事的核心不是炫技，而是用速度差制造景深、用滚动位置控制节奏、按章节渐进揭示信息。</p>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></div>
+          <h3>多层景深</h3>
+          <p>3–5 层背景以不同速度移动，配合 <code>perspective: 1px</code> 与 <code>translateY()</code>，营造纵深与空气感。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="2.5" width="8" height="13" rx="4"/><path d="M12 6v3"/><path d="M12 19v2.5"/></svg></div>
+          <h3>滚动触发</h3>
+          <p>用 <code>IntersectionObserver</code> 监听章节入场，<code>position: sticky</code> 钉住关键画面，滚动即分镜。</p>
+        </article>
+        <article class="card reveal">
+          <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>渐进揭示</h3>
+          <p>信息按 600ms 节奏逐段浮现，永远给读者「再往下一点」的悬念；并提供跳过与减少动态的出口。</p>
+        </article>
+      </div>
+      <figure class="band" data-scene>
+        <div class="bg" data-speed="0.4" aria-hidden="true"></div>
+        <blockquote>
+          「滚动条不是进度条，<br>而是观众手中的放映机。」
+          <cite>—— 视差叙事设计手记</cite>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 区块4 按钮与控件 -->
+  <section class="pad" id="controls" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">第 03 章 · 道具</p>
+      <h2 class="reveal">按钮与控件</h2>
+      <p class="sub reveal">悬停上浮、按下回落、禁用褪色——所有状态都走 600ms 的电影缓动曲线。</p>
+      <div class="controls-demo reveal">
+        <button class="btn btn-primary" type="button">主按钮 · 播放</button>
+        <button class="btn btn-secondary" type="button">次按钮 · 分镜表</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮 · 跳过</button>
+        <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+        <div class="toggle-field">
+          <input class="toggle-input" type="checkbox" id="motion-toggle" checked>
+          <span class="toggle" aria-hidden="true"></span>
+          <label for="motion-toggle" style="margin:0">启用视差动效</label>
+        </div>
+        <span class="badge"><i aria-hidden="true"></i>滚动进度 62%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块5 表单 -->
+  <section class="pad" id="form" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">第 04 章 · 来信</p>
+      <h2 class="reveal">预约一次叙事咨询</h2>
+      <p class="sub reveal">告诉我们你的故事梗概，我们来设计它的滚动分镜。</p>
+      <form class="reveal" action="#" method="post">
+        <div>
+          <label for="name">你的名字</label>
+          <input id="name" name="name" type="text" placeholder="例如：李导演" autocomplete="name">
+        </div>
+        <div>
+          <label for="email">联系邮箱</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div>
+          <label for="story">故事梗概</label>
+          <textarea id="story" name="story" placeholder="一句话说说你想讲的故事、目标观众与期望的情绪节奏……"></textarea>
+        </div>
+        <div><button class="btn btn-primary" type="submit">提交剧本</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 区块6 配色板 -->
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">第 05 章 · 色彩</p>
+      <h2 class="reveal">章节配色板</h2>
+      <p class="sub reveal">随故事而变的分段色板：夜空、暮色与雾白构成基础景深色。</p>
+      <div class="swatches reveal">
+        <figure class="swatch"><div class="c" style="background:#0B1B33"></div><figcaption>深空蓝<code>#0B1B33</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#24406B"></div><figcaption>暮山青<code>#24406B</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#FF8C5A"></div><figcaption>暮色橙<code>#FF8C5A</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F5C97B"></div><figcaption>晨曦金<code>#F5C97B</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F6F1E7;border-bottom:1px solid #e5dcc9"></div><figcaption>雾白<code>#F6F1E7</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#1C2A42"></div><figcaption>墨蓝<code>#1C2A42</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块7 字体级阶 -->
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker reveal">第 06 章 · 字幕</p>
+      <h2 class="reveal">字体级阶</h2>
+      <div class="type-list reveal">
+        <div class="type-row"><span class="type-meta">显示级 · Noto Serif SC Black · 54px</span><p class="t-display">故事在滚动中展开</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Noto Serif SC SemiBold · 28px</span><p class="t-h">第 02 章：山与雾的速度差</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter Regular · 17px / 1.7</span><p class="t-body">正文保持安静与克制，把注意力让给画面。滚动时，文字以 600ms 的节奏轻轻浮现，像字幕一样伴随镜头。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Inter SemiBold · 13px · 字距 0.3em</span><p class="t-label">CHAPTER 02 · 视差层</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="brand" href="#top">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg>
+        视差叙事工作室
+      </a>
+      <nav aria-label="页脚导航">
+        <a href="#features">叙事手法</a>
+        <a href="#controls">控件</a>
+        <a href="#form">合作洽谈</a>
+        <a href="#top">返回顶部</a>
+      </nav>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Parallax Storytelling Demo · 保留所有权利</span>
+      <span>由 UI/UX Pro Max 风格库 · 编号 49 生成</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var mq = matchMedia('(prefers-reduced-motion: reduce)');
+  var layers = [].slice.call(document.querySelectorAll('[data-speed]'));
+  var ticking = false;
+  function frame(){
+    ticking = false;
+    if(mq.matches || innerWidth < 760 || document.body.classList.contains('no-fx')){ layers.forEach(function(l){ l.style.transform=''; }); return; }
+    layers.forEach(function(l){
+      var box = l.closest('[data-scene]').getBoundingClientRect();
+      var mid = box.top + box.height/2 - innerHeight/2;
+      l.style.transform = 'translate3d(0,' + (-mid * (1 - parseFloat(l.dataset.speed))).toFixed(1) + 'px,0)';
+    });
+  }
+  function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll);
+  frame();
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  var t = document.getElementById('motion-toggle');
+  if(t){ t.addEventListener('change', function(){ document.body.classList.toggle('no-fx', !t.checked); layers.forEach(function(l){ l.style.transform=''; }); }); }
+})();
+</script>
+</body>
+</html>

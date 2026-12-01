@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 极光 UI · 风格演示</title>
+<meta name="description" content="极光 UI（Aurora UI）：北极光式流动网格渐变、8–12 秒循环动画、screen 混合模式与霓虹互补色的大气氛围界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --g-blue:#0080FF;--g-magenta:#FF1493;--g-cyan:#00FFFF;--g-purple:#7B2FFF;
+  --bg:#0B1026;--ink:#F2F6FF;--muted:#A9B4D8;
+  --surface:rgba(255,255,255,.06);--line:rgba(255,255,255,.16);
+  --animation-duration:10s;--blend-mode:screen;--color-saturation:1.2;--radius:18px;
+  --font-display:'Space Grotesk','PingFang SC',sans-serif;--font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before,body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;mix-blend-mode:var(--blend-mode);filter:blur(64px) saturate(var(--color-saturation))}
+body::before{background:radial-gradient(38% 45% at 22% 28%,rgba(0,128,255,.55),transparent 62%),radial-gradient(32% 42% at 78% 18%,rgba(255,20,147,.4),transparent 60%),radial-gradient(42% 50% at 62% 80%,rgba(0,255,255,.28),transparent 62%);animation:aurora 12s ease-in-out infinite alternate}
+body::after{background:radial-gradient(30% 38% at 30% 76%,rgba(123,47,255,.45),transparent 60%),radial-gradient(26% 30% at 70% 50%,rgba(0,128,255,.3),transparent 60%);animation:aurora2 8s ease-in-out infinite alternate}
+@keyframes aurora{from{transform:translate3d(-3%,-2%,0) rotate(-2deg) scale(1)}to{transform:translate3d(3%,2%,0) rotate(3deg) scale(1.12)}}
+@keyframes aurora2{from{transform:translate3d(3%,1%,0) scale(1.06)}to{transform:translate3d(-3%,-3%,0) scale(1)}}
+svg{display:block}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h2{font-family:var(--font-display);font-size:clamp(24px,3.5vw,32px);margin-bottom:6px}
+.sub{color:var(--muted);margin-bottom:26px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--g-cyan);outline-offset:3px;border-radius:6px}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:var(--radius);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 12px 40px rgba(4,8,28,.5);backdrop-filter:blur(14px)}
+/* 顶部导航 */
+header{position:sticky;top:0;z-index:10;background:rgba(11,16,38,.72);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand .logo{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,var(--g-blue),var(--g-magenta));box-shadow:0 0 18px rgba(0,128,255,.5)}
+.nav ul{display:flex;gap:2px;list-style:none;margin-left:auto;flex-wrap:wrap}
+.nav ul a{display:block;padding:8px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-weight:600;transition:color .3s ease,background .3s ease}
+.nav ul a:hover{color:var(--ink);background:rgba(255,255,255,.08)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;border:1px solid transparent;font:600 16px var(--font-body);color:var(--ink);cursor:pointer;text-decoration:none;transition:transform .3s ease,box-shadow .3s ease,background-position .5s ease,border-color .3s ease}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:linear-gradient(135deg,#0057D6,#D6006F);background-size:200% 200%;color:#fff;box-shadow:0 10px 30px rgba(0,128,255,.35)}
+.btn-primary:hover{background-position:95% 95%;transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,20,147,.4)}
+.btn-secondary{background:var(--surface);border-color:var(--line);backdrop-filter:blur(10px)}
+.btn-secondary:hover{border-color:var(--g-cyan);box-shadow:0 0 22px rgba(0,255,255,.25);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--g-cyan)}
+.btn-ghost:hover{background:rgba(0,255,255,.08)}
+.btn:disabled{background:rgba(255,255,255,.06);color:#7C86A8;box-shadow:none;cursor:not-allowed;transform:none;border-color:var(--line)}
+.btn-sm{padding:9px 18px;font-size:15px}
+/* Hero */
+.hero{padding:72px 0 48px}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.eyebrow{color:var(--g-cyan);font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
+h1{font-family:var(--font-display);font-size:clamp(34px,6vw,56px);line-height:1.12;margin:12px 0 16px}
+.grad-text{background:linear-gradient(90deg,var(--g-cyan),var(--g-blue) 30%,var(--g-magenta) 65%,var(--g-cyan));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 10s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.lead{font-size:18px;color:var(--muted);max-width:32em;margin-bottom:28px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.scene{position:relative;min-height:320px;display:grid;place-items:center}
+.sphere{width:min(300px,72%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#7BE8FF,var(--g-blue) 42%,var(--g-purple) 68%,var(--g-magenta));filter:saturate(var(--color-saturation));box-shadow:0 0 80px rgba(0,128,255,.45),0 0 160px rgba(255,20,147,.28);animation:breathe 8s ease-in-out infinite alternate}
+.ring{position:absolute;width:min(400px,96%);aspect-ratio:1;border-radius:50%;border:1px solid rgba(0,255,255,.35);animation:spin 12s linear infinite}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* 信息条 */
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;list-style:none}
+.chips li{padding:14px 16px}
+.chips span{display:block;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--g-cyan);text-transform:uppercase}
+.chips strong{font-size:15px}
+/* 特性卡片 */
+.grid3{display:grid;gap:20px}
+.card{padding:26px;transition:transform .4s ease,border-color .4s ease,box-shadow .4s ease}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 50px rgba(0,128,255,.28)}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(0,128,255,.35),rgba(255,20,147,.35));border:1px solid var(--line);margin-bottom:14px;color:var(--g-cyan)}
+.card h3{font-family:var(--font-display);font-size:19px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:16px}
+/* 控件 */
+.panel{padding:28px}
+.btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.ctrl{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.ctrl label{font-weight:600}
+.switch{appearance:none;-webkit-appearance:none;width:60px;height:32px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--line);position:relative;cursor:pointer;transition:background .3s ease,box-shadow .3s ease;flex:none}
+.switch::before{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .3s ease}
+.switch:checked{background:linear-gradient(90deg,var(--g-blue),var(--g-magenta));box-shadow:0 0 18px rgba(255,20,147,.45)}
+.switch:checked::before{transform:translateX(28px)}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{display:inline-flex;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,255,255,.45);color:var(--g-cyan);font-weight:600;font-size:14px;background:rgba(0,255,255,.08)}
+.badge-pink{border-color:rgba(255,20,147,.55);color:#FF9AD1;background:rgba(255,20,147,.1)}
+.badge-purple{border-color:rgba(123,47,255,.6);color:#C9B1FF;background:rgba(123,47,255,.14)}
+/* 表单 */
+.form{max-width:580px;padding:30px;display:grid;gap:18px}
+.field{display:grid;gap:8px}
+.field label{font-weight:600}
+input[type=text],input[type=email],textarea{font:16px var(--font-body);color:var(--ink);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;transition:border-color .3s ease,box-shadow .3s ease}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--g-cyan);outline-offset:2px;border-color:var(--g-cyan);box-shadow:0 0 20px rgba(0,255,255,.2)}
+::placeholder{color:#7C86A8}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+.sw{height:76px;border-radius:14px;border:1px solid var(--line)}
+.sw-blue{background:var(--g-blue);box-shadow:0 6px 24px rgba(0,128,255,.4)}
+.sw-magenta{background:var(--g-magenta);box-shadow:0 6px 24px rgba(255,20,147,.4)}
+.sw-cyan{background:var(--g-cyan);box-shadow:0 6px 24px rgba(0,255,255,.35)}
+.sw-purple{background:var(--g-purple);box-shadow:0 6px 24px rgba(123,47,255,.4)}
+.sw-bg{background:var(--bg)}
+.sw-ink{background:var(--ink)}
+.swatch p{font-weight:600;margin-top:8px}
+.swatch code{font-size:13px;color:var(--muted)}
+/* 字体级阶 */
+.trow{display:grid;gap:4px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tmeta{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.t-display{font-family:var(--font-display);font-size:46px;font-weight:700;line-height:1.1}
+.t-h{font-family:var(--font-display);font-size:26px;font-weight:700}
+.t-body{font-size:16px;max-width:46em}
+.t-label{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--g-cyan)}
+/* 页脚 */
+footer{border-top:1px solid var(--line);background:rgba(6,10,28,.6);margin-top:32px}
+.foot{padding:36px 20px;display:grid;gap:12px}
+.foot-links{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+.foot-links a{color:var(--muted);font-weight:600;text-decoration:none}
+.foot-links a:hover{color:var(--g-cyan)}
+.gen{font-size:13px;color:var(--muted)}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.grad-text{color:var(--g-cyan);background:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c2-6 4-14 4-14s3 9 4 9 3-6 3-6 2 7 5 11"/></svg></span>
+      极光 UI <span style="color:var(--muted);font-size:12px">Aurora</span>
+    </a>
+    <ul>
+      <li><a href="#features">特性</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="#form">预约演示</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Aurora UI · 北极光渐变</p>
+        <h1>让界面像<span class="grad-text">极光</span>一样缓缓流动</h1>
+        <p class="lead">多组径向渐变以 8–12 秒的呼吸节奏漂移，screen 混合模式层层提亮，蓝—洋红—青的互补色在夜空底上晕出大气氛围。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#form">开始创作</a>
+          <a class="btn btn-secondary" href="#features">查看案例</a>
+        </div>
+      </div>
+      <div class="scene" aria-hidden="true">
+        <div class="ring"></div>
+        <div class="sphere"></div>
+      </div>
+    </div>
+  </section>
+  <section aria-label="风格信息">
+    <div class="container">
+      <h2 class="sr-only">风格信息</h2>
+      <ul class="chips">
+        <li class="glass"><span>类别</span><strong>通用 General</strong></li>
+        <li class="glass"><span>年代</span><strong>2020s 现代</strong></li>
+        <li class="glass"><span>复杂度</span><strong>中 Medium</strong></li>
+        <li class="glass"><span>最适合</span><strong>现代 SaaS · 创意机构 · 音乐平台 · Hero 区</strong></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="container">
+      <h2>风格特性</h2>
+      <p class="sub">极光 UI 的三个关键视觉指纹，全部由 CSS 渐变与混合模式实现。</p>
+      <div class="grid3">
+        <article class="glass card">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c2-6 4-14 4-14s3 9 4 9 3-6 3-6 2 7 5 11"/></svg></span>
+          <h3>流动网格渐变</h3>
+          <p>多组 radial-gradient 叠成极光幕布，background-size 200% 让色彩有足够的漂移空间。</p>
+        </article>
+        <article class="glass card">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></span>
+          <h3>8–12 秒循环动画</h3>
+          <p>极光层以 8s 与 12s 两个错拍的 transform 动画缓慢漂移，永不重复、永不打扰。</p>
+        </article>
+        <article class="glass card">
+          <span class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></svg></span>
+          <h3>混合模式叠加</h3>
+          <p>mix-blend-mode: screen 相互提亮，saturate(1.2) 增艳，色层交叠处泛出虹彩光晕。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sub">渐变主按钮悬停时色彩滑移并加深辉光，玻璃按钮亮起青色描边。</p>
+      <div class="glass panel">
+        <div class="btn-row">
+          <button class="btn btn-primary" type="button">开始创作</button>
+          <button class="btn btn-secondary" type="button">查看案例</button>
+          <button class="btn btn-ghost" type="button">稍后再说</button>
+          <button class="btn" type="button" disabled>即将上线</button>
+        </div>
+        <div class="ctrl">
+          <input class="switch" type="checkbox" role="switch" id="breath" checked>
+          <label for="breath">开启极光呼吸动画</label>
+        </div>
+        <div class="badges">
+          <span class="badge">Beta 公测</span>
+          <span class="badge badge-pink">新功能</span>
+          <span class="badge badge-purple">PRO 专享</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="container">
+      <h2>表单示例</h2>
+      <p class="sub">半透明玻璃输入框，聚焦时亮起青色焦点环与辉光。</p>
+      <form class="glass form" action="#" method="post">
+        <div class="field">
+          <label for="name">你的名字</label>
+          <input id="name" name="name" type="text" placeholder="例如：林小北" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="mail">工作邮箱</label>
+          <input id="mail" name="mail" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="brief">项目描述</label>
+          <textarea id="brief" name="brief" rows="4" placeholder="想做一个什么样的极光页面？"></textarea>
+        </div>
+        <div><button class="btn btn-primary" type="submit">预约演示</button></div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <p class="sub">蓝—洋红—青的互补色三角，配夜空深底与星光白文本。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="sw sw-blue"></div><p>电光蓝</p><code>#0080FF</code></div>
+        <div class="swatch"><div class="sw sw-magenta"></div><p>洋红</p><code>#FF1493</code></div>
+        <div class="swatch"><div class="sw sw-cyan"></div><p>极光青</p><code>#00FFFF</code></div>
+        <div class="swatch"><div class="sw sw-purple"></div><p>夜幕紫</p><code>#7B2FFF</code></div>
+        <div class="swatch"><div class="sw sw-bg"></div><p>夜空底</p><code>#0B1026</code></div>
+        <div class="swatch"><div class="sw sw-ink"></div><p>星光白</p><code>#F2F6FF</code></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <p class="sub">Space Grotesk 展示标题 + Inter 正文的四档级阶。</p>
+      <div class="trow"><p class="tmeta">显示级 · Space Grotesk Bold · 46px</p><p class="t-display">极光在夜空流动</p></div>
+      <div class="trow"><p class="tmeta">标题 · Space Grotesk Bold · 26px</p><p class="t-h">卡片小节标题</p></div>
+      <div class="trow"><p class="tmeta">正文 · Inter Regular · 16px</p><p class="t-body">正文使用星光白，在夜空深底上保持远超 4.5:1 的对比度；极光只做背景氛围，从不干扰阅读。</p></div>
+      <div class="trow"><p class="tmeta">标签 · Inter SemiBold · 12px</p><p class="t-label">Aurora Label · 标签样式</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top"><span class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c2-6 4-14 4-14s3 9 4 9 3-6 3-6 2 7 5 11"/></svg></span>极光 UI</a>
+    <ul class="foot-links">
+      <li><a href="#features">风格总览</a></li>
+      <li><a href="#palette">配色系统</a></li>
+      <li><a href="#form">联系我们</a></li>
+    </ul>
+    <p style="color:var(--muted)">© 2026 Aurora Lab · 保留所有权利</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 10 生成</p>
+  </div>
+</footer>
+</body>
+</html>

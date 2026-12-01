@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29 热力图风格 · 风格演示</title>
+<meta name="description" content="热力图风格演示：冷（蓝）到热（红）的渐变色格矩阵、强度图例与悬停提示，让数据密度与热点一眼可见。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--heatmap-cool:#0080FF;--heatmap-neutral:#FFF3B0;--heatmap-hot:#E00000;--cell-size:24px;--legend-width:220px;--tooltip-bg:rgba(0,0,0,.9);
+--bg:#F8FAFC;--card:#FFFFFF;--ink:#111827;--muted:#4B5563;--line:#E5E7EB;--accent:#0062C4;--accent-deep:#004E9E;--focus:#0062C4}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:60px}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--accent);flex:none}
+.nav-links{display:none;gap:1.3rem;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:var(--accent-deep);text-decoration:underline}
+.nav>.btn{margin-left:auto}
+@media(min-width:780px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;border-radius:9px;padding:.6rem 1.2rem;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.btn-sm{padding:.35rem .85rem;font-size:.88rem}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-deep);box-shadow:0 6px 16px rgba(0,98,196,.3);transform:translateY(-1px)}
+.btn-outline{background:#fff;color:var(--accent-deep);border-color:var(--accent)}
+.btn-outline:hover{background:#EFF6FF;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{color:var(--ink);background:#EEF2F7}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.7rem}
+h1{font-size:clamp(1.9rem,4.6vw,2.7rem);line-height:1.25;margin-bottom:.9rem}
+h1 .hot{background:linear-gradient(90deg,var(--heatmap-cool),#FF8C42,var(--heatmap-hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);margin-bottom:.4rem}
+.lede,.sec-lede{color:var(--muted);max-width:36em}
+.lede{margin-bottom:1.4rem}
+.sec-lede{margin-bottom:1.3rem}
+.sec{padding:2.6rem 0}
+.hero{padding:2.8rem 0;background:linear-gradient(180deg,#EFF6FF,var(--bg))}
+.hero-grid{display:grid;gap:1.8rem;align-items:center}
+@media(min-width:940px){.hero-grid{grid-template-columns:.9fr 1.1fr}}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.heatcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 12px 32px rgba(17,24,39,.1)}
+.hm-title{font-weight:700;margin-bottom:.7rem}
+.hgrid{display:grid;grid-template-columns:auto repeat(12,1fr);gap:3px;align-items:stretch}
+.hhead span,.rl{font-size:11px;color:var(--muted);text-align:center;align-self:center;font-variant-numeric:tabular-nums}
+.rl{padding-right:6px;text-align:right}
+.hrow,.hhead{display:grid;grid-template-columns:subgrid;grid-column:1/-1}
+.c{position:relative;min-height:var(--cell-size);border-radius:4px;transition:transform .18s ease}
+.c:hover{transform:scale(1.22);z-index:6;outline:2px solid var(--ink)}
+.c:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--tooltip-bg);color:#fff;font-size:12px;font-weight:600;white-space:nowrap;padding:4px 9px;border-radius:6px;z-index:7;pointer-events:none}
+.l0{background:#0080FF}.l1{background:#5CA9FF}.l2{background:#B3D4FF}.l3{background:#FFF3B0}.l4{background:#FFD23F}.l5{background:#FF8C42}.l6{background:#FF5A36}.l7{background:#E00000}
+.legend{display:flex;align-items:center;gap:.6rem;margin-top:1rem;font-size:.86rem;color:var(--muted)}
+.lg-bar{height:12px;flex:1;max-width:var(--legend-width);border-radius:6px;background:linear-gradient(90deg,#0080FF,#B3D4FF,#FFF3B0,#FFD23F,#FF8C42,#E00000);border:1px solid rgba(0,0,0,.08)}
+.hm-note{font-size:.88rem;color:var(--muted);margin-top:.7rem}
+.meta{padding:1.4rem 0;border-block:1px solid var(--line);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.9rem;color:var(--muted)}
+.chip strong{color:var(--accent-deep);font-size:.78rem;letter-spacing:.06em}
+.cards{display:grid;gap:1rem}
+@media(min-width:880px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.3rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(17,24,39,.1)}
+.cicon{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;background:linear-gradient(135deg,#EFF6FF,#FEF3C7);color:var(--accent-deep);margin-bottom:.7rem}
+.card h3{font-size:1.05rem;margin-bottom:.35rem}
+.card p{font-size:.95rem;color:var(--muted);margin-bottom:.8rem}
+.demo-cells{display:flex;gap:6px}
+.demo-cells .c{width:34px;min-height:34px}
+.div-bar{height:14px;border-radius:7px;background:linear-gradient(90deg,#0080FF,#F8FAFC 50%,#E00000);border:1px solid rgba(0,0,0,.08)}
+.div-marks{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-top:.35rem;font-variant-numeric:tabular-nums}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1rem}
+.switch-wrap{display:inline-flex;align-items:center;gap:.55rem}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:14px;background:#CBD5E1;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.switch:checked{background:var(--accent)}
+.switch:checked::after{transform:translateX(21px)}
+.switch-wrap label{font-weight:500;cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:.4rem;background:#FEF2F2;color:#991B1B;border:1.5px solid #FECACA;border-radius:999px;padding:.35rem .9rem;font-size:.88rem;font-weight:700}
+.badge i{width:9px;height:9px;border-radius:50%;background:var(--heatmap-hot)}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+.formsec form{max-width:600px}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.95rem}
+.field label{font-weight:600;font-size:.95rem}
+.input,textarea{font:inherit;width:100%;padding:.65rem .85rem;border:1.5px solid #CBD5E1;border-radius:10px;background:#fff;color:var(--ink)}
+.input:hover,textarea:hover{border-color:var(--accent)}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem}
+.swatch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.sw{display:block;height:56px;border-radius:7px;margin-bottom:.45rem;border:1px solid rgba(0,0,0,.08)}
+.swatch strong{display:block;font-size:.9rem}
+.swatch code{font-size:.82rem;color:var(--muted)}
+.trow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.4rem;border-bottom:1px dashed var(--line);padding:.95rem 0}
+.t-display{font-size:clamp(2.1rem,5vw,2.9rem);font-weight:800;background:linear-gradient(90deg,var(--heatmap-cool),var(--heatmap-hot));-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-h{font-size:24px;font-weight:700}
+.t-body{max-width:36em}
+.t-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.t-meta{font-size:.84rem;color:var(--muted)}
+.site-foot{background:#0B1220;color:#CBD5E1;padding:2.4rem 0;margin-top:1.2rem}
+.foot-grid{display:grid;gap:.7rem}
+.brand-f{font-weight:800;color:#fff}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot-links a{color:#CBD5E1}
+.foot-links a:hover{color:#7CB8FF}
+.fine{font-size:.85rem;color:#94A3B8}
+@media(max-width:560px){:root{--cell-size:18px}.hhead span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body id="top">
+<header class="site-head">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v8.6a4.5 4.5 0 1 1-4 0V4z"/><circle cx="12" cy="17" r="1.6"/></svg>
+      热力镜 HeatLens
+    </a>
+    <div class="nav-links"><a href="#features">特性</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></div>
+    <a class="btn btn-primary btn-sm" href="#subscribe">订阅周报</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">BI / Analytics · Heatmap</p>
+        <h1 id="hero-t">让密度显形，<br>让<span class="hot">热点</span>自己说话</h1>
+        <p class="lede">冷蓝到炽红的连续色标，把 84 个时段的用户活跃压进一张矩阵：越暖越忙，越冷越闲。悬停任意色格即可读取精确数值。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">生成热力图
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-outline" href="#palette">查看色标</a>
+        </div>
+      </div>
+      <div class="heatcard">
+        <p class="hm-title">近 7 日 × 各时段活跃度</p>
+        <div class="hgrid" role="img" aria-label="近 7 日各时段活跃热力矩阵：工作日午后最热，峰值出现在周三 12 时，活跃值 92；凌晨普遍低于 20。">
+          <div class="hhead"><span class="rl"></span><span>00</span><span>02</span><span>04</span><span>06</span><span>08</span><span>10</span><span>12</span><span>14</span><span>16</span><span>18</span><span>20</span><span>22</span></div>
+          <div class="hrow"><span class="rl">周一</span><i class="c l0" data-t="周一 00时 · 5"></i><i class="c l0" data-t="周一 02时 · 7"></i><i class="c l1" data-t="周一 04时 · 18"></i><i class="c l2" data-t="周一 06时 · 31"></i><i class="c l4" data-t="周一 08时 · 57"></i><i class="c l5" data-t="周一 10时 · 69"></i><i class="c l5" data-t="周一 12时 · 71"></i><i class="c l6" data-t="周一 14时 · 83"></i><i class="c l5" data-t="周一 16时 · 70"></i><i class="c l4" data-t="周一 18时 · 56"></i><i class="c l2" data-t="周一 20时 · 29"></i><i class="c l1" data-t="周一 22时 · 17"></i></div>
+          <div class="hrow"><span class="rl">周二</span><i class="c l0" data-t="周二 00时 · 6"></i><i class="c l1" data-t="周二 02时 · 16"></i><i class="c l1" data-t="周二 04时 · 19"></i><i class="c l3" data-t="周二 06时 · 44"></i><i class="c l4" data-t="周二 08时 · 58"></i><i class="c l5" data-t="周二 10时 · 72"></i><i class="c l6" data-t="周二 12时 · 81"></i><i class="c l6" data-t="周二 14时 · 84"></i><i class="c l5" data-t="周二 16时 · 72"></i><i class="c l4" data-t="周二 18时 · 59"></i><i class="c l2" data-t="周二 20时 · 31"></i><i class="c l1" data-t="周二 22时 · 18"></i></div>
+          <div class="hrow"><span class="rl">周三</span><i class="c l1" data-t="周三 00时 · 15"></i><i class="c l1" data-t="周三 02时 · 17"></i><i class="c l2" data-t="周三 04时 · 32"></i><i class="c l3" data-t="周三 06时 · 46"></i><i class="c l5" data-t="周三 08时 · 71"></i><i class="c l6" data-t="周三 10时 · 83"></i><i class="c l7" data-t="周三 12时 · 92"></i><i class="c l7" data-t="周三 14时 · 90"></i><i class="c l6" data-t="周三 16时 · 82"></i><i class="c l4" data-t="周三 18时 · 60"></i><i class="c l3" data-t="周三 20时 · 43"></i><i class="c l1" data-t="周三 22时 · 19"></i></div>
+          <div class="hrow"><span class="rl">周四</span><i class="c l0" data-t="周四 00时 · 8"></i><i class="c l1" data-t="周四 02时 · 18"></i><i class="c l2" data-t="周四 04时 · 30"></i><i class="c l3" data-t="周四 06时 · 45"></i><i class="c l5" data-t="周四 08时 · 70"></i><i class="c l6" data-t="周四 10时 · 84"></i><i class="c l7" data-t="周四 12时 · 89"></i><i class="c l6" data-t="周四 14时 · 82"></i><i class="c l5" data-t="周四 16时 · 73"></i><i class="c l4" data-t="周四 18时 · 57"></i><i class="c l2" data-t="周四 20时 · 30"></i><i class="c l1" data-t="周四 22时 · 16"></i></div>
+          <div class="hrow"><span class="rl">周五</span><i class="c l1" data-t="周五 00时 · 14"></i><i class="c l1" data-t="周五 02时 · 19"></i><i class="c l2" data-t="周五 04时 · 33"></i><i class="c l4" data-t="周五 06时 · 59"></i><i class="c l5" data-t="周五 08时 · 72"></i><i class="c l6" data-t="周五 10时 · 80"></i><i class="c l6" data-t="周五 12时 · 83"></i><i class="c l5" data-t="周五 14时 · 74"></i><i class="c l5" data-t="周五 16时 · 69"></i><i class="c l3" data-t="周五 18时 · 44"></i><i class="c l2" data-t="周五 20时 · 32"></i><i class="c l1" data-t="周五 22时 · 20"></i></div>
+          <div class="hrow"><span class="rl">周六</span><i class="c l1" data-t="周六 00时 · 16"></i><i class="c l2" data-t="周六 02时 · 29"></i><i class="c l3" data-t="周六 04时 · 45"></i><i class="c l4" data-t="周六 06时 · 60"></i><i class="c l4" data-t="周六 08时 · 57"></i><i class="c l3" data-t="周六 10时 · 46"></i><i class="c l4" data-t="周六 12时 · 58"></i><i class="c l4" data-t="周六 14时 · 61"></i><i class="c l5" data-t="周六 16时 · 70"></i><i class="c l5" data-t="周六 18时 · 68"></i><i class="c l3" data-t="周六 20时 · 42"></i><i class="c l2" data-t="周六 22时 · 30"></i></div>
+          <div class="hrow"><span class="rl">周日</span><i class="c l0" data-t="周日 00时 · 7"></i><i class="c l1" data-t="周日 02时 · 17"></i><i class="c l2" data-t="周日 04时 · 31"></i><i class="c l3" data-t="周日 06时 · 44"></i><i class="c l3" data-t="周日 08时 · 46"></i><i class="c l3" data-t="周日 10时 · 43"></i><i class="c l3" data-t="周日 12时 · 45"></i><i class="c l4" data-t="周日 14时 · 59"></i><i class="c l4" data-t="周日 16时 · 57"></i><i class="c l3" data-t="周日 18时 · 42"></i><i class="c l2" data-t="周日 20时 · 28"></i><i class="c l1" data-t="周日 22时 · 15"></i></div>
+        </div>
+        <div class="legend"><span>冷 0</span><span class="lg-bar" aria-hidden="true"></span><span>100 热</span></div>
+        <p class="hm-note">摘要：峰值 92（周三 12 时）；工作日 10–16 时为持续热区，周末整体转温。</p>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap chips">
+      <span class="chip"><strong>类别</strong>BI / Analytics</span>
+      <span class="chip"><strong>年代</strong>2020s Modern</span>
+      <span class="chip"><strong>复杂度</strong>中 Medium</span>
+      <span class="chip"><strong>最适合</strong>相关性矩阵 · 行为热区 · 地理强度分析</span>
+      <span class="chip"><strong>提示</strong>冷暖渐变 + 数值标注（色盲替代）</span>
+    </div>
+  </section>
+  <section class="sec" id="features" aria-labelledby="ft-t">
+    <div class="wrap">
+      <h2 id="ft-t">热力语言的三个要素</h2>
+      <p class="sec-lede">一套连续色标、一层悬停提示、一份发散色板——组成完整的强度可视化语言。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4a2 2 0 0 1 4 0v8.6a4.5 4.5 0 1 1-4 0V4z"/><circle cx="12" cy="17" r="1.6"/></svg></span>
+          <h3>连续色标</h3>
+          <p>从 #0080FF 的冷蓝经中性暖黄过渡到 #E00000 的炽红，色相与明度同时变化，强度差一眼可辨。</p>
+          <div class="lg-bar" role="img" aria-label="从冷蓝到炽红的连续色标"></div>
+        </article>
+        <article class="card">
+          <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6.5 2L10 19 5 3z"/></svg></span>
+          <h3>悬停即知</h3>
+          <p>色格悬停放大 1.22 倍并弹出深底浮层，展示维度与精确数值。试试下面三格：</p>
+          <div class="demo-cells"><i class="c l2" data-t="低 · 30"></i><i class="c l5" data-t="中 · 70"></i><i class="c l7" data-t="峰 · 92"></i></div>
+        </article>
+        <article class="card">
+          <span class="cicon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h6M7 5v6"/><path d="M14 16h6"/><path d="M3 21L21 3"/></svg></span>
+          <h3>发散色板</h3>
+          <p>正负偏差用双端发散色：蓝为低于基准、红为高于基准，中点留白，适合同比与相关性。</p>
+          <div class="div-bar" role="img" aria-label="发散色板：负值为蓝，正值为红，中点为白"></div>
+          <div class="div-marks"><span>-50</span><span>0</span><span>+50</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="controls" aria-labelledby="c-t">
+    <div class="wrap">
+      <h2 id="c-t">按钮与控件</h2>
+      <div class="panel">
+        <div class="ctl-row">
+          <button class="btn btn-primary" type="button">主按钮 · 生成热力图</button>
+          <button class="btn btn-outline" type="button">次按钮 · 色盲安全色</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 下载 PNG</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 渲染中</button>
+        </div>
+        <div class="ctl-row">
+          <span class="switch-wrap"><input type="checkbox" id="labels" class="switch" checked><label for="labels">显示数值标注（色盲替代）</label></span>
+          <span class="badge"><i aria-hidden="true"></i>峰值 92 · 周三 12 时</span>
+        </div>
+        <p class="note">悬停按钮出现加深与投影，按下下沉 1px，禁用态降低不透明度并锁定指针。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec formsec" id="subscribe" aria-labelledby="f-t">
+    <div class="wrap">
+      <h2 id="f-t">订阅热力周报</h2>
+      <p class="sec-lede">每周一上午，把上周的活跃热区与冷区变化寄到你的邮箱。</p>
+      <form class="panel" action="#" method="post">
+        <div class="field"><label for="s-src">数据源名称</label><input class="input" id="s-src" name="source" type="text" placeholder="例如：App 用户行为日志"></div>
+        <div class="field"><label for="s-mail">接收邮箱</label><input class="input" id="s-mail" name="email" type="email" placeholder="name@company.com" autocomplete="email" required></div>
+        <div class="field"><label for="s-dim">关注维度说明</label><textarea id="s-dim" name="dims" rows="4" placeholder="例如：按「星期 × 时段」聚合，重点观察周末回落幅度……"></textarea></div>
+        <button class="btn btn-primary" type="submit">订阅周报</button>
+      </form>
+    </div>
+  </section>
+  <section class="sec" id="palette" aria-labelledby="p-t">
+    <div class="wrap">
+      <h2 id="p-t">配色板</h2>
+      <p class="sec-lede">冷 → 中性 → 热的六档强度色阶，两端即品牌色。</p>
+      <div class="swatches">
+        <div class="swatch"><span class="sw" style="background:#0080FF"></span><strong>极冷蓝</strong><code>#0080FF</code></div>
+        <div class="swatch"><span class="sw" style="background:#B3D4FF"></span><strong>冷雾蓝</strong><code>#B3D4FF</code></div>
+        <div class="swatch"><span class="sw" style="background:#FFF3B0"></span><strong>中性暖黄</strong><code>#FFF3B0</code></div>
+        <div class="swatch"><span class="sw" style="background:#FFD23F"></span><strong>温感金</strong><code>#FFD23F</code></div>
+        <div class="swatch"><span class="sw" style="background:#FF8C42"></span><strong>灼热橙</strong><code>#FF8C42</code></div>
+        <div class="swatch"><span class="sw" style="background:#E00000"></span><strong>炽红</strong><code>#E00000</code></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="type" aria-labelledby="t-t">
+    <div class="wrap">
+      <h2 id="t-t">字体级阶</h2>
+      <div class="trow"><p class="t-display">强度 0 → 100</p><p class="t-meta">显示级 · Inter 800 · 34–46px · 渐变填充</p></div>
+      <div class="trow"><p class="t-h">矩阵标题：近 7 日活跃度</p><p class="t-meta">标题 · Inter/Noto Sans SC 700 · 24px</p></div>
+      <div class="trow"><p class="t-body">正文保持 16px 与 1.6 行高；色格本身不放文字，数值交给悬停浮层与图例说明。</p><p class="t-meta">正文 · Noto Sans SC 400 · 16px</p></div>
+      <div class="trow"><p class="t-label">Legend Label · 图例标签</p><p class="t-meta">标签 · Inter 600 · 12px · 字距 0.1em</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <p class="brand-f">热力镜 HeatLens</p>
+    <nav class="foot-links" aria-label="页脚链接"><a href="#features">特性</a><a href="#subscribe">订阅周报</a><a href="#top">回到顶部</a></nav>
+    <p>© 2026 HeatLens Analytics · 本页仅作 UI 风格演示</p>
+    <p class="fine">由 UI/UX Pro Max 风格库 · 编号 29 生成</p>
+  </div>
+</footer>
+</body>
+</html>

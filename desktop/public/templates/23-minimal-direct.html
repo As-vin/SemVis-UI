@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23 极简直达 · 风格演示</title>
+<meta name="description" content="极简直达落地页风格演示：单列布局、大量留白、唯一 CTA、直接文案与极快加载，适合独立产品与微型 SaaS。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --content-max-width:680px;--spacing-large:4rem;--spacing-huge:6rem;
+  --font-size-body:18px;--line-height:1.6;
+  --color-text:#1A1A1A;--color-muted:#4A4A4A;--color-bg:#FFFFFF;
+  --accent:#0B5FFF;--accent-deep:#0949C6;--line:#E5E5E5;--radius:6px;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:var(--font-size-body);line-height:var(--line-height);color:var(--color-text);background:var(--color-bg)}
+.wrap{max-width:var(--content-max-width);margin-inline:auto;padding-inline:1.5rem}
+section{padding-block:var(--spacing-large)}
+h2{font-size:1.55rem;line-height:1.35;font-weight:700;letter-spacing:-.01em}
+.sec-sub{color:var(--color-muted);margin:.5rem 0 2rem;font-size:1rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+a{color:var(--accent)}
+svg{flex:none}
+/* 导航：静态、极轻 */
+header{border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:64px}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.02rem;color:var(--color-text);text-decoration:none}
+.brand svg{color:var(--accent)}
+.nav-links{display:none;gap:1.4rem;margin-left:auto}
+.nav-links a{color:var(--color-muted);text-decoration:none;font-size:.92rem;font-weight:500}
+.nav-links a:hover{color:var(--color-text);text-decoration:underline}
+.nav>.btn{margin-left:auto}
+@media(min-width:640px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+/* 按钮：唯一的强调色属于唯一的 CTA */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border-radius:var(--radius);border:1px solid transparent;cursor:pointer;text-decoration:none;padding:.65rem 1.3rem;font-size:1rem;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+.btn-accent{background:var(--accent);color:#fff}
+.btn-accent:hover{background:var(--accent-deep)}
+.btn-accent:active{background:#083A9E}
+.btn-outline{background:#fff;color:var(--color-text);border-color:var(--color-text)}
+.btn-outline:hover{background:var(--color-text);color:#fff}
+.btn-plain{background:transparent;color:var(--color-muted);border-color:transparent;text-decoration:underline;text-underline-offset:3px}
+.btn-plain:hover{color:var(--color-text)}
+.btn:disabled{background:#F0F0F0;color:#8A8A8A;border-color:transparent;cursor:not-allowed;text-decoration:none}
+.btn-lg{padding:.85rem 1.9rem;font-size:1.06rem}
+.btn-sm{padding:.45rem 1rem;font-size:.9rem}
+.textlink{color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.textlink:hover{color:var(--accent-deep)}
+/* Hero：大留白 + 直接文案 + 唯一 CTA */
+.hero{padding-block:var(--spacing-huge) var(--spacing-large);text-align:left}
+.eyebrow{font-size:.86rem;font-weight:600;color:var(--color-muted);letter-spacing:.14em}
+h1{font-size:clamp(2.3rem,7vw,3.4rem);line-height:1.14;letter-spacing:-.02em;font-weight:700;margin:1.1rem 0 1.2rem}
+.lead{color:var(--color-muted);max-width:30em}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem;margin-top:2.2rem}
+/* 信息条 */
+.meta{border-block:1px solid var(--line);padding-block:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem}
+.chip{display:inline-flex;gap:.4rem;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.84rem;font-weight:500;color:var(--color-muted)}
+.chip b{color:var(--color-text);font-weight:700}
+/* 特性卡：单列、细边框、零阴影 */
+.cards{display:grid;gap:1rem}
+.card{display:flex;gap:1.1rem;align-items:flex-start;border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:border-color .15s ease}
+.card:hover{border-color:var(--color-text)}
+.card svg{color:var(--color-text);margin-top:.2rem}
+.card h3{font-size:1.12rem;margin-bottom:.35rem}
+.card p{color:var(--color-muted);font-size:1rem}
+/* 控件 */
+.control-grid{display:flex;flex-wrap:wrap;gap:2.2rem}
+.control-col{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;min-width:200px}
+.control-col h3{font-size:.98rem}
+.switch-row{display:flex;align-items:center;gap:.7rem}
+.switch{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:999px;background:#D4D4D4;position:relative;cursor:pointer;transition:background .15s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .15s}
+.switch:checked{background:var(--color-text)}
+.switch:checked::after{transform:translateX(20px)}
+.switch-row label{font-weight:500;font-size:.95rem;margin:0}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:600;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--color-muted)}
+.badge-dark{background:var(--color-text);color:#fff;border-color:var(--color-text)}
+/* 表单：细线输入框 */
+.field{margin-bottom:1.1rem}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.input,textarea{width:100%;height:48px;border:1px solid #C9C9C9;border-radius:var(--radius);padding:.6rem .85rem;font:inherit;font-size:1rem;color:var(--color-text);background:#fff}
+textarea{height:auto;min-height:110px;resize:vertical}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.hint{font-size:.82rem;color:var(--color-muted);margin-top:.55rem}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.9rem}
+.swatch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.swatch .c{height:64px}
+.swatch .t{padding:.55rem .7rem;font-size:.8rem;line-height:1.45}
+.swatch .t b{display:block;font-size:.86rem}
+.swatch .t code{color:var(--color-muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 字体级阶 */
+.type-scale{display:grid;gap:1.4rem}
+.type-row{border-bottom:1px solid var(--line);padding-bottom:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+.type-row:last-child{border-bottom:0;padding-bottom:0}
+.type-meta{font-size:.78rem;color:var(--color-muted);font-weight:600;letter-spacing:.06em}
+.t-display{font-weight:700;font-size:clamp(2.1rem,5vw,2.9rem);line-height:1.15;letter-spacing:-.02em}
+.t-h{font-weight:600;font-size:1.55rem;line-height:1.3}
+.t-body{font-size:1.06rem;max-width:36em}
+.t-label{font-size:.82rem;font-weight:500;letter-spacing:.12em;color:var(--color-muted)}
+/* 页脚 */
+footer{border-top:1px solid var(--line);padding-block:2.4rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;margin-bottom:1.1rem}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot-links a{color:var(--color-muted);text-decoration:none;font-size:.88rem}
+.foot-links a:hover{color:var(--color-text);text-decoration:underline}
+.copyright{font-size:.84rem;color:var(--color-muted)}
+.gen{font-size:.78rem;color:var(--color-muted);margin-top:.25rem}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header id="top">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12.5 9.5L15 12l-2.5 2.5"/></svg>极简直达</a>
+    <div class="nav-links">
+      <a href="#features">为什么快</a><a href="#form">开始</a><a href="#palette">配色</a>
+    </div>
+    <a class="btn btn-outline btn-sm" href="#form">开始使用</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="首屏">
+    <div class="wrap">
+      <p class="eyebrow">极简直达 · 落地页风格</p>
+      <h1>更少的元素，<br>更快的决定。</h1>
+      <p class="lead">这一页没有轮播图、没有弹窗，也没有第二个按钮。读完三句话，你就知道要不要开始——这正是极简直达的全部逻辑。</p>
+      <div class="hero-cta">
+        <a class="btn btn-accent btn-lg" href="#form">开始使用</a>
+        <a class="textlink" href="#features">先看看它为什么快 ↓</a>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap chips">
+      <span class="chip"><b>类别</b>Landing Page · 落地页</span>
+      <span class="chip"><b>年代</b>2020s Modern</span>
+      <span class="chip"><b>复杂度</b>中等 Medium</span>
+      <span class="chip"><b>最适合</b>独立产品 · 咨询服务 · 微型 SaaS</span>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <h2>三个克制的设计决定</h2>
+      <p class="sec-sub">每一处「没有」，都是为了让访客更快抵达那一个按钮。</p>
+      <div class="cards">
+        <article class="card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h9"/></svg>
+          <div>
+            <h3>单列阅读流</h3>
+            <p>内容装进 680px 的单列容器，视线只有一条向下的路径，没有左右摇摆的犹豫。</p>
+          </div>
+        </article>
+        <article class="card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>
+          <div>
+            <h3>唯一的 CTA</h3>
+            <p>强调色只出现在一个行动上。选择越少，行动越快——整页的蓝色都在为它让路。</p>
+          </div>
+        </article>
+        <article class="card">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 13.5h5.5l-1 7.5 8-10.5H12z"/></svg>
+          <div>
+            <h3>为速度而生</h3>
+            <p>没有大图与重脚本，页面体积小于 500KB、两秒内可交互。快，本身就是一种说服力。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section aria-label="按钮与控件">
+    <div class="wrap">
+      <h2>按钮与控件</h2>
+      <p class="sec-sub">样式演示区：极简风格下的状态差异只靠颜色深浅与边框，不靠阴影。</p>
+      <div class="control-grid">
+        <div class="control-col">
+          <h3>按钮状态</h3>
+          <button class="btn btn-accent" type="button">主按钮 · 开始使用</button>
+          <button class="btn btn-outline" type="button">次按钮 · 查看定价</button>
+          <button class="btn btn-plain" type="button">幽灵按钮 · 稍后再说</button>
+          <button class="btn btn-accent" type="button" disabled>禁用 · 暂不可用</button>
+        </div>
+        <div class="control-col">
+          <h3>开关</h3>
+          <div class="switch-row">
+            <input type="checkbox" id="sw23" class="switch" checked>
+            <label for="sw23">仅接收必要通知</label>
+          </div>
+        </div>
+        <div class="control-col">
+          <h3>徽章</h3>
+          <span class="badge">轻量 · 小于 500KB</span>
+          <span class="badge badge-dark">加载 &lt; 2 秒</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <h2>只需 30 秒，马上开始</h2>
+      <p class="sec-sub">填两格、写一句话，我们直接回邮件——没有销售电话。</p>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="f23-name">您的称呼</label>
+          <input class="input" type="text" id="f23-name" name="name" placeholder="例如：陈一" required>
+        </div>
+        <div class="field">
+          <label for="f23-mail">邮箱</label>
+          <input class="input" type="email" id="f23-mail" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="f23-msg">想解决的问题</label>
+          <textarea id="f23-msg" name="message" placeholder="一句话就够了。"></textarea>
+        </div>
+        <button class="btn btn-accent btn-lg" type="submit">提交 →</button>
+        <p class="hint">我们只用邮箱回复你，不发广告、不打电话。</p>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <h2>配色板</h2>
+      <p class="sec-sub">单色为主，唯一的强调色只留给唯一的行动。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#1A1A1A"></div><p class="t"><b>墨黑</b><code>#1A1A1A</code></p></div>
+        <div class="swatch"><div class="c" style="background:#4A4A4A"></div><p class="t"><b>石灰</b><code>#4A4A4A</code></p></div>
+        <div class="swatch"><div class="c" style="background:#0B5FFF"></div><p class="t"><b>直达蓝</b><code>#0B5FFF</code></p></div>
+        <div class="swatch"><div class="c" style="background:#E5E5E5"></div><p class="t"><b>雾线灰</b><code>#E5E5E5</code></p></div>
+        <div class="swatch"><div class="c" style="background:#FFFFFF;border-bottom:1px solid #E5E5E5"></div><p class="t"><b>纸白</b><code>#FFFFFF</code></p></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <h2>字体级阶</h2>
+      <p class="sec-sub">一套 Inter 走完全程：靠字重与字号分层，不引入第二种字体。</p>
+      <div class="type-scale">
+        <div class="type-row"><p class="type-meta">显示级 · Inter Bold 700 · 34–46px</p><p class="t-display">少，即是快。</p></div>
+        <div class="type-row"><p class="type-meta">标题 · Inter SemiBold 600 · 25px</p><p class="t-h">一句话讲清楚价值</p></div>
+        <div class="type-row"><p class="type-meta">正文 · Inter Regular 400 · 18px</p><p class="t-body">大量留白不是浪费空间，而是替访客过滤信息：留下的每一个字，都值得被读到。</p></div>
+        <div class="type-row"><p class="type-meta">标签 · Inter Medium 500 · 13px · 加宽字距</p><p class="t-label">极简 · 直达 · 快加载</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12.5 9.5L15 12l-2.5 2.5"/></svg>极简直达</a>
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="#features">为什么快</a><a href="#form">开始使用</a><a href="#palette">配色板</a><a href="#type">字体级阶</a>
+    </nav>
+  </div>
+  <div class="wrap">
+    <p class="copyright">© 2026 极简直达 Minimal &amp; Direct · 风格演示页 · 仅供设计学习参考</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 23 生成</p>
+  </div>
+</footer>
+</body>
+</html>

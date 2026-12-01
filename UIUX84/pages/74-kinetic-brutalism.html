@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>74 动态野兽派（移动端） · 风格演示</title>
+<meta name="description" content="动态野兽派移动端风格演示：酸性黄跑马灯、大写巨字、2px 边框、零圆角与卡片反色泛滥。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#09090B; --fg:#FAFAFA; --muted:#27272A; --muted-fg:#A1A1AA;
+  --accent:#DFE104; --accent-fg:#000000; --border:#3F3F46;
+  --radius:0; --bw:2px; --marquee-speed:5s; --press:100ms;
+  --font:"Space Grotesk","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-weight:500;background:var(--accent);color:var(--fg);line-height:1.6;display:flex;justify-content:center;padding:22px 10px 44px}
+::selection{background:var(--accent);color:#000}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* ===== 手机机身 ===== */
+.phone{width:100%;max-width:430px;background:var(--bg);border:3px solid #000;border-radius:44px;overflow:clip;box-shadow:10px 10px 0 #000;position:relative}
+.status{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 26px 10px;background:var(--bg);border-bottom:var(--bw) solid var(--border);font-size:15px;font-weight:700;letter-spacing:1px}
+.dock{position:sticky;bottom:0;z-index:40;background:var(--bg);border-top:var(--bw) solid var(--border);display:flex;justify-content:center;padding:12px 0 10px}
+.dock .home{width:132px;height:5px;background:var(--accent)}
+/* ===== 顶部导航 ===== */
+.site-head{border-bottom:var(--bw) solid var(--border)}
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:6px 14px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--fg);text-decoration:none;font-size:16px;padding:9px 4px;margin-right:auto}
+.brand .logo{width:30px;height:30px;background:var(--accent);border:2px solid #000;display:grid;place-items:center;flex:none}
+.nav-link{color:var(--muted-fg);text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:13px 8px;min-height:44px;display:inline-flex;align-items:center;transition:background var(--press) linear,color var(--press) linear}
+.nav-link:hover{background:var(--fg);color:#000}
+.nav-cta{margin-left:4px;background:var(--accent);color:#000;border:2px solid var(--accent);text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:12px 14px;min-height:44px;display:inline-flex;align-items:center;transition:background var(--press) linear,color var(--press) linear}
+.nav-cta:hover{background:var(--fg);border-color:var(--fg)}
+.nav-cta:active{background:var(--bg);color:var(--accent)}
+/* ===== Hero ===== */
+.hero{padding:36px 22px 30px;border-bottom:var(--bw) solid var(--border);overflow:hidden}
+.hero-inner{transform-origin:50% 0}
+.eyebrow{display:inline-block;background:var(--accent);color:#000;font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:7px 10px;border:2px solid #000}
+h1{font-size:clamp(46px,15vw,64px);line-height:.95;letter-spacing:-1px;text-transform:uppercase;font-weight:700;margin:18px 0 14px}
+h1 .hollow{color:transparent;-webkit-text-stroke:2.5px var(--accent)}
+.sub{color:var(--muted-fg);font-size:17px;max-width:34ch}
+.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+/* ===== 跑马灯 ===== */
+.marquee{overflow:hidden;white-space:nowrap;background:var(--accent);color:#000;border-bottom:var(--bw) solid var(--border);padding:10px 0}
+.marquee .track{display:inline-flex;width:max-content;animation:roll var(--marquee-speed) linear infinite}
+.marquee span{font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.marquee.dark{background:var(--bg);color:var(--accent);border-top:var(--bw) solid var(--border)}
+.marquee.dark .track{animation-direction:reverse}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* ===== 信息条 ===== */
+.info{display:flex;flex-wrap:wrap;gap:8px;padding:18px 22px;border-bottom:var(--bw) solid var(--border)}
+.chip{border:2px solid var(--border);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:11px 12px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.chip.acc{background:var(--accent);color:#000;border-color:var(--accent)}
+/* ===== 通用小节 ===== */
+.sec{padding:30px 22px;border-bottom:var(--bw) solid var(--border)}
+.sec-tag{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--muted-fg);text-transform:uppercase}
+h2{font-size:30px;text-transform:uppercase;letter-spacing:-.5px;line-height:1.15;margin:6px 0 18px}
+/* ===== 特性卡片（反色泛滥） ===== */
+.card{border:2px solid var(--fg);padding:18px;margin-bottom:12px;cursor:pointer;transition:background var(--press) linear,color var(--press) linear,border-color var(--press) linear}
+.card:hover{border-color:var(--accent)}
+.card:active{background:var(--accent);border-color:var(--accent);color:#000}
+.card:active .icon-box{border-color:#000;color:#000}
+.card:active p{color:#000}
+.icon-box{width:46px;height:46px;border:2px solid var(--accent);color:var(--accent);display:grid;place-items:center;margin-bottom:12px}
+.card h3{font-size:20px;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.card p{color:var(--muted-fg);font-size:16px}
+/* ===== 按钮与控件 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 20px;font:inherit;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:1.5px;border:2px solid var(--fg);border-radius:var(--radius);background:transparent;color:var(--fg);cursor:pointer;text-decoration:none;transition:background var(--press) linear,color var(--press) linear,border-color var(--press) linear}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#000}
+.btn-primary:hover{background:var(--fg);border-color:var(--fg)}
+.btn-primary:active{background:var(--bg);color:var(--accent);border-color:var(--accent)}
+.btn-primary:focus-visible{outline-color:var(--fg)}
+.btn-secondary:hover{background:var(--fg);color:#000}
+.btn-secondary:active{background:var(--accent);border-color:var(--accent);color:#000}
+.btn-ghost{border-color:transparent;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.btn-ghost:hover{border-color:var(--fg)}
+.btn-ghost:active{background:var(--accent);border-color:var(--accent);color:#000}
+.btn:disabled{background:var(--muted);border-color:var(--muted);color:var(--muted-fg);cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.ctl-line{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px solid var(--border);padding:10px 14px;min-height:60px;margin-top:14px}
+.ctl-line .lab{font-weight:700;font-size:16px}
+.sw{appearance:none;-webkit-appearance:none;width:66px;height:34px;border:2px solid var(--fg);background:var(--muted);position:relative;cursor:pointer;flex:none;transition:background var(--press) linear,border-color var(--press) linear}
+.sw::before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;background:var(--fg);transition:transform var(--press) linear}
+.sw:checked{background:var(--accent);border-color:var(--accent)}
+.sw:checked::before{transform:translateX(32px);background:#000}
+.badge{display:inline-flex;align-items:center;border:2px solid var(--accent);color:var(--accent);font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:8px 10px}
+.badge.solid{background:var(--accent);color:#000}
+.state-note{margin-top:14px;font-size:13px;color:var(--muted-fg)}
+/* ===== 表单 ===== */
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px}
+.field input,.field textarea{width:100%;min-height:52px;background:var(--bg);border:2px solid var(--border);border-radius:var(--radius);color:var(--fg);font:inherit;font-size:16px;padding:13px 14px}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted-fg)}
+.field input:focus-visible,.field textarea:focus-visible{border-color:var(--fg)}
+/* ===== 配色板 ===== */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swatch{border:2px solid var(--border)}
+.swatch i{display:block;height:60px}
+.swatch b{display:block;padding:8px;font-size:12px;letter-spacing:1px}
+/* ===== 字体级阶 ===== */
+.type-row{border-bottom:2px solid var(--border);padding:14px 0}
+.type-row:last-child{border-bottom:0}
+.type-row small{display:block;color:var(--muted-fg);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.t-display{font-size:44px;font-weight:700;line-height:.95;text-transform:uppercase;letter-spacing:-1px}
+.t-title{font-size:26px;font-weight:700;line-height:1.2}
+.t-body{font-size:17px;line-height:1.6}
+.t-label{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+/* ===== 页脚 ===== */
+footer{padding:28px 22px 20px}
+.foot-brand{font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:18px;margin-bottom:6px}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px;margin:10px 0 6px}
+.foot-links a{color:var(--muted-fg);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;text-decoration:none;padding:12px 10px 12px 0;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{color:var(--accent);text-decoration:underline}
+.copy{color:var(--muted-fg);font-size:13px}
+.gen{color:var(--muted-fg);font-size:12px;letter-spacing:1px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){
+  .marquee .track{animation:none;width:auto;white-space:normal}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <svg width="56" height="12" viewBox="0 0 56 12" fill="none" aria-hidden="true"><rect x="0" y="7" width="3" height="5" fill="currentColor"/><rect x="5" y="5" width="3" height="7" fill="currentColor"/><rect x="10" y="3" width="3" height="9" fill="currentColor"/><rect x="15" y="1" width="3" height="11" fill="currentColor"/><path d="M28 5a8 8 0 0 1 9 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M29.8 7.6a5 5 0 0 1 5.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="32.5" cy="10" r="1.4" fill="currentColor"/><rect x="42.5" y="1.5" width="10" height="9" stroke="currentColor" stroke-width="1.4"/><rect x="44" y="3" width="6" height="6" fill="currentColor"/><rect x="54" y="4" width="2" height="4" fill="currentColor"/></svg>
+  </div>
+  <header class="site-head">
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="#000"/></svg></span>动态野兽派</a>
+      <a class="nav-link" href="#features">特性</a>
+      <a class="nav-link" href="#controls">控件</a>
+      <a class="nav-cta" href="#form">报名</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-label="主视觉">
+      <div class="hero-inner">
+        <p class="eyebrow">Kinetic Brutalism</p>
+        <h1>动力全开<br><span class="hollow">粗野上场</span></h1>
+        <p class="sub">酸性黄 + 富黑，零圆角、2px 硬边。滚动即变形，按压即反色，节奏永不停歇。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">立即体验</a>
+          <a class="btn btn-secondary" href="#features">看看规范</a>
+        </div>
+      </div>
+    </section>
+    <div class="marquee" aria-hidden="true"><div class="track"><span>动态野兽派 /// KINETIC BRUTALISM /// 酸性黄 #DFE104 /// 零圆角 /// 大写巨字 ///&nbsp;</span><span>动态野兽派 /// KINETIC BRUTALISM /// 酸性黄 #DFE104 /// 零圆角 /// 大写巨字 ///&nbsp;</span></div></div>
+    <section class="info" aria-label="风格信息">
+      <span class="chip acc">类别 · 移动端</span>
+      <span class="chip">年代 · 2020s 移动野兽派</span>
+      <span class="chip">复杂度 · 高</span>
+      <span class="chip">最适合 · 品牌旗舰 / 音乐文化 / 限量发售</span>
+    </section>
+    <section class="sec" id="features" aria-label="特性卡片">
+      <p class="sec-tag">01 / Features</p>
+      <h2>运动系统</h2>
+      <article class="card">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="m17 3 4 4-4 4"/><path d="M21 7H7a4 4 0 0 0-4 4"/><path d="m7 21-4-4 4-4"/><path d="M3 17h14a4 4 0 0 0 4-4"/></svg></span>
+        <h3>无限跑马灯</h3>
+        <p>5 秒线性循环，无缓动、无渐隐，硬边裁切贴着 2px 边框滚动。</p>
+      </article>
+      <article class="card">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg></span>
+        <h3>反色泛滥</h3>
+        <p>按压卡片瞬间灌满酸性黄、文字翻黑，100ms 直给不商量。</p>
+      </article>
+      <article class="card">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="8" y="3" width="8" height="18"/><path d="M4 8v8"/><path d="M20 8v8"/></svg></span>
+        <h3>触觉节拍</h3>
+        <p>每次按压对应一次中强度震动示意，节奏感来自克制的双色。</p>
+      </article>
+    </section>
+    <div class="marquee dark" aria-hidden="true"><div class="track"><span>2PX BORDER /// 0 RADIUS /// NO SHADOW /// 100MS PRESS /// 反色泛滥 ///&nbsp;</span><span>2PX BORDER /// 0 RADIUS /// NO SHADOW /// 100MS PRESS /// 反色泛滥 ///&nbsp;</span></div></div>
+    <section class="sec" id="controls" aria-label="按钮与控件">
+      <p class="sec-tag">02 / Controls</p>
+      <h2>按钮与控件</h2>
+      <div class="btn-row">
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn" type="button" disabled>禁用状态</button>
+      </div>
+      <div class="ctl-line">
+        <label class="lab" for="sw74">跑马灯引擎</label>
+        <input class="sw" type="checkbox" id="sw74" checked>
+      </div>
+      <div class="ctl-line">
+        <span class="lab">徽标</span>
+        <span><span class="badge solid">Live 现场</span> <span class="badge">限量发售</span></span>
+      </div>
+      <p class="state-note">悬停反白 / 按压反色（0 圆角、100ms 线性）/ 禁用降为暗锌灰。</p>
+    </section>
+    <section class="sec" id="form" aria-label="表单示例">
+      <p class="sec-tag">03 / Form</p>
+      <h2>现场报名</h2>
+      <form action="#" method="post">
+        <div class="field">
+          <label for="n74">昵称</label>
+          <input id="n74" name="nick" type="text" placeholder="你的街头代号" autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label for="e74">邮箱</label>
+          <input id="e74" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="m74">想说的话</label>
+          <textarea id="m74" name="msg" placeholder="喊一句大写的口号……"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">提交报名</button>
+      </form>
+    </section>
+    <section class="sec" aria-label="配色板">
+      <p class="sec-tag">04 / Palette</p>
+      <h2>配色板</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#DFE104"></i><b>#DFE104</b></div>
+        <div class="swatch"><i style="background:#09090B"></i><b>#09090B</b></div>
+        <div class="swatch"><i style="background:#FAFAFA"></i><b>#FAFAFA</b></div>
+        <div class="swatch"><i style="background:#27272A"></i><b>#27272A</b></div>
+        <div class="swatch"><i style="background:#A1A1AA"></i><b>#A1A1AA</b></div>
+        <div class="swatch"><i style="background:#3F3F46"></i><b>#3F3F46</b></div>
+      </div>
+    </section>
+    <section class="sec" style="border-bottom:0" aria-label="字体级阶">
+      <p class="sec-tag">05 / Type</p>
+      <h2>字体级阶</h2>
+      <div class="type-row"><small>展示级 · Space Grotesk Bold · 44px</small><p class="t-display">巨字冲击</p></div>
+      <div class="type-row"><small>标题 · Space Grotesk Bold · 26px</small><p class="t-title">小节标题一目了然</p></div>
+      <div class="type-row"><small>正文 · Space Grotesk Medium · 17px</small><p class="t-body">正文保持 17px 与 1.6 行高，在纯黑画布上使用锌灰做次级信息。</p></div>
+      <div class="type-row"><small>标签 · 12px · 字距 +3</small><p class="t-label">Label 标签样式</p></div>
+    </section>
+  </main>
+  <footer>
+    <p class="foot-brand">动态野兽派</p>
+    <p class="copy">把街头张贴栏塞进 430px 的机身里。</p>
+    <div class="foot-links">
+      <a href="#top">风格库</a><a href="#features">构建规范</a><a href="#controls">无障碍</a><a href="#form">反馈</a>
+    </div>
+    <p class="copy">© 2026 Kinetic Brutalism Mobile</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 74 生成</p>
+  </footer>
+  <div class="dock" aria-hidden="true"><span class="home"></span></div>
+</div>
+<script>
+(function(){
+  var el=document.querySelector('.hero-inner');
+  if(!el||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var tick=false;
+  addEventListener('scroll',function(){
+    if(tick)return;tick=true;
+    requestAnimationFrame(function(){
+      var y=Math.min(Math.max(scrollY,0)/600,1);
+      el.style.transform='scale('+(1+y*.3)+')';
+      el.style.opacity=String(1-y*.9);
+      tick=false;
+    });
+  },{passive:true});
+})();
+</script>
+</body>
+</html>

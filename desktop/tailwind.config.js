@@ -1,0 +1,135 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+  darkMode: ["class", '[data-theme="dark"]'],
+  theme: {
+    extend: {
+      colors: {
+        /* 品牌色阶梯 — 动态CSS变量 */
+        brand: {
+          50:  "oklch(var(--brand-50) / <alpha-value>)",
+          100: "oklch(var(--brand-100) / <alpha-value>)",
+          200: "oklch(var(--brand-200) / <alpha-value>)",
+          300: "oklch(var(--brand-300) / <alpha-value>)",
+          400: "oklch(var(--brand-400) / <alpha-value>)",
+          500: "oklch(var(--brand-500) / <alpha-value>)",
+          600: "oklch(var(--brand-600) / <alpha-value>)",
+          700: "oklch(var(--brand-700) / <alpha-value>)",
+          800: "oklch(var(--brand-800) / <alpha-value>)",
+          900: "oklch(var(--brand-900) / <alpha-value>)",
+          950: "oklch(var(--brand-950) / <alpha-value>)",
+        },
+        /* 中性色阶梯 — OKLCH(H=250) */
+        neutral: {
+          50:  "oklch(97% 0.01 250 / <alpha-value>)",
+          100: "oklch(92% 0.02 250 / <alpha-value>)",
+          200: "oklch(85% 0.03 250 / <alpha-value>)",
+          300: "oklch(75% 0.04 250 / <alpha-value>)",
+          400: "oklch(65% 0.05 250 / <alpha-value>)",
+          500: "oklch(55% 0.05 250 / <alpha-value>)",
+          600: "oklch(45% 0.045 250 / <alpha-value>)",
+          700: "oklch(35% 0.04 250 / <alpha-value>)",
+          800: "oklch(25% 0.035 250 / <alpha-value>)",
+          900: "oklch(18% 0.03 250 / <alpha-value>)",
+          950: "oklch(12% 0.025 250 / <alpha-value>)",
+        },
+        /* 语义色阶梯 — Success(#56BB96 柔和绿) */
+        success: {
+          50:  "oklch(97% 0.02 160 / <alpha-value>)",
+          100: "oklch(93% 0.04 160 / <alpha-value>)",
+          200: "oklch(87% 0.07 160 / <alpha-value>)",
+          300: "oklch(80% 0.10 160 / <alpha-value>)",
+          400: "oklch(72% 0.13 160 / <alpha-value>)",
+          500: "oklch(65% 0.14 160 / <alpha-value>)",
+          600: "oklch(57% 0.13 160 / <alpha-value>)",
+          700: "oklch(49% 0.11 160 / <alpha-value>)",
+          800: "oklch(41% 0.09 160 / <alpha-value>)",
+          900: "oklch(34% 0.07 160 / <alpha-value>)",
+          950: "oklch(24% 0.05 160 / <alpha-value>)",
+        },
+        /* 语义色阶梯 — Warning(#F2B866 浅暖橙) */
+        warning: {
+          50:  "oklch(97% 0.02 75 / <alpha-value>)",
+          100: "oklch(93% 0.04 75 / <alpha-value>)",
+          200: "oklch(88% 0.07 75 / <alpha-value>)",
+          300: "oklch(82% 0.10 75 / <alpha-value>)",
+          400: "oklch(76% 0.13 75 / <alpha-value>)",
+          500: "oklch(70% 0.14 75 / <alpha-value>)",
+          600: "oklch(62% 0.12 75 / <alpha-value>)",
+          700: "oklch(54% 0.10 75 / <alpha-value>)",
+          800: "oklch(46% 0.09 75 / <alpha-value>)",
+          900: "oklch(38% 0.07 75 / <alpha-value>)",
+          950: "oklch(27% 0.05 75 / <alpha-value>)",
+        },
+        /* 语义色阶梯 — Danger(#E06464 柔和豆沙红) */
+        danger: {
+          50:  "oklch(97% 0.02 25 / <alpha-value>)",
+          100: "oklch(93% 0.04 25 / <alpha-value>)",
+          200: "oklch(87% 0.08 25 / <alpha-value>)",
+          300: "oklch(78% 0.13 25 / <alpha-value>)",
+          400: "oklch(68% 0.17 25 / <alpha-value>)",
+          500: "oklch(60% 0.18 25 / <alpha-value>)",
+          600: "oklch(53% 0.16 25 / <alpha-value>)",
+          700: "oklch(46% 0.14 25 / <alpha-value>)",
+          800: "oklch(39% 0.12 25 / <alpha-value>)",
+          900: "oklch(33% 0.10 25 / <alpha-value>)",
+          950: "oklch(23% 0.07 25 / <alpha-value>)",
+        },
+        /* 语义色阶梯 — Info(#89A3BF 浅灰蓝) */
+        info: {
+          50:  "oklch(97% 0.01 240 / <alpha-value>)",
+          100: "oklch(93% 0.02 240 / <alpha-value>)",
+          200: "oklch(87% 0.04 240 / <alpha-value>)",
+          300: "oklch(79% 0.06 240 / <alpha-value>)",
+          400: "oklch(71% 0.08 240 / <alpha-value>)",
+          500: "oklch(64% 0.09 240 / <alpha-value>)",
+          600: "oklch(56% 0.08 240 / <alpha-value>)",
+          700: "oklch(48% 0.07 240 / <alpha-value>)",
+          800: "oklch(40% 0.06 240 / <alpha-value>)",
+          900: "oklch(33% 0.05 240 / <alpha-value>)",
+          950: "oklch(23% 0.03 240 / <alpha-value>)",
+        },
+        /* 主题语义映射 — 背景色 (随主题切换) */
+        bg: {
+          deepest: "var(--color-bg-deepest)",
+          primary: "var(--color-bg-primary)",
+          card: "var(--color-bg-card)",
+          overlay: "var(--color-bg-overlay)",
+          hover: "var(--color-bg-hover)",
+          active: "var(--color-bg-active)",
+        },
+        /* 主题语义映射 — 文字色 (随主题切换) */
+        text: {
+          primary: "var(--color-text-primary)",
+          secondary: "var(--color-text-secondary)",
+          tertiary: "var(--color-text-tertiary)",
+          disabled: "var(--color-text-disabled)",
+          inverse: "var(--color-text-inverse)",
+        },
+      },
+      fontFamily: {
+        sans: ['"PingFang SC"', '"Microsoft YaHei"', '"Inter"', "sans-serif"],
+        mono: ['"JetBrains Mono"', '"Fira Code"', '"Consolas"', "monospace"],
+      },
+      spacing: {
+        xs: "4px",
+        sm: "8px",
+        md: "16px",
+        lg: "24px",
+        xl: "32px",
+        "2xl": "48px",
+      },
+      borderRadius: {
+        btn: "6px",
+        card: "8px",
+        modal: "12px",
+      },
+      boxShadow: {
+        sm: "0 1px 2px 0 var(--color-shadow-sm)",
+        md: "0 4px 6px -1px var(--color-shadow-md)",
+        lg: "0 10px 15px -3px var(--color-shadow-lg)",
+      },
+    },
+  },
+  plugins: [],
+};

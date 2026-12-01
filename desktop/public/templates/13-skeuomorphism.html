@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 拟物化 · 风格演示</title>
+<meta name="description" content="拟物化（Skeuomorphism）风格演示：木纹、皮革与金属材质，8–12 段渐变、多层写实阴影与 300–500ms 拟真触感动效。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wood:#8B5A2B; --wood-deep:#66391B; --leather:#56351D; --leather-deep:#472A15;
+  --brass:#D9A32F; --brass-deep:#9C6F14; --silver:#C0C0C0;
+  --paper:#F0E6D2; --paper-hi:#FBF4E3; --ink:#2B1D12; --ink-soft:#5A4632; --cream:#FBF3E2;
+  --radius:12px; --dur:400ms; --ease:cubic-bezier(.25,.7,.3,1);
+  --shadow-real:0 1px 2px rgba(43,29,18,.28),0 4px 8px rgba(43,29,18,.22),0 14px 28px rgba(43,29,18,.18);
+  --font-display:'Playfair Display',Georgia,'Noto Serif SC',serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--noise),linear-gradient(180deg,#F4EAD6,#EADCBE);min-width:320px}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:4px}
+.container{width:min(1080px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25}
+svg{display:block}
+/* ── 顶部导航（木纹横梁） ── */
+header{position:sticky;top:0;z-index:50;background:var(--noise),repeating-linear-gradient(92deg,rgba(30,16,6,.16) 0 3px,rgba(30,16,6,0) 3px 9px,rgba(255,226,170,.07) 9px 11px,rgba(30,16,6,0) 11px 19px),linear-gradient(180deg,#8A5A2E 0%,#7B4B28 45%,var(--wood-deep) 100%);box-shadow:inset 0 1px 0 rgba(255,224,168,.35),inset 0 -3px 6px rgba(0,0,0,.35),0 4px 10px rgba(43,29,18,.4)}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--cream);font-family:var(--font-display);font-weight:700;font-size:1.2rem;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.brand-mark{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:#3A2606;background:linear-gradient(180deg,#F7DC8A,#D9A62B 55%,#BC8818);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(122,79,10,.6),0 2px 4px rgba(0,0,0,.4)}
+.nav-links{display:flex;gap:.25rem;flex-wrap:wrap;list-style:none;margin-left:auto}
+.nav-links a{display:inline-block;padding:.45rem .8rem;color:var(--cream);text-decoration:none;font-weight:500;border-radius:8px;text-shadow:0 1px 1px rgba(0,0,0,.5);transition:background var(--dur) var(--ease)}
+.nav-links a:hover{background:rgba(0,0,0,.22);box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+/* ── 按钮（黄铜 11 段渐变 / 拉丝银 10 段） ── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:10px;border:1px solid rgba(60,38,8,.55);font:600 1rem var(--font-body);cursor:pointer;text-decoration:none;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),filter var(--dur) var(--ease)}
+.btn-primary{color:#3A2606;text-shadow:0 1px 0 rgba(255,255,255,.45);background:linear-gradient(180deg,#F7DC8A 0%,#EFC95E 9%,#E5B83F 19%,#D9A62B 31%,#C99420 44%,#BC8818 50%,#C6911C 56%,#D19E24 68%,#DCAC30 80%,#E9BC45 90%,#F3CC63 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 4px rgba(122,79,10,.55),0 2px 3px rgba(43,29,18,.35),0 6px 12px rgba(43,29,18,.28),0 14px 26px rgba(43,29,18,.18)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-secondary{color:#2A2A2A;text-shadow:0 1px 0 rgba(255,255,255,.65);border-color:#7d7d7d;background:linear-gradient(180deg,#FDFDFD 0%,#EDEDED 10%,#DCDCDC 22%,#CFCFCF 36%,#C2C2C2 48%,#B8B8B8 52%,#C6C6C6 64%,#D4D4D4 76%,#E4E4E4 88%,#F4F4F4 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -2px 4px rgba(0,0,0,.28),0 2px 3px rgba(43,29,18,.3),0 6px 12px rgba(43,29,18,.22)}
+.btn-secondary:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.btn-ghost{color:var(--ink);background:transparent;border:1px solid #8A6A3F;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(90,70,50,.25)}
+.btn-ghost:hover{background:rgba(139,90,43,.1)}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 3px 6px rgba(43,29,18,.45),0 1px 2px rgba(43,29,18,.3)}
+.btn:disabled{filter:saturate(.25) opacity(.55);opacity:.55;cursor:not-allowed;transform:none}
+.btn-sm{padding:.5rem 1rem;font-size:.9rem}
+/* ── Hero ── */
+.hero{padding:3.5rem 0 3rem}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+.eyebrow{display:inline-block;font:600 .8rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:#6B4A17;background:linear-gradient(180deg,#F6E7BF,#EAD79F);border:1px solid #C9AE6C;border-radius:999px;padding:.45rem .9rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 1px 2px rgba(43,29,18,.25)}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.4rem);font-weight:800;margin:1rem 0 .8rem;text-shadow:0 1px 0 rgba(255,255,255,.6),0 2px 3px rgba(43,29,18,.18)}
+.hero p{color:var(--ink-soft);max-width:34em;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-visual{display:grid;justify-items:center;gap:1.2rem}
+.dial{width:min(270px,68vw);aspect-ratio:1;border-radius:50%;padding:8%;background:conic-gradient(from 20deg,#D8D8D8,#F5F5F5 8%,#C2C2C2 16%,#ECECEC 24%,#BDBDBD 33%,#F2F2F2 41%,#C6C6C6 50%,#EFEFEF 58%,#BFBFBF 66%,#F4F4F4 75%,#C9C9C9 84%,#EDEDED 92%,#D8D8D8);box-shadow:inset 0 2px 3px rgba(255,255,255,.9),inset 0 -4px 8px rgba(0,0,0,.3),0 8px 14px rgba(43,29,18,.32),0 20px 40px rgba(43,29,18,.26)}
+.dial-face{position:relative;width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(rgba(90,70,50,.35) 0 .6deg,rgba(90,70,50,0) .6deg 30deg),radial-gradient(circle at 35% 28%,#FDF6E4,#EFE2C4 55%,#DCC89E 100%);box-shadow:inset 0 3px 6px rgba(255,255,255,.8),inset 0 -6px 12px rgba(43,29,18,.28),0 2px 4px rgba(43,29,18,.35)}
+.dial-needle{position:absolute;left:50%;top:50%;width:5px;height:40%;border-radius:4px;background:linear-gradient(180deg,#F3CC63,#BC8818);box-shadow:0 1px 3px rgba(43,29,18,.5);transform-origin:50% 100%;transform:translate(-50%,-100%) rotate(38deg);transition:transform 500ms var(--ease)}
+.dial:hover .dial-needle{transform:translate(-50%,-100%) rotate(112deg)}
+.dial-cap{position:absolute;left:50%;top:50%;width:17%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 30%,#FDFDFD,#C9C9C9 60%,#9E9E9E);box-shadow:0 2px 4px rgba(43,29,18,.45),inset 0 1px 0 rgba(255,255,255,.9)}
+.plaque{font:600 .78rem/1 var(--font-body);letter-spacing:.18em;color:#5F430E;padding:.55rem 1.1rem;border-radius:6px;border:1px solid #A87F2A;background:linear-gradient(180deg,#EFC95E,#C99420);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -2px 3px rgba(122,79,10,.5),0 2px 4px rgba(43,29,18,.3);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+/* ── 信息条 ── */
+.chips{display:flex;gap:.8rem;flex-wrap:wrap;padding:1.2rem 0 .4rem}
+.chip{display:flex;flex-direction:column;gap:.15rem;padding:.6rem 1rem;border-radius:10px;border:1px solid #CDB88A;background:var(--noise),linear-gradient(180deg,var(--paper-hi),#EEDFC1);box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(43,29,18,.18)}
+.chip b{font-size:.75rem;letter-spacing:.08em;color:#7A5A21;text-transform:uppercase}
+.chip span{font-weight:600;font-size:.95rem}
+/* ── 区块通用 ── */
+section{padding:2.6rem 0}
+.section-title{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-bottom:.4rem}
+.section-sub{color:var(--ink-soft);margin-bottom:1.8rem;max-width:40em}
+/* ── 特性卡片（皮革 + 缝线） ── */
+.cards{display:grid;gap:1.4rem}
+.card{position:relative;padding:1.8rem 1.6rem;border-radius:var(--radius);border:1px solid #38220F;color:#E4D4B4;background:var(--noise),radial-gradient(130% 150% at 18% 0%,#6B452A 0%,var(--leather) 48%,var(--leather-deep) 100%);box-shadow:inset 0 1px 0 rgba(255,236,190,.18),inset 0 -8px 16px rgba(0,0,0,.4),0 3px 6px rgba(43,29,18,.32),0 14px 28px rgba(43,29,18,.3);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card::before{content:"";position:absolute;inset:9px;border:2px dashed rgba(240,225,195,.38);border-radius:8px;pointer-events:none}
+.card:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,236,190,.18),inset 0 -8px 16px rgba(0,0,0,.4),0 6px 10px rgba(43,29,18,.34),0 22px 44px rgba(43,29,18,.34)}
+.card h3{color:#F5EAD0;font-size:1.25rem;margin:.9rem 0 .5rem}
+.card p{font-size:.95rem}
+.card-icon{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;color:#4A320A;background:linear-gradient(180deg,#F3CC63,#C99420);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 4px rgba(0,0,0,.4)}
+/* ── 控件 ── */
+.panel{padding:1.8rem 1.6rem;border-radius:var(--radius);border:1px solid #D8C6A2;background:var(--noise),linear-gradient(180deg,var(--paper-hi),#F1E5CB);box-shadow:inset 0 2px 0 rgba(255,255,255,.9),var(--shadow-real)}
+.control-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.control-row:last-child{margin-bottom:0}
+.switch-input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:600}
+.switch-track{position:relative;width:64px;height:32px;border-radius:16px;background:linear-gradient(180deg,#D8C7A0,#C4B084);box-shadow:inset 0 2px 5px rgba(43,29,18,.42),inset 0 -1px 0 rgba(255,255,255,.6);transition:background var(--dur) var(--ease)}
+.switch-knob{position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FDFDFD,#D9D9D9 55%,#BDBDBD);box-shadow:0 2px 4px rgba(43,29,18,.45),inset 0 1px 0 rgba(255,255,255,.9);transition:transform var(--dur) var(--ease)}
+.switch-input:checked+.switch .switch-track{background:linear-gradient(180deg,#8F6A1D,#D9A32F)}
+.switch-input:checked+.switch .switch-knob{transform:translateX(32px)}
+.switch-input:focus-visible+.switch .switch-track{outline:3px solid var(--brass);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .85rem;border-radius:999px;border:1px solid #A87F2A;font:600 .82rem/1 var(--font-body);letter-spacing:.06em;color:#5F430E;background:linear-gradient(180deg,#F6E2A4,#E2BC55);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 2px rgba(43,29,18,.3);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+.hint{font-size:.85rem;color:var(--ink-soft)}
+/* ── 表单 ── */
+.form-grid{display:grid;gap:1.1rem}
+.field label{display:block;font-weight:600;margin-bottom:.4rem}
+.field input,.field textarea{width:100%;padding:.8rem 1rem;border-radius:8px;border:1px solid #C4AF83;background:linear-gradient(180deg,#FFFDF7,#F6EDD9);box-shadow:inset 0 2px 5px rgba(43,29,18,.2),inset 0 -1px 0 rgba(255,255,255,.85);font:400 1rem var(--font-body);color:var(--ink);transition:box-shadow 300ms var(--ease)}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8C7451}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--brass);outline-offset:1px}
+/* ── 配色板 ── */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.1rem}
+.swatch{border-radius:10px;overflow:hidden;border:1px solid #C6B183;box-shadow:var(--shadow-real);background:var(--paper-hi)}
+.swatch-color{height:84px;box-shadow:inset 0 2px 3px rgba(255,255,255,.35),inset 0 -6px 10px rgba(0,0,0,.22)}
+.swatch figcaption{padding:.6rem .8rem;font-size:.85rem;line-height:1.4}
+.swatch code{display:block;font-weight:700;color:var(--ink)}
+/* ── 字体级阶 ── */
+.type-row{display:grid;gap:.3rem;padding:1.1rem 0;border-bottom:1px dashed #C4AF83}
+.type-row:last-child{border-bottom:0}
+.type-meta{font:600 .78rem/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:#7A5A21}
+.t-display{font:800 clamp(2rem,4.5vw,2.5rem)/1.2 var(--font-display)}
+.t-heading{font:700 1.75rem/1.3 var(--font-display)}
+.t-body{font:400 1rem/1.65 var(--font-body)}
+.t-label{font:600 .8125rem/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase}
+/* ── 页脚 ── */
+footer{margin-top:2.5rem;padding:2.2rem 0;color:var(--cream);background:var(--noise),linear-gradient(180deg,#5E351A,#472A15);box-shadow:inset 0 3px 6px rgba(0,0,0,.4)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between}
+.footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;list-style:none}
+.footer-links a{color:#F3E7CD;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-meta{width:100%;margin-top:.8rem;font-size:.85rem;color:#E4D4B4}
+@media (min-width:720px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .field-full,.form-grid .form-actions{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav aria-label="主导航">
+      <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>拟物工坊</span>
+      <ul class="nav-links">
+        <li><a href="#features">风格特性</a></li>
+        <li><a href="#controls">控件展示</a></li>
+        <li><a href="#palette">配色板</a></li>
+        <li><a href="#type">字体级阶</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="#form">预约体验</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="风格介绍">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Skeuomorphism · 2007–2012 iOS 黄金时代</span>
+        <h1>触手可及的<br>真实质感</h1>
+        <p>以木纹、皮革与拉丝金属重构数字界面：8–12 段复杂渐变模拟真实光照，噪点颗粒还原材质肌理，多层写实阴影塑造景深，300–500ms 的拟真动效让每一次按压都仿佛触碰真实器物。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">开始探索</a>
+          <a class="btn btn-ghost" href="#form">了解工艺</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="dial"><div class="dial-face"><div class="dial-needle"></div><div class="dial-cap"></div></div></div>
+        <span class="plaque">HANDCRAFTED · NO.13</span>
+      </div>
+    </div>
+  </section>
+  <section aria-label="风格信息">
+    <div class="container chips">
+      <div class="chip"><b>类别</b><span>General 通用风格</span></div>
+      <div class="chip"><b>年代</b><span>2007–2012 · iOS 拟物时代</span></div>
+      <div class="chip"><b>复杂度</b><span>High 高</span></div>
+      <div class="chip"><b>最适合</b><span>奢华品牌 / 游戏 / 沉浸叙事 / 教育</span></div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title">风格特性</h2>
+      <p class="section-sub">拟物化用真实世界的隐喻降低认知成本——旋钮可以转、皮革能缝线、金属会反光。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+          <h3>写实材质纹理</h3>
+          <p>木纹、皮革与金属以噪点、颗粒与纹理叠加层层还原，让界面拥有可辨识的物理触感与温度。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>多层写实阴影</h3>
+          <p>内侧高光、环境光遮蔽与外投影三层以上叠加，明确光源方向，塑造可信的立体深度。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11.5V5a1.5 1.5 0 013 0v5.5"/><path d="M12 10.5V7a1.5 1.5 0 013 0v4"/><path d="M15 11V9a1.5 1.5 0 013 0v5a6 6 0 01-6 6h-1a6 6 0 01-5.2-3L3.6 13a1.6 1.6 0 012.8-1.6l1.6 2.1"/></svg></span>
+          <h3>拟真触感动效</h3>
+          <p>按压下陷、旋钮扭转与滑块阻尼，均以 300–500ms 的物理缓动呈现，反馈厚重而真实。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="container">
+      <h2 class="section-title">按钮与控件</h2>
+      <p class="section-sub">黄铜、拉丝银与雕刻边框：悬停增亮上浮，按下则陷入面板，禁用态褪色蒙尘。</p>
+      <div class="panel">
+        <div class="control-row">
+          <button class="btn btn-primary" type="button">黄铜主按钮</button>
+          <button class="btn btn-secondary" type="button">拉丝银次按钮</button>
+          <button class="btn btn-ghost" type="button">雕刻幽灵按钮</button>
+          <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+        </div>
+        <div class="control-row">
+          <input class="switch-input" type="checkbox" id="sw-real" checked>
+          <label class="switch" for="sw-real"><span class="switch-track"><span class="switch-knob"></span></span>拟真金属开关</label>
+          <span class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>精选工艺</span>
+          <span class="hint">悬停 / 按压 / 禁用状态均有差异反馈</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="container">
+      <h2 class="section-title">表单示例 · 预约工坊参观</h2>
+      <p class="section-sub">输入框如凹陷进羊皮纸的刻槽，聚焦时以黄铜色焦点环示意当前位置。</p>
+      <form class="panel form-grid" action="#" method="post">
+        <div class="field">
+          <label for="f-name">姓名</label>
+          <input id="f-name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">电子邮箱</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field field-full">
+          <label for="f-msg">定制需求</label>
+          <textarea id="f-msg" name="message" placeholder="想打造一件什么样的拟物界面？"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">提交预约</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2 class="section-title">配色板</h2>
+      <p class="section-sub">取自真实材质：胡桃木、深皮革、黄铜与拉丝银，铺在温润的羊皮纸底色上。</p>
+      <div class="swatches">
+        <figure class="swatch"><div class="swatch-color" style="background:#8B5A2B"></div><figcaption>胡桃木<code>#8B5A2B</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#5C3A21"></div><figcaption>深皮革<code>#5C3A21</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#D9A32F"></div><figcaption>黄铜<code>#D9A32F</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#C0C0C0"></div><figcaption>拉丝银<code>#C0C0C0</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#F0E6D2"></div><figcaption>羊皮纸<code>#F0E6D2</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#2B1D12"></div><figcaption>炭木<code>#2B1D12</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="container">
+      <h2 class="section-title">字体级阶</h2>
+      <div class="panel">
+        <div class="type-row"><span class="type-meta">显示级 · Playfair Display 800 · 40px</span><p class="t-display">以手艺致敬真实</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Playfair Display 700 · 28px</span><p class="t-heading">材质、光影与温度</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">拟物化界面借助真实世界的质感与物理反馈，让用户凭直觉理解每一个控件的用途与状态。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Inter 600 · 13px · 字距 0.12em</span><p class="t-label">Skeuomorphism · 拟物</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>拟物工坊</span>
+    <ul class="footer-links">
+      <li><a href="#features">风格指南</a></li>
+      <li><a href="#controls">实现清单</a></li>
+      <li><a href="#form">无障碍说明</a></li>
+    </ul>
+    <div class="footer-meta">
+      <p>© 2026 拟物工坊 · 每一处阴影都有光源依据</p>
+      <p>由 UI/UX Pro Max 风格库 · 编号 13 生成</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

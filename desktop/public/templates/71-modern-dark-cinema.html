@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>71 现代深色（影院移动端） · 风格演示</title>
+<meta name="description" content="现代深色影院移动端风格：深邃渐变底、环境光斑、毛玻璃导航与靛蓝辉光的沉浸式暗色体验。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-deep:#020203; --bg-base:#050506; --bg-elevated:#0a0a0c;
+  --surface:rgba(255,255,255,.05); --foreground:#EDEDEF; --foreground-muted:#8A8F98;
+  --accent:#5E6AD2; --accent-glow:rgba(94,106,210,.2); --border:rgba(255,255,255,.08);
+  --radius:16px; --easing:cubic-bezier(.16,1,.3,1); --font:"Inter","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg-deep);font-family:var(--font);color:var(--foreground);font-size:16px;line-height:1.65;
+  display:flex;justify-content:center;padding:28px 12px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(60% 40% at 50% 0%,rgba(94,106,210,.08),transparent 70%)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+/* ── 手机框 ── */
+.phone{width:100%;max-width:430px;background:var(--bg-elevated);border:1px solid var(--border);border-radius:48px;padding:10px;flex:none;height:fit-content;position:relative;z-index:1;
+  box-shadow:0 0 80px rgba(94,106,210,.16),0 30px 60px rgba(0,0,0,.6)}
+.screen{background:linear-gradient(180deg,#0a0a0f 0%,#020203 100%);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+/* 环境光斑 */
+.blob{position:absolute;border-radius:50%;filter:blur(46px);pointer-events:none;z-index:0}
+.blob.a{width:240px;height:240px;background:#5E6AD2;opacity:.13;top:-60px;right:-70px;animation:drift-a 13s var(--easing) infinite alternate}
+.blob.b{width:200px;height:200px;background:#8B5ED2;opacity:.09;top:38%;left:-90px;animation:drift-b 17s var(--easing) infinite alternate}
+.blob.c{width:180px;height:180px;background:#3D6CD2;opacity:.10;bottom:4%;right:-60px;animation:drift-a 15s var(--easing) infinite alternate-reverse}
+@keyframes drift-a{from{transform:translate(0,0) scale(1)}to{transform:translate(-34px,40px) scale(1.12)}}
+@keyframes drift-b{from{transform:translate(0,0)}to{transform:translate(44px,-36px)}}
+.screen>*{position:relative;z-index:1}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 8px;font-size:13.5px;font-weight:700;color:var(--foreground)}
+.statusbar .sb-ic{display:flex;gap:6px;align-items:center}
+.home-indicator{width:120px;height:5px;background:rgba(255,255,255,.35);border-radius:99px;margin:10px auto 12px}
+/* ── 毛玻璃导航 ── */
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,15,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#6E7AE8,#4A55B8);display:grid;place-items:center;box-shadow:0 0 18px var(--accent-glow)}
+nav ul{display:flex;gap:6px;list-style:none;padding:0 14px 12px;flex-wrap:wrap}
+nav ul a{font-size:13px;font-weight:500;color:var(--foreground-muted);text-decoration:none;padding:7px 13px;border-radius:99px;border:1px solid transparent;transition:all .45s var(--easing)}
+nav ul a:hover{color:var(--foreground);background:var(--surface);border-color:var(--border)}
+main{display:flex;flex-direction:column}
+section{padding:28px 18px;border-bottom:1px solid var(--border)}
+h2{font-weight:700;font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.sec-kicker{display:block;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sec-sub{font-size:14px;color:var(--foreground-muted);margin-bottom:18px}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font);font-weight:700;font-size:15px;
+  min-height:52px;padding:14px 22px;border:1px solid transparent;border-radius:var(--radius);
+  background:var(--accent);color:#FFF;cursor:pointer;text-decoration:none;position:relative;
+  box-shadow:0 0 24px var(--accent-glow),0 8px 20px rgba(0,0,0,.4);transition:transform .5s var(--easing),box-shadow .5s var(--easing),background .3s}
+.btn:hover{background:#6B77E0;box-shadow:0 0 34px rgba(94,106,210,.32),0 10px 24px rgba(0,0,0,.45)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:var(--surface);border-color:var(--border);color:var(--foreground);box-shadow:none;backdrop-filter:blur(8px)}
+.btn.secondary:hover{background:rgba(255,255,255,.09)}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:none}
+.btn.ghost:hover{background:rgba(94,106,210,.1)}
+.btn:disabled{background:rgba(255,255,255,.04);color:#5A5E66;border-color:var(--border);box-shadow:none;cursor:not-allowed;transform:none}
+.btn.block{display:flex;width:100%}
+/* ── Hero ── */
+.hero{padding:34px 18px 30px}
+.hero h1{font-weight:800;font-size:clamp(34px,9.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin:10px 0 14px}
+.hero h1 .glowtext{background:linear-gradient(120deg,#A5AEFF,#5E6AD2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-size:15.5px;color:var(--foreground-muted);margin-bottom:22px}
+.hero-actions{display:flex;flex-direction:column;gap:12px}
+.now-playing{margin-top:24px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:relative;overflow:hidden;backdrop-filter:blur(10px)}
+.now-playing::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+.np-row{display:flex;align-items:center;gap:14px}
+.np-cover{width:52px;height:52px;border-radius:12px;flex:none;background:linear-gradient(135deg,#5E6AD2,#1A1E4A);box-shadow:0 0 20px var(--accent-glow);display:grid;place-items:center}
+.np-meta strong{display:block;font-size:15px;font-weight:700}
+.np-meta span{font-size:13px;color:var(--foreground-muted)}
+.np-bar{margin-top:14px;height:4px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.np-bar i{display:block;width:62%;height:100%;border-radius:99px;background:linear-gradient(90deg,#8B93F8,#5E6AD2)}
+/* ── 信息条 ── */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:500;border:1px solid var(--border);border-radius:99px;padding:8px 14px;background:var(--surface);backdrop-filter:blur(8px)}
+.chip b{color:#AEB4FF;font-weight:700;margin-right:6px}
+/* ── 特性卡片 ── */
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;backdrop-filter:blur(10px);transition:transform .5s var(--easing),border-color .5s var(--easing)}
+.card::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent)}
+.card:hover{transform:translateY(-3px);border-color:rgba(94,106,210,.45)}
+.card:active{transform:scale(.97)}
+.card .ic{width:42px;height:42px;border-radius:12px;background:rgba(94,106,210,.14);border:1px solid rgba(94,106,210,.3);display:grid;place-items:center;margin-bottom:12px;box-shadow:0 0 16px var(--accent-glow)}
+.card svg{color:#AEB4FF}
+.card h3{font-size:17px;font-weight:700;margin-bottom:7px}
+.card p{font-size:14.5px;color:var(--foreground-muted)}
+/* ── 控件 ── */
+.controls{display:flex;flex-direction:column;gap:14px}
+.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;backdrop-filter:blur(8px)}
+.switch{appearance:none;width:54px;height:30px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid var(--border);position:relative;cursor:pointer;flex:none;transition:background .4s var(--easing)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#C9CCDA;transition:transform .4s var(--easing),background .4s}
+.switch:checked{background:var(--accent);box-shadow:0 0 16px var(--accent-glow)}
+.switch:checked::after{transform:translateX(24px);background:#FFF}
+.switch-row label{font-size:14.5px;font-weight:500;cursor:pointer}
+.tag{font-size:12px;font-weight:700;letter-spacing:.06em;padding:6px 12px;border-radius:99px;background:rgba(94,106,210,.15);border:1px solid rgba(94,106,210,.35);color:#AEB4FF}
+.tag.live{background:rgba(255,255,255,.06);border-color:var(--border);color:var(--foreground-muted)}
+.tag.live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#E0576B;margin-right:6px;animation:pulse 2s var(--easing) infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* ── 表单 ── */
+form{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 16px;backdrop-filter:blur(10px)}
+.field{margin-bottom:16px}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--foreground);margin-bottom:7px}
+input[type=text],input[type=email],textarea{width:100%;min-height:50px;border:1px solid var(--border);border-radius:12px;background:rgba(0,0,0,.35);padding:13px 14px;font-family:var(--font);font-size:16px;color:var(--foreground);transition:border-color .4s var(--easing),box-shadow .4s var(--easing)}
+input::placeholder,textarea::placeholder{color:#6C7078}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:12.5px;color:var(--foreground-muted);margin-top:6px}
+/* ── 配色板 ── */
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swatch{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.swatch .block{height:62px}
+.swatch figcaption{font-size:12px;padding:9px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:6px}
+.swatch code{color:var(--foreground-muted)}
+/* ── 字体级阶 ── */
+.type-row{padding:15px 0;border-bottom:1px solid var(--border)}
+.type-meta{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--foreground-muted);margin-bottom:6px}
+.t-display{font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.03em}
+.t-h{font-weight:700;font-size:23px;letter-spacing:-.01em}
+.t-body{font-size:16px;color:#C9CCD4}
+.t-label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#AEB4FF}
+/* ── 页脚 ── */
+footer{background:rgba(10,10,15,.6);backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:24px 18px}
+.foot-brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;margin-bottom:14px}
+footer ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+footer a{font-size:13px;font-weight:500;color:var(--foreground-muted);text-decoration:none;transition:color .3s}
+footer a:hover{color:var(--foreground)}
+.legal{font-size:11.5px;color:#6C7078;display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--border);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.blob{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="blob a" aria-hidden="true"></div>
+    <div class="blob b" aria-hidden="true"></div>
+    <div class="blob c" aria-hidden="true"></div>
+    <div class="statusbar" aria-hidden="true">
+      <span>21:47</span>
+      <span class="sb-ic">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.5"/><rect x="3" y="3.5" width="9" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.5v3" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <header>
+      <div class="nav-top">
+        <a class="brand" href="#top" id="top">
+          <span class="logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg>
+          </span>
+          夜幕影厅
+        </a>
+        <a class="btn" style="min-height:40px;padding:9px 16px;font-size:13.5px" href="#form">开通会员</a>
+      </div>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#feature">片库</a></li>
+          <li><a href="#controls">放映室</a></li>
+          <li><a href="#palette">氛围</a></li>
+          <li><a href="#form">账户</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="sec-kicker">CH.71 · 午夜场</span>
+        <h1 id="hero-title">灯光暗下，<br><span class="glowtext">故事亮起</span></h1>
+        <p class="sub">深邃的渐变底色上漂浮着缓慢呼吸的环境光斑，毛玻璃在指尖下微微透光——一间装进手机的私人影院。</p>
+        <div class="hero-actions">
+          <a class="btn block" href="#feature">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg>
+            继续观看
+          </a>
+          <a class="btn secondary block" href="#palette">浏览氛围库</a>
+        </div>
+        <div class="now-playing" role="group" aria-label="正在播放">
+          <div class="np-row">
+            <span class="np-cover" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#DDE0FF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9h18M7 5V3M17 5V3"/></svg>
+            </span>
+            <div class="np-meta">
+              <strong>《靛蓝之夜》第 4 章</strong>
+              <span>正在播放 · 剩余 38 分钟</span>
+            </div>
+          </div>
+          <div class="np-bar" aria-hidden="true"><i></i></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="meta-title">
+        <span class="sec-kicker">DOSSIER</span>
+        <h2 id="meta-title">风格档案</h2>
+        <p class="sec-sub">来自风格库的放映记录</p>
+        <div class="chips">
+          <span class="chip"><b>类别</b>移动端</span>
+          <span class="chip"><b>年代</b>2020s 影院式移动端</span>
+          <span class="chip"><b>复杂度</b>高</span>
+          <span class="chip"><b>最适合</b>流媒体 · 开发者工具 · 金融行情 · AI 界面</span>
+        </div>
+      </section>
+
+      <section id="feature" aria-labelledby="feature-title">
+        <span class="sec-kicker">FEATURES</span>
+        <h2 id="feature-title">三重氛围装置</h2>
+        <p class="sec-sub">卡片自带 1px 亮边与顶缘微光</p>
+        <div class="cards">
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="9" opacity=".45"/></svg>
+            </span>
+            <h3>环境光斑</h3>
+            <p>两三枚模糊 46px、透明度约 0.1 的圆形光斑沿贝塞尔曲线缓慢漂移，永不喧宾夺主。</p>
+          </article>
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="4"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <h3>毛玻璃层</h3>
+            <p>导航与页脚以 blur(20px) 悬浮于内容之上，深色半透明底保证文字对比与层次。</p>
+          </article>
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M18.4 5.6l-2.2 2.2M7.8 16.2l-2.2 2.2"/></svg>
+            </span>
+            <h3>靛蓝辉光</h3>
+            <p>主操作背后铺一层 rgba(94,106,210,0.2) 的光晕，按下时以 0.97 缩放回应指尖。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <span class="sec-kicker">CONTROLS</span>
+        <h2 id="controls-title">按钮与控件</h2>
+        <p class="sec-sub">Expo.out 缓动 · 按压缩放 0.97</p>
+        <div class="controls">
+          <button class="btn block" type="button">主按钮 · 立即播放</button>
+          <div class="ctl-row">
+            <button class="btn secondary" type="button" style="flex:1">次按钮 · 加入片单</button>
+            <button class="btn ghost" type="button">幽灵按钮</button>
+          </div>
+          <button class="btn block" type="button" disabled>地区暂不可用</button>
+          <div class="switch-row">
+            <label for="ambient-toggle">环境光斑</label>
+            <input class="switch" type="checkbox" id="ambient-toggle" checked>
+          </div>
+          <div class="ctl-row">
+            <span class="tag">杜比视界</span>
+            <span class="tag live"><i aria-hidden="true"></i>首映直播中</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" aria-labelledby="form-title">
+        <span class="sec-kicker">MEMBERSHIP</span>
+        <h2 id="form-title">会员申请</h2>
+        <p class="sec-sub">午夜场资格 · 每周五开放</p>
+        <form action="#" method="post">
+          <div class="field">
+            <label class="f" for="name">昵称</label>
+            <input type="text" id="name" name="name" placeholder="例如：靛蓝观影人" autocomplete="nickname">
+          </div>
+          <div class="field">
+            <label class="f" for="email">电子邮箱</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+            <p class="hint">排片提醒只在放映前一小时发送。</p>
+          </div>
+          <div class="field">
+            <label class="f" for="msg">想看的片单</label>
+            <textarea id="msg" name="msg" placeholder="写下三部你想在深夜看的电影……"></textarea>
+          </div>
+          <button class="btn block" type="submit">提交申请</button>
+        </form>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <span class="sec-kicker">PALETTE</span>
+        <h2 id="palette-title">配色板</h2>
+        <p class="sec-sub">避开纯黑的深色分层</p>
+        <div class="palette">
+          <figure class="swatch"><div class="block" style="background:#020203"></div><figcaption>至深 <code>#020203</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#0a0a0c"></div><figcaption>浮层 <code>#0a0a0c</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#5E6AD2"></div><figcaption>靛蓝 <code>#5E6AD2</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:rgba(94,106,210,.2)"></div><figcaption>辉光 <code>rgba .2</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#EDEDEF"></div><figcaption>前景 <code>#EDEDEF</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#8A8F98"></div><figcaption>弱化 <code>#8A8F98</code></figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title" style="border-bottom:none">
+        <span class="sec-kicker">TYPE</span>
+        <h2 id="type-title">字体级阶</h2>
+        <p class="sec-sub">Inter 单字族 · 以字重分层</p>
+        <div class="type-row"><span class="type-meta">显示级 · Inter 800 / 38px</span><p class="t-display">午夜首映</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Inter 700 / 23px</span><p class="t-h">第四放映厅 · 已开场</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter 400 / 16px</span><p class="t-body">正文以柔和的浅灰呈现，在深色渐变上保持 4.5:1 以上的对比度与舒适行距。</p></div>
+        <div class="type-row" style="border-bottom:none"><span class="type-meta">标签 · Inter 700 / 12px</span><p class="t-label">DOLBY · CH.71 · 21:47</p></div>
+      </section>
+    </main>
+    <footer>
+      <div class="foot-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#AEB4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21"/></svg>
+        夜幕影厅
+      </div>
+      <ul>
+        <li><a href="#feature">排片表</a></li>
+        <li><a href="#form">会员条款</a></li>
+        <li><a href="#palette">氛围设置</a></li>
+      </ul>
+      <div class="legal">
+        <span>© 2026 夜幕影厅 · 请勿剧透</span>
+        <span>由 UI/UX Pro Max 风格库 · 编号 71 生成</span>
+      </div>
+    </footer>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>33 对比分析看板 · 风格演示</title>
+<meta name="description" content="并排对比、同环比与 A/B 实验的 BI 看板风格：蓝橙双系列、涨跌箭头、基准虚线与斑马纹对比表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --positive-color:#22C55E; --negative-color:#EF4444; --neutral-color:#6B7280;
+  --positive-ink:#15803D; --negative-ink:#B91C1C;
+  --primary:#3B82F6; --compare:#F97316; --alt:#8B5CF6;
+  --comparison-gap:2rem; --arrow-size:16px; --badge-padding:4px 8px;
+  --bg:#F1F5F9; --panel:#FFFFFF; --line:#E2E8F0; --ink:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --radius:12px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  --font-body:"Inter",-apple-system,"Segoe UI",sans-serif; --font-num:"JetBrains Mono",ui-monospace,monospace;
+  --dur:240ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:4px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+section{padding:calc(var(--comparison-gap)*1.1) 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:700}
+.sec-head p{color:var(--ink-2);font-size:.9375rem;margin-top:.25rem}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+/* 导航 */
+header{background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:1rem;min-height:60px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff}
+.nav ul{display:flex;gap:1.1rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;color:var(--ink-2);padding:.3rem .2rem;border-bottom:2px solid transparent;transition:color var(--dur) var(--ease)}
+.nav ul a:hover{color:var(--ink);border-color:var(--primary)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.55rem 1.15rem;font:inherit;font-size:.9375rem;font-weight:600;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:#2563EB;box-shadow:0 6px 16px rgba(37,99,235,.3)}
+.btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.btn-secondary:hover{border-color:#94A3B8;background:#F8FAFC}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:#E2E8F0;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#E2E8F0;color:#94A3B8;cursor:not-allowed;box-shadow:none;transform:none}
+/* Hero */
+.hero{padding:calc(var(--comparison-gap)*1.4) 0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--comparison-gap);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;color:var(--primary);text-transform:uppercase;background:#DBEAFE;padding:var(--badge-padding);border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;margin:.9rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero>.wrap p.lead{color:var(--ink-2);max-width:30em;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+/* 对比图卡片 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;min-width:0}
+.board-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.board-head h3{font-size:1rem}
+.seg{display:inline-flex;background:#F1F5F9;border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{font:inherit;font-size:.78rem;font-weight:600;border:0;background:transparent;color:var(--ink-2);padding:.3rem .7rem;border-radius:7px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(15,23,42,.15)}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2);margin-bottom:.75rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem}
+.chart{position:relative;height:200px;border-bottom:1px solid var(--line);display:flex;align-items:flex-end;justify-content:space-around;gap:4%;padding:0 .5rem}
+.bench{position:absolute;left:0;right:0;bottom:58%;border-top:2px dashed var(--alt);pointer-events:none}
+.bench span{position:absolute;right:0;top:-1.45rem;font-size:.72rem;color:#6D28D9;background:#F5F3FF;padding:2px 6px;border-radius:6px;font-weight:600}
+.grp{display:flex;align-items:flex-end;gap:2px;height:100%}
+.grp i{width:clamp(16px,3.4vw,26px);height:var(--h);border-radius:4px 4px 0 0;transform-origin:bottom;animation:grow .8s var(--ease) both}
+.grp .cur{background:var(--primary)}
+.grp .prev{background:var(--compare)}
+@keyframes grow{from{transform:scaleY(0)}}
+.x-axis{display:flex;justify-content:space-around;gap:4%;padding:.5rem .5rem 0;font-size:.78rem;color:var(--ink-3);text-align:center}
+.x-axis>div{display:grid;gap:.3rem;justify-items:center}
+/* 涨跌徽章 */
+.delta{display:inline-flex;align-items:center;gap:3px;font-family:var(--font-num);font-size:.72rem;font-weight:700;padding:var(--badge-padding);border-radius:999px}
+.delta svg{width:calc(var(--arrow-size) - 6px);height:calc(var(--arrow-size) - 6px)}
+.delta.up{color:var(--positive-ink);background:#DCFCE7}
+.delta.down{color:var(--negative-ink);background:#FEE2E2}
+.delta.flat{color:#374151;background:#F3F4F6}
+/* 斑马纹对比表 */
+.table-wrap{overflow-x:auto;margin-top:1rem}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:430px}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line)}
+td{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9}
+tbody tr:nth-child(odd){background:#F8FAFC}
+td.n{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.chip b{color:var(--ink);font-weight:600}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--primary)}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12)}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;margin-bottom:.9rem}
+.card:nth-child(1) .ico{background:#DBEAFE;color:#1D4ED8}
+.card:nth-child(2) .ico{background:#FFEDD5;color:#C2410C}
+.card:nth-child(3) .ico{background:#EDE9FE;color:#6D28D9}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.25rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;cursor:pointer}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;margin:0;transition:background-color var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:var(--primary)}
+.switch input:checked::after{transform:translateX(20px)}
+/* 表单 */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600;color:var(--ink)}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+input:hover,textarea:hover{border-color:#94A3B8}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:.78rem;color:var(--ink-3)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .75rem;font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{font-family:var(--font-num);color:var(--ink-3)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1rem}
+.type-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:190px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3);font-family:var(--font-num)}
+.t-display{font-size:clamp(2rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.02em}
+.t-heading{font-size:1.5rem;font-weight:700}
+.t-body{font-size:1rem;color:var(--ink-2)}
+.t-label{font-family:var(--font-num);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--primary)}
+/* 页脚 */
+footer{background:#0F172A;color:#CBD5E1;margin-top:2rem;padding:2rem 0}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:700}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#7C8BA1}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.2rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 20V10M12 20V4M17 20v-8"/></svg></span>对比分析看板</a>
+    <ul>
+      <li><a href="#features">能力</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button">新建对比</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BI / Analytics · No.33</span>
+        <h1>并排对比，<em>差异</em>一目了然</h1>
+        <p class="lead" style="color:var(--ink-2);max-width:30em;margin-bottom:1.5rem">为同环比报告、A/B 实验与区域对标而生：蓝橙双系列并排柱、涨跌箭头徽章与基准虚线，让每一次变化都可解释。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">开始对比</button>
+          <button class="btn btn-secondary" type="button">查看基准</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="board-head">
+          <h3>渠道转化率 · 本月 vs 上月</h3>
+          <div class="seg" role="group" aria-label="对比周期选择">
+            <button type="button" aria-pressed="true">vs 上月</button>
+            <button type="button" aria-pressed="false">vs 上季</button>
+            <button type="button" aria-pressed="false">vs 去年</button>
+          </div>
+        </div>
+        <p class="legend"><span><i style="background:var(--primary)"></i>本期</span><span><i style="background:var(--compare)"></i>上期</span><span><i style="background:#EDE9FE;border:1px dashed var(--alt)"></i>行业基准 42%</span></p>
+        <div class="chart" role="img" aria-label="柱状图：本月与上月四个渠道的转化率对比，紫色虚线为行业基准 42%">
+          <div class="bench" aria-hidden="true"><span>基准 42%</span></div>
+          <div class="grp"><i class="cur" style="--h:86%"></i><i class="prev" style="--h:64%;animation-delay:.08s"></i></div>
+          <div class="grp"><i class="cur" style="--h:64%;animation-delay:.05s"></i><i class="prev" style="--h:70%;animation-delay:.13s"></i></div>
+          <div class="grp"><i class="cur" style="--h:52%;animation-delay:.1s"></i><i class="prev" style="--h:38%;animation-delay:.18s"></i></div>
+          <div class="grp"><i class="cur" style="--h:40%;animation-delay:.15s"></i><i class="prev" style="--h:41%;animation-delay:.23s"></i></div>
+        </div>
+        <div class="x-axis" aria-hidden="true">
+          <div>搜索<span class="delta up"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 10V2m0 0L2.8 5.2M6 2l3.2 3.2"/></svg>+12.4%</span></div>
+          <div>直访<span class="delta down"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>-3.2%</span></div>
+          <div>社媒<span class="delta up"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 10V2m0 0L2.8 5.2M6 2l3.2 3.2"/></svg>+8.9%</span></div>
+          <div>邮件<span class="delta flat">±0.4%</span></div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption class="hint" style="text-align:left;padding-bottom:.4rem">A/B 实验 · 结果对比（斑马纹表）</caption>
+            <thead><tr><th scope="col">指标</th><th scope="col">方案 A</th><th scope="col">方案 B</th><th scope="col">差值 Δ</th><th scope="col">结论</th></tr></thead>
+            <tbody>
+              <tr><td>点击率</td><td class="n">4.82%</td><td class="n">5.41%</td><td class="n" style="color:var(--positive-ink)">+0.59pp</td><td><span class="delta up">B 胜出</span></td></tr>
+              <tr><td>转化率</td><td class="n">2.10%</td><td class="n">1.96%</td><td class="n" style="color:var(--negative-ink)">-0.14pp</td><td><span class="delta down">A 胜出</span></td></tr>
+              <tr><td>客单价</td><td class="n">¥286</td><td class="n">¥289</td><td class="n" style="color:var(--neutral-color)">+1.0%</td><td><span class="delta flat">持平</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip"><span class="dot" aria-hidden="true"></span>类别 <b>BI / Analytics</b></li>
+        <li class="chip">年代 <b>2020s Modern</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">最适合 <b>同环比报告 · A/B 实验 · 区域对标</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>对比看板的三个视觉支柱：并排、增减、基准。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 20V8M16 20V4M8 20H4V12h4M16 20h4V9h-4"/></svg></span>
+          <h3>并排指标</h3><p>flex 双柱并排 + 2rem 对比间距，本期与上期在同一坐标下直接较量，无需来回切换。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 3 7-8M20 7h-5m5 0v5"/></svg></span>
+          <h3>涨跌指示</h3><p>绿色上涨、红色下跌、灰色持平，箭头方向 + 百分比徽章双重编码，色弱用户也能读懂。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01"/></svg></span>
+          <h3>基准线对标</h3><p>紫色虚线标出行业基准与目标线，赢在何处、输在哪里，一条线就能给出判断依据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>悬停 / 按下 / 禁用状态均有差异反馈。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">生成对比</button>
+        <button class="btn btn-secondary" type="button">保存视图</button>
+        <button class="btn btn-ghost" type="button">重置</button>
+        <button class="btn btn-primary" type="button" disabled>导出中…</button>
+        <label class="switch"><input type="checkbox" checked>对比模式</label>
+        <span class="delta up"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10V2m0 0L2.8 5.2M6 2l3.2 3.2"/></svg>+12.4%</span>
+        <span class="delta down"><svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>-3.2%</span>
+        <span class="delta flat">基准 42%</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>新建对比报告</h2><p>选定两个周期，系统自动计算差值与显著性。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="rname">报告名称</label><input type="text" id="rname" name="rname" placeholder="例：华东 vs 华南 · Q3 销售对比"></div>
+          <div class="field"><label for="rmail">接收邮箱</label><input type="email" id="rmail" name="rmail" placeholder="you@company.com"></div>
+          <div class="field full"><label for="rnote">备注说明</label><textarea id="rnote" name="rnote" placeholder="写下需要重点对比的指标、维度或基准线……"></textarea></div>
+          <div class="field full" style="flex-direction:row;align-items:center;gap:1rem;display:flex">
+            <button class="btn btn-primary" type="submit">生成报告</button>
+            <span class="hint">差值将自动着色：绿涨、红跌、灰持平</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>双系列对比色 + 涨跌语义色。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#3B82F6"></div><div class="t"><span>主指标蓝</span><code>#3B82F6</code></div></div>
+        <div class="swatch"><div class="c" style="background:#F97316"></div><div class="t"><span>对比橙</span><code>#F97316</code></div></div>
+        <div class="swatch"><div class="c" style="background:#8B5CF6"></div><div class="t"><span>基准紫</span><code>#8B5CF6</code></div></div>
+        <div class="swatch"><div class="c" style="background:#22C55E"></div><div class="t"><span>正向绿</span><code>#22C55E</code></div></div>
+        <div class="swatch"><div class="c" style="background:#EF4444"></div><div class="t"><span>负向红</span><code>#EF4444</code></div></div>
+        <div class="swatch"><div class="c" style="background:#6B7280"></div><div class="t"><span>中性灰</span><code>#6B7280</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Inter 负责界面层级，JetBrains Mono 负责等宽数字。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · Inter 800 · 44px</span><span class="t-display">季度对比总览</span></div>
+        <div class="type-row"><span class="spec">Heading · Inter 700 · 24px</span><span class="t-heading">华东 vs 华南 · 转化率</span></div>
+        <div class="type-row"><span class="spec">Body · Inter 400 · 16px</span><span class="t-body">本期转化率 46.2%，较上期提升 12.4%，已越过行业基准线，建议加大搜索渠道预算。</span></div>
+        <div class="type-row"><span class="spec">Label · JetBrains Mono 700 · 12px</span><span class="t-label">DELTA +12.4PP · P&lt;0.05</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 20V10M12 20V4M17 20v-8"/></svg>对比分析看板</span>
+      <nav aria-label="页脚导航"><a href="#features">能力</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem">© 2026 Compare BI Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 33 生成</p>
+  </div>
+</footer>
+</body>
+</html>

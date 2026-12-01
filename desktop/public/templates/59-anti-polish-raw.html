@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>59 反精致/生涩美学 · 风格演示</title>
+<meta name="description" content="反精致/生涩美学风格演示：手绘线条、扫描纸张纹理、微旋抖动与零平滑过渡的真实手作感界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper-bg:#FAFAF8; --pencil:#4A4A4A; --marker:#1A1A1A; --kraft:#C4A77D;
+  --tape:rgba(196,167,125,.55); --aged:#EDE6D6; --texture-opacity:.3;
+  --wobble:255px 15px 225px 15px/15px 225px 15px 255px;
+  --wobble2:15px 225px 15px 255px/255px 15px 225px 15px;
+  --font-hand:"ZCOOL KuaiLe","Patrick Hand","Comic Sans MS",cursive;
+  --font-body:"Patrick Hand",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+  /* 反精致宣言：transition 一律 0ms，状态切换必须生硬 */
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:none!important}
+body{font-family:var(--font-body);background:var(--paper-bg);color:var(--marker);font-size:17px;line-height:1.65;overflow-x:hidden}
+/* 扫描噪点纹理层 */
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;mix-blend-mode:multiply;opacity:var(--texture-opacity);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='240' height='240' filter='url(%23n)' opacity='0.55'/></svg>")}
+:focus-visible{outline:3px dashed var(--marker);outline-offset:3px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--font-hand);font-weight:400;line-height:1.3;letter-spacing:.02em}
+h2{font-size:1.7rem;display:inline-block;transform:rotate(-.8deg);border-bottom:3px solid var(--marker);border-radius:2px;padding-bottom:.15rem;margin-bottom:.6rem}
+.sec{padding:2.8rem 0}
+.sec-sub{color:var(--pencil);max-width:52ch;margin-bottom:1.6rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.note{font-size:.85rem;color:var(--pencil);transform:rotate(-1.2deg);display:inline-block}
+/* 顶部导航：像订在软木板上的纸条 */
+header{background:var(--aged);border-bottom:2px solid var(--marker)}
+.nav{max-width:1020px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-hand);font-size:1.2rem;color:var(--marker);text-decoration:none;transform:rotate(-1deg)}
+.brand svg{color:var(--marker)}
+.nav ul{display:flex;gap:.2rem;list-style:none;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a.link{color:var(--pencil);text-decoration:underline wavy var(--kraft) 2px;text-underline-offset:4px;padding:.3rem .55rem;font-size:1rem}
+.nav a.link:hover{color:var(--marker);background:var(--kraft);text-decoration:none;transform:rotate(1deg)}
+/* 按钮：马克笔涂的方块，悬停瞬间反色，无过渡 */
+.btn{display:inline-block;font-family:var(--font-hand);font-size:1.05rem;padding:.65rem 1.5rem;border:2px solid var(--marker);border-radius:var(--wobble2);background:#fff;color:var(--marker);cursor:pointer;text-decoration:none;box-shadow:3px 3px 0 var(--pencil)}
+.btn:hover{transform:translate(2px,2px) rotate(-1deg);box-shadow:1px 1px 0 var(--pencil)}
+.btn:active{transform:translate(3px,3px) rotate(.5deg);box-shadow:none}
+.btn-primary{background:var(--marker);color:var(--paper-bg)}
+.btn-primary:hover{background:var(--kraft);color:var(--marker)}
+.btn-secondary:hover{background:var(--aged)}
+.btn-ghost{background:transparent;border-style:dashed;border-color:var(--pencil);color:var(--pencil);box-shadow:none}
+.btn-ghost:hover{border-color:var(--marker);color:var(--marker);background:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none;background:var(--aged);color:var(--pencil)}
+.btn-sm{padding:.4rem 1rem;font-size:.95rem}
+/* Hero：拼贴 + 胶带 + 抖动贴纸 */
+.hero{display:grid;gap:2.2rem;align-items:center;padding:3.2rem 0 2rem}
+.eyebrow{display:inline-block;font-size:.9rem;color:var(--marker);background:var(--tape);padding:.25rem .9rem;transform:rotate(-2deg);border-radius:2px}
+.hero h1{font-size:clamp(2.1rem,6.5vw,3.4rem);margin:.8rem 0 .7rem}
+.hero h1 mark{background:linear-gradient(transparent 55%,var(--kraft) 55%);color:inherit;padding:0 .1em}
+.hero p{color:var(--pencil);max-width:46ch;margin-bottom:1.5rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.polaroid{position:relative;background:#fff;border:2px solid var(--marker);border-radius:var(--wobble);padding:1rem;transform:rotate(1.6deg);box-shadow:5px 6px 0 rgba(74,74,74,.25);max-width:340px;margin:0 auto}
+.polaroid::before{content:"";position:absolute;top:-14px;left:34px;width:92px;height:28px;background:var(--tape);transform:rotate(-5deg);border-left:1px dashed rgba(26,26,26,.25);border-right:1px dashed rgba(26,26,26,.25)}
+.scribble{height:190px;border:2px dashed var(--pencil);border-radius:8px 120px 10px 140px/120px 8px 140px 12px;background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(74,74,74,.16) 7px 9px);display:grid;place-items:center;color:var(--pencil)}
+.polaroid figcaption{font-family:var(--font-hand);text-align:center;padding-top:.6rem;transform:rotate(-1deg)}
+.polaroid:hover{animation:jitter .28s steps(2) infinite}
+@keyframes jitter{0%{transform:rotate(1.6deg) translate(0,0)}50%{transform:rotate(.4deg) translate(1px,-1px)}100%{transform:rotate(2.2deg) translate(-1px,1px)}}
+/* 信息条：手撕标签 */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{border:2px solid var(--marker);border-radius:2px 14px 4px 16px/14px 3px 16px 4px;background:#fff;padding:.35rem .9rem;font-size:.92rem;box-shadow:2px 2px 0 rgba(74,74,74,.3)}
+.chip:nth-child(odd){transform:rotate(-1.2deg)}
+.chip:nth-child(even){transform:rotate(1deg);background:var(--aged)}
+.chip b{font-weight:400;font-family:var(--font-hand);margin-right:.3rem}
+/* 特性卡片：草稿纸 */
+.cards{display:grid;gap:1.4rem}
+.card{position:relative;background:#fff;border:2px solid var(--marker);border-radius:var(--wobble);padding:1.5rem 1.4rem 1.3rem;box-shadow:4px 5px 0 rgba(74,74,74,.28)}
+.card:nth-child(1){transform:rotate(-.7deg)}
+.card:nth-child(2){transform:rotate(.9deg);border-radius:var(--wobble2)}
+.card:nth-child(3){transform:rotate(-.4deg)}
+.card::after{content:"";position:absolute;top:-12px;right:26px;width:70px;height:22px;background:var(--tape);transform:rotate(4deg)}
+.card:hover{animation:jitter .3s steps(2) infinite}
+.card .ico{display:inline-grid;place-items:center;width:50px;height:50px;border:2px solid var(--marker);border-radius:4px 40px 6px 44px/40px 5px 44px 6px;background:var(--aged);color:var(--marker);margin-bottom:.9rem;transform:rotate(-2deg)}
+.card h3{font-size:1.2rem;margin-bottom:.4rem}
+.card p{color:var(--pencil);font-size:.96rem}
+/* 控件演示 */
+.demo{border:2px dashed var(--pencil);border-radius:6px;padding:1.6rem 1.4rem;background:rgba(255,255,255,.6);display:grid;gap:1.4rem}
+.demo-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.demo-label{width:100%;font-size:.85rem;color:var(--pencil);letter-spacing:.06em}
+.switch{appearance:none;-webkit-appearance:none;width:60px;height:32px;border:2px solid var(--marker);border-radius:4px 18px 6px 20px/18px 5px 20px 6px;background:#fff;position:relative;cursor:pointer}
+.switch::after{content:"";position:absolute;top:2px;left:3px;width:22px;height:22px;background:var(--pencil);border-radius:3px 10px 4px 12px/10px 4px 12px 5px;transform:rotate(-3deg)}
+.switch:checked{background:var(--aged)}
+.switch:checked::after{left:auto;right:3px;background:var(--kraft);border:1px solid var(--marker);transform:rotate(4deg)}
+.switch-line{display:inline-flex;align-items:center;gap:.7rem}
+.switch-line label{cursor:pointer}
+.badge{display:inline-block;font-family:var(--font-hand);font-size:.9rem;border:2px solid var(--marker);border-radius:2px;background:var(--kraft);color:var(--marker);padding:.25rem .8rem;transform:rotate(-2deg);box-shadow:2px 2px 0 rgba(26,26,26,.35)}
+/* 表单：作业本 */
+form{background:#fff;border:2px solid var(--marker);border-radius:var(--wobble2);padding:1.7rem 1.4rem;box-shadow:5px 5px 0 rgba(74,74,74,.25);display:grid;gap:1.2rem;transform:rotate(.3deg)}
+.field{display:grid;gap:.4rem}
+label{font-family:var(--font-hand);font-size:1.02rem}
+input[type="text"],input[type="email"],textarea{font:inherit;color:var(--marker);background:var(--paper-bg);border:2px solid var(--pencil);border-radius:3px 16px 4px 18px/16px 4px 18px 5px;padding:.7rem .9rem;width:100%}
+input::placeholder,textarea::placeholder{color:#8A8A85}
+input:focus-visible,textarea:focus-visible{outline:3px dashed var(--marker);outline-offset:2px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1.1rem}
+.sw{background:#fff;border:2px solid var(--marker);border-radius:3px 20px 5px 22px/20px 4px 22px 5px;overflow:hidden;box-shadow:3px 3px 0 rgba(74,74,74,.25)}
+.sw:nth-child(odd){transform:rotate(-.8deg)}
+.sw:nth-child(even){transform:rotate(.7deg)}
+.sw i{display:block;height:80px;border-bottom:2px solid var(--marker)}
+.sw figcaption{padding:.5rem .8rem;font-size:.88rem;color:var(--pencil)}
+.sw code{display:block;font-family:"Patrick Hand",monospace;color:var(--marker)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1.2rem}
+.type-item{border-bottom:2px dashed var(--pencil);padding-bottom:1rem}
+.type-meta{font-size:.8rem;color:var(--pencil);display:block;margin-bottom:.25rem;letter-spacing:.05em}
+.t-display{font-family:var(--font-hand);font-size:clamp(2rem,5vw,2.9rem);transform:rotate(-.6deg);display:inline-block}
+.t-title{font-family:var(--font-hand);font-size:1.7rem}
+.t-body{font-size:1.02rem}
+.t-label{font-family:"Patrick Hand",cursive;font-size:.9rem;letter-spacing:.16em;color:var(--pencil);text-transform:uppercase}
+/* 页脚 */
+footer{border-top:2px solid var(--marker);background:var(--aged);margin-top:2.4rem}
+.foot{max-width:1020px;margin:0 auto;padding:1.9rem 1.25rem;display:grid;gap:.9rem}
+.foot-links{display:flex;gap:1.1rem;flex-wrap:wrap}
+.foot a{color:var(--marker);text-decoration:underline wavy var(--pencil) 2px;text-underline-offset:4px}
+.foot a:hover{background:var(--kraft);text-decoration:none}
+.foot small{color:var(--pencil);display:block}
+@media (min-width:760px){
+  .hero{grid-template-columns:1.1fr .9fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .demo{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr auto;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.5c1-4 2.5-9.5 4-12.5l9-4.5 2.5 2.5-4.5 9c-3 1.5-8.5 3-12.5 4Z"/><path d="M8 8.5 15 15.5"/><path d="M4 20.5l3.5-3.5"/></svg>
+      生涩手作簿
+    </a>
+    <ul>
+      <li><a class="link" href="#features">特性</a></li>
+      <li><a class="link" href="#controls">控件</a></li>
+      <li><a class="link" href="#palette">配色</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#form">来投稿</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">ANTI-POLISH · 2025+ 反数字味</span>
+      <h1 id="hero-title">故意不完美，<mark>才像人做的</mark></h1>
+      <p>拒绝像素级对齐与丝滑过渡：铅笔灰的线条、扫描纸的噪点、贴歪的胶带和瞬时切换的按钮——保留创作过程本身的毛边。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#form">寄一页草稿</a>
+        <a class="btn btn-secondary" href="#features">翻翻看</a>
+      </div>
+      <p class="note">* 本页所有过渡时长：0ms（生硬是特性）</p>
+    </div>
+    <figure class="polaroid">
+      <div class="scribble" aria-hidden="true">
+        <svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 13c1.5-5 4-8.5 8-9.5 3 4-1 7.5-3.5 8 4-1.5 8.5-1 9.5 2-2.5 3.5-7 4.5-10.5 3.5 2 1.5 3 3.5 2.5 5.5"/></svg>
+      </div>
+      <figcaption>№59 扫描于深夜的工作台</figcaption>
+    </figure>
+  </section>
+  <section class="sec wrap" aria-label="风格信息">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="chips">
+      <span class="chip"><b>类别</b>通用 General</span>
+      <span class="chip"><b>年代</b>2025+ 反数字化</span>
+      <span class="chip"><b>复杂度</b>低</span>
+      <span class="chip"><b>最适合</b>创意作品集 · 独立品牌 · 手作产品 · 编辑叙事</span>
+    </div>
+  </section>
+  <section id="features" class="sec wrap">
+    <h2>核心特性</h2>
+    <p class="sec-sub">三条手写规则，钉在软木板上。</p>
+    <div class="cards">
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c.8-3 1.5-6.5 3-8.5L17.5 3l3.5 3.5L12.5 17c-2 1.5-5.5 2.2-8.5 3Z"/><path d="M15 5.5l3.5 3.5"/></svg></span>
+        <h3>手绘线框</h3>
+        <p>边框故意画歪：不对称圆角模拟手抖，虚线代表「这里还没想好」。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="1"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M4 3.5 6 5 8 3.5 10 5l2-1.5L14 5l2-1.5L18 5l2-1.5"/></svg></span>
+        <h3>扫描纸纹</h3>
+        <p>SVG 噪点滤镜叠加整页，像 300dpi 扫描仪留下的灰尘与纤维。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h13v13"/><path d="M4 7.5h13v13H4z"/></svg></span>
+        <h3>贴纸拼贴</h3>
+        <p>牛皮纸胶带、错位阴影与随机 ±2° 旋转，让每张卡片都像刚贴上去的。</p>
+      </article>
+    </div>
+  </section>
+  <section id="controls" class="sec wrap">
+    <h2>按钮与控件</h2>
+    <p class="sec-sub">悬停瞬间变色，按下直接塌下去——没有任何缓动来打圆场。</p>
+    <div class="demo">
+      <div class="demo-row">
+        <span class="demo-label">按钮状态（hover 反色 / active 塌陷 / disabled 褪色）</span>
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn" type="button" disabled>禁用态</button>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">开关与徽标</span>
+        <span class="switch-line">
+          <input class="switch" type="checkbox" id="rough" checked>
+          <label for="rough">保留毛边模式</label>
+        </span>
+        <span class="badge">手工出品 · 无返修</span>
+      </div>
+    </div>
+  </section>
+  <section id="form" class="sec wrap">
+    <h2>投稿一页草稿</h2>
+    <p class="sec-sub">别检查错别字，我们收的就是第一稿。</p>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">你的名字（随便签）</label>
+        <input type="text" id="name" name="name" placeholder="铅笔字也行" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">联系邮箱</label>
+        <input type="email" id="email" name="email" placeholder="you@sketchbook.cc" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="draft">草稿内容</label>
+        <textarea id="draft" name="draft" placeholder="想到什么写什么，涂改液不用省……"></textarea>
+      </div>
+      <div><button class="btn btn-primary" type="submit">塞进信封寄出</button></div>
+    </form>
+  </section>
+  <section id="palette" class="sec wrap">
+    <h2>配色板</h2>
+    <p class="sec-sub">纸、铅笔、马克笔与牛皮纸——文具店四原色。</p>
+    <div class="swatches">
+      <figure class="sw"><i style="background:#FAFAF8"></i><figcaption>纸面白<code>#FAFAF8</code></figcaption></figure>
+      <figure class="sw"><i style="background:#4A4A4A"></i><figcaption>铅笔灰<code>#4A4A4A</code></figcaption></figure>
+      <figure class="sw"><i style="background:#1A1A1A"></i><figcaption>马克黑<code>#1A1A1A</code></figcaption></figure>
+      <figure class="sw"><i style="background:#C4A77D"></i><figcaption>牛皮棕<code>#C4A77D</code></figcaption></figure>
+      <figure class="sw"><i style="background:#EDE6D6"></i><figcaption>陈年纸<code>#EDE6D6</code></figcaption></figure>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <h2>字体级阶</h2>
+    <div class="type-list">
+      <div class="type-item"><span class="type-meta">显示级 · ZCOOL KuaiLe · 44px</span><p class="t-display">歪一点没关系</p></div>
+      <div class="type-item"><span class="type-meta">标题 · ZCOOL KuaiLe · 26px</span><p class="t-title">第一稿就是终稿</p></div>
+      <div class="type-item"><span class="type-meta">正文 · Patrick Hand / 系统手写栈 · 17px</span><p class="t-body">生涩不是偷懒，而是把「人做过」的证据留在界面上：抖动的线、贴歪的胶带、没有缓动的按钮，都是签名。</p></div>
+      <div class="type-item"><span class="type-meta">标签 · Patrick Hand · 14px</span><p class="t-label">RAW DRAFT · NO.59</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <p style="font-family:var(--font-hand);font-size:1.15rem;transform:rotate(-1deg)">生涩手作簿</p>
+      <small>本页由真人手抖完成，抖动均为原厂。</small>
+    </div>
+    <div class="foot-links">
+      <a href="#features">特性</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#top">回到封面</a>
+    </div>
+    <small>© 2026 Raw Aesthetic Studio · 概不精修</small>
+    <small>由 UI/UX Pro Max 风格库 · 编号 59 生成</small>
+  </div>
+</footer>
+</body>
+</html>

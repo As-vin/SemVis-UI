@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>45 蒸汽波 · 风格演示</title>
+<meta name="description" content="蒸汽波风格演示：粉青紫日落渐变、条纹落日、透视霓虹网格与 VHS 扫描线，复古未来主义的梦核氛围。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Exo+2:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --vapor-pink:#FF71CE; --vapor-cyan:#01CDFE; --vapor-mint:#05FFA1; --vapor-purple:#B967FF;
+  --bg-deep:#150B33; --bg-panel:rgba(255,255,255,.05); --ink:#F2E9FF; --ink-dim:#C9B8E8;
+  --grid-color:rgba(255,255,255,.1); --glow-intensity:15px; --line:rgba(185,103,255,.35);
+  --font-display:'Audiowide',sans-serif; --font-body:'Exo 2',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg-deep);color:var(--ink);font-family:var(--font-body);font-size:16.5px;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.07;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#01CDFE 3px 4px)}
+a{color:var(--vapor-cyan)}
+::selection{background:var(--vapor-pink);color:#2A0E4F}
+:focus-visible{outline:3px solid var(--vapor-mint);outline-offset:3px}
+.container{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:.05em}
+h2{font-size:clamp(22px,3.5vw,30px);margin-bottom:10px;background:linear-gradient(90deg,var(--vapor-pink),var(--vapor-cyan));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;filter:drop-shadow(0 0 10px rgba(255,113,206,.4))}
+.sub{color:var(--ink-dim);margin-bottom:28px;max-width:56ch}
+/* ── 导航 ── */
+header{position:sticky;top:0;z-index:50;background:rgba(21,11,51,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 20px;max-width:1060px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:17px;color:var(--vapor-pink);text-decoration:none;text-shadow:0 0 var(--glow-intensity) rgba(255,113,206,.7)}
+.brand svg{color:var(--vapor-cyan)}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto;font-size:14.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.nav-links a{color:var(--ink-dim);text-decoration:none}
+.nav-links a:hover{color:var(--vapor-mint);text-shadow:0 0 10px rgba(5,255,161,.7)}
+/* ── 按钮 ── */
+.btn{display:inline-block;font-family:var(--font-body);font-weight:700;font-size:15.5px;letter-spacing:.12em;text-transform:uppercase;
+  padding:12px 24px;border-radius:6px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:linear-gradient(90deg,var(--vapor-pink),var(--vapor-purple));color:#24063E;box-shadow:0 0 var(--glow-intensity) rgba(255,113,206,.5)}
+.btn-primary:hover{box-shadow:0 0 26px rgba(255,113,206,.85);transform:translateY(-2px)}
+.btn-primary:active{transform:translateY(1px);box-shadow:0 0 8px rgba(255,113,206,.5)}
+.btn-secondary{border-color:var(--vapor-cyan);color:var(--vapor-cyan);background:rgba(1,205,254,.08);text-shadow:0 0 8px rgba(1,205,254,.6)}
+.btn-secondary:hover{background:rgba(1,205,254,.18);box-shadow:0 0 var(--glow-intensity) rgba(1,205,254,.4)}
+.btn-secondary:active{background:rgba(1,205,254,.28)}
+.btn-ghost{color:var(--vapor-mint);background:transparent}
+.btn-ghost:hover{background:rgba(5,255,161,.1);text-shadow:0 0 10px rgba(5,255,161,.7)}
+.btn-ghost:active{background:rgba(5,255,161,.18)}
+.btn:disabled{background:#2A2145;color:#7A6F99;border-color:#3A2F5C;box-shadow:none;text-shadow:none;cursor:not-allowed;transform:none}
+/* ── Hero：日落 + 太阳 + 网格 ── */
+.hero{position:relative;overflow:hidden;padding:84px 0 120px;background:linear-gradient(180deg,rgba(255,113,206,.32),rgba(1,205,254,.16) 55%,rgba(185,103,255,.24) 80%,var(--bg-deep))}
+.hero-grid{display:grid;gap:44px;align-items:center;position:relative;z-index:2}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--vapor-mint);
+  border:1px solid var(--vapor-mint);border-radius:6px;padding:7px 14px;text-shadow:0 0 8px rgba(5,255,161,.6);margin-bottom:20px}
+.hero h1{font-size:clamp(32px,6vw,56px);line-height:1.2;margin-bottom:18px;
+  background:linear-gradient(180deg,#FFD9F3 0%,var(--vapor-pink) 38%,var(--vapor-cyan) 62%,var(--vapor-purple) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 var(--glow-intensity) rgba(255,113,206,.45))}
+.hero p.lead{color:var(--ink-dim);max-width:48ch;margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.sunwrap{display:grid;place-items:center;position:relative}
+.sunwrap svg.sun{width:min(78%,300px);height:auto;filter:drop-shadow(0 0 26px rgba(255,113,206,.55));animation:rise 9s ease-in-out infinite alternate}
+@keyframes rise{from{transform:translateY(8px)}to{transform:translateY(-10px)}}
+.gridfloor{position:absolute;left:-40%;right:-40%;bottom:-2px;height:44%;z-index:1;pointer-events:none;
+  background-image:linear-gradient(var(--grid-color) 1px,transparent 1px),linear-gradient(90deg,var(--grid-color) 1px,transparent 1px);
+  background-size:44px 44px;transform:perspective(340px) rotateX(58deg);transform-origin:top;animation:gridmove 3s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+@keyframes gridmove{from{background-position:0 0}to{background-position:0 44px}}
+/* ── 信息条 ── */
+.strip{padding:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{border:1px solid var(--line);border-radius:6px;background:var(--bg-panel);padding:8px 16px;font-size:14px;color:var(--ink-dim)}
+.chip b{color:var(--vapor-cyan);margin-right:6px}
+/* ── 特性卡片（复古窗口） ── */
+.cards{display:grid;gap:22px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.win{background:rgba(21,11,51,.7);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.win:hover{transform:translateY(-5px);box-shadow:0 0 22px rgba(185,103,255,.35)}
+.win-bar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:linear-gradient(90deg,var(--vapor-cyan),var(--vapor-pink));color:#24063E;font-weight:700;font-size:13px;letter-spacing:.1em}
+.win-bar i{width:10px;height:10px;border:2px solid #24063E;display:inline-block;margin-left:auto}
+.win-bar i+i{margin-left:0}
+.win-body{padding:22px 20px}
+.win .icon{width:46px;height:46px;border:1px solid var(--vapor-mint);border-radius:8px;color:var(--vapor-mint);display:grid;place-items:center;margin-bottom:14px;box-shadow:0 0 12px rgba(5,255,161,.25)}
+.win h3{font-size:16.5px;margin-bottom:10px;color:#FFFFFF;letter-spacing:.08em}
+.win p{font-size:15px;color:var(--ink-dim)}
+/* ── 控件 ── */
+.panel{background:var(--bg-panel);border:1px solid var(--line);border-radius:10px;padding:28px 24px;display:grid;gap:24px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:600;font-size:15px}
+.switch input{position:absolute;opacity:0;width:54px;height:28px;cursor:pointer}
+.slider{width:54px;height:28px;border-radius:999px;border:1px solid var(--line);background:#241448;position:relative;transition:background .25s;flex:none}
+.slider::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink-dim);transition:transform .25s,background .25s}
+.switch input:checked+.slider{background:linear-gradient(90deg,rgba(255,113,206,.4),rgba(1,205,254,.4))}
+.switch input:checked+.slider::after{transform:translateX(26px);background:var(--vapor-mint);box-shadow:0 0 10px rgba(5,255,161,.8)}
+.switch input:focus-visible+.slider{outline:3px solid var(--vapor-mint);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  padding:6px 14px;border-radius:6px;border:1px solid var(--vapor-pink);color:var(--vapor-pink);text-shadow:0 0 8px rgba(255,113,206,.5)}
+.badge.cyan{border-color:var(--vapor-cyan);color:var(--vapor-cyan);text-shadow:0 0 8px rgba(1,205,254,.5)}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+/* ── 表单 ── */
+form{display:grid;gap:18px}
+.field{display:grid;gap:8px}
+label{font-size:13.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vapor-cyan)}
+input[type=text],input[type=email],textarea{background:rgba(12,5,32,.7);border:1px solid var(--line);border-radius:8px;color:var(--ink);
+  font-family:var(--font-body);font-size:16px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#8A7BAE}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--vapor-pink);box-shadow:0 0 14px rgba(255,113,206,.4)}
+textarea{min-height:110px;resize:vertical}
+@media(min-width:760px){.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}}
+/* ── 配色板 ── */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.swatch{border:1px solid var(--line);border-radius:10px;background:var(--bg-panel);overflow:hidden}
+.sw{height:84px}
+.swatch figcaption{padding:10px 12px;font-size:13.5px;color:var(--ink-dim)}
+.swatch figcaption b{display:block;color:var(--ink)}
+/* ── 字体级阶 ── */
+.type-row{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:6px}
+.type-meta{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--vapor-purple)}
+.t-display{font-family:var(--font-display);font-size:clamp(34px,6vw,52px);line-height:1.15;
+  background:linear-gradient(90deg,var(--vapor-pink),var(--vapor-cyan),var(--vapor-mint));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px rgba(1,205,254,.4))}
+.t-h{font-family:var(--font-display);font-size:24px;color:#FFFFFF;letter-spacing:.1em}
+.t-body{font-size:16.5px;max-width:60ch}
+.t-label{font-size:13.5px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--vapor-mint);text-shadow:0 0 8px rgba(5,255,161,.5)}
+/* ── 页脚 ── */
+footer{border-top:1px solid var(--line);padding:36px 0;background:rgba(12,5,32,.6)}
+.foot{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;letter-spacing:.1em}
+.foot-links a{text-decoration:none;color:var(--ink-dim)}
+.foot-links a:hover{color:var(--vapor-pink)}
+.foot small{display:block;width:100%;color:#9B8CC0;font-size:13px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="蒸汽波首页">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M2 20h20M5 16h14"/></svg>
+      蒸汽波
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">氛围</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </nav>
+    <a class="btn btn-primary" href="#form">进入频道</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">FM 19.85 · 永恒黄昏电台</span>
+        <h1>日落被调成了<br>粉青紫三色</h1>
+        <p class="lead">条纹落日悬在霓虹网格之上，VHS 扫描线轻轻颤动。这里的时间永远停在某个夏夜之前——复古未来主义的梦，正在循环播放。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">收听电波</a>
+          <a class="btn btn-secondary" href="#features">感受氛围</a>
+        </div>
+      </div>
+      <div class="sunwrap" role="img" aria-label="条纹落日插画：粉紫渐变的太阳沉入霓虹网格地平线">
+        <svg class="sun" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="sungrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#FF71CE"/><stop offset=".55" stop-color="#B967FF"/><stop offset="1" stop-color="#01CDFE"/>
+            </linearGradient>
+            <mask id="sunmask">
+              <rect width="220" height="220" fill="#fff"/>
+              <rect y="126" width="220" height="7" fill="#000"/>
+              <rect y="146" width="220" height="9" fill="#000"/>
+              <rect y="168" width="220" height="11" fill="#000"/>
+              <rect y="192" width="220" height="13" fill="#000"/>
+            </mask>
+          </defs>
+          <circle cx="110" cy="110" r="96" fill="url(#sungrad)" mask="url(#sunmask)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="gridfloor" aria-hidden="true"></div>
+  </section>
+
+  <section class="strip" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>通用 UI</span>
+      <span class="chip"><b>年代</b>1980s–90s 复古</span>
+      <span class="chip"><b>复杂度</b>中等</span>
+      <span class="chip"><b>最适合</b>音乐平台 · 游戏 · 创意作品集</span>
+      <span class="chip"><b>模式</b>深色为主</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>核心视觉指纹</h2>
+      <p class="sub">把 90 年代的操作系统窗口泡进霓虹日落里，捞出来就是蒸汽波。</p>
+      <div class="cards">
+        <article class="win">
+          <div class="win-bar">sunset.exe<i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+          <div class="win-body">
+            <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+            <h3>日落渐变</h3>
+            <p>180° 线性渐变从热粉滑向电子青再沉入紫罗兰，是整套风格的天空底色。</p>
+          </div>
+        </article>
+        <article class="win">
+          <div class="win-bar">grid.sys<i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+          <div class="win-body">
+            <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18M6 3v18M12 3v18M18 3v18"/></svg></span>
+            <h3>透视网格</h3>
+            <p>perspective + rotateX 让白线网格铺向地平线，以 3 秒循环缓缓推进。</p>
+          </div>
+        </article>
+        <article class="win">
+          <div class="win-bar">vhs.rec<i aria-hidden="true"></i><i aria-hidden="true"></i></div>
+          <div class="win-body">
+            <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="8" cy="12" r="2.4"/><circle cx="16" cy="12" r="2.4"/><path d="M10.4 12h3.2"/></svg></span>
+            <h3>VHS 质感</h3>
+            <p>细密扫描线覆层与霓虹辉光文字，模拟录像带信号的温柔噪点。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sub">每一次悬停都像调大了霓虹灯的电流。</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn btn-primary" type="button">播放磁带</button>
+          <button class="btn btn-secondary" type="button">切换频道</button>
+          <button class="btn btn-ghost" type="button">收藏此刻</button>
+          <button class="btn" type="button" disabled>信号中断</button>
+        </div>
+        <div class="row">
+          <label class="switch" for="sw-vhs">
+            <input type="checkbox" id="sw-vhs" role="switch" checked>
+            <span class="slider" aria-hidden="true"></span>
+            VHS 噪点滤镜
+          </label>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>ON AIR</span>
+          <span class="badge cyan"><span class="dot" aria-hidden="true"></span>循环播放</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="container">
+      <h2>加入黄昏歌单</h2>
+      <p class="sub">留下电波坐标，下一首慢放的城市流行乐将为你播出。</p>
+      <form class="panel" action="#" method="post">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-alias">电台昵称</label>
+            <input type="text" id="f-alias" name="alias" placeholder="如：黄昏骑士" autocomplete="nickname">
+          </div>
+          <div class="field">
+            <label for="f-mail">邮箱频率</label>
+            <input type="email" id="f-mail" name="email" placeholder="you@sunset.fm" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-song">想点播的一首歌</label>
+          <textarea id="f-song" name="song" placeholder="写下歌名，以及它属于哪个夏天……"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">发送点播</button>
+          <button class="btn btn-ghost" type="reset">重写</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <div class="swatches">
+        <figure class="swatch"><div class="sw" style="background:#FF71CE"></div><figcaption><b>蒸汽粉</b>#FF71CE</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#01CDFE"></div><figcaption><b>电子青</b>#01CDFE</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#05FFA1"></div><figcaption><b>薄荷绿</b>#05FFA1</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#B967FF"></div><figcaption><b>雾紫</b>#B967FF</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#150B33"></div><figcaption><b>午夜紫</b>#150B33</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <div class="type-row"><span class="type-meta">显示级 · Audiowide · clamp(34–52px)</span><p class="t-display">永恒黄昏电台</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Audiowide · 24px</span><p class="t-h">慢放的城市流行乐</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Exo 2 400 · 16.5px</span><p class="t-body">便利店的自动门开了又关，磁带在旧随身听里转出微微变调的旋律。蒸汽波不怀念真实的过去，它怀念的是从未存在过的那个夏天。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Exo 2 700 · 13.5px</span><p class="t-label">Side B · 1985</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M2 20h20M5 16h14"/></svg>
+      蒸汽波
+    </a>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">氛围</a><a href="#palette">配色</a><a href="#type">字体</a><a href="#top">返回顶部</a>
+    </nav>
+    <small>© 2026 黄昏电台 · 信号循环中 —— 由 UI/UX Pro Max 风格库 · 编号 45 生成</small>
+  </div>
+</footer>
+</body>
+</html>

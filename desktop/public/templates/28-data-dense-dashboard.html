@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28 高密度数据看板 · 风格演示</title>
+<meta name="description" content="高密度数据看板风格演示：12 列网格、8–12px 最小内边距、KPI 卡、纯 CSS 图表与紧凑数据表，追求最大信息密度。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--grid-gap:8px;--card-padding:12px;--font-size-small:12px;--table-row-height:36px;--sidebar-width:240px;--header-height:56px;
+--bg:#F5F5F5;--card:#FFFFFF;--ink:#333333;--ink-strong:#111827;--muted:#5B6472;--line:#E5E7EB;--blue:#2563EB;--blue-deep:#1D4ED8;--green:#22C55E;--green-t:#15803D;--amber:#F59E0B;--amber-t:#B45309;--red:#EF4444;--red-t:#B91C1C;--focus:#1D4ED8}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.num{font-variant-numeric:tabular-nums}
+.site-head{position:sticky;top:0;z-index:50;height:var(--header-height);background:var(--ink-strong);color:#fff}
+.nav{display:flex;align-items:center;gap:1rem;height:var(--header-height)}
+.brand{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.02rem;color:#fff;text-decoration:none}
+.brand svg{color:#60A5FA;flex:none}
+.nav-links{display:none;gap:1.2rem;margin-left:auto}
+.nav-links a{color:#D1D5DB;text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:#fff;text-decoration:underline}
+.nav>.btn{margin-left:auto}
+@media(min-width:780px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;border-radius:8px;padding:.55rem 1.1rem;transition:background-color .18s,color .18s,box-shadow .18s,transform .18s}
+.btn-sm{padding:.35rem .8rem;font-size:.88rem}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-primary:hover{background:var(--blue-deep);box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.btn-outline{background:#fff;color:var(--blue-deep);border-color:var(--blue)}
+.btn-outline:hover{background:#EFF6FF}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{color:var(--ink-strong);background:#E5E7EB}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.hero{padding:2.6rem 0;background:linear-gradient(180deg,#EEF2F7,var(--bg))}
+.hero-grid{display:grid;gap:1.6rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-deep);margin-bottom:.7rem}
+h1{font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.25;color:var(--ink-strong);margin-bottom:.9rem}
+.lede{color:var(--muted);max-width:34em;margin-bottom:1.4rem}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);color:var(--ink-strong);margin-bottom:.4rem}
+.sec{padding:2.4rem 0}
+.sec-lede{color:var(--muted);margin-bottom:1.2rem}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:var(--grid-gap);background:#E2E8F0;border:1px solid var(--line);border-radius:10px;padding:var(--grid-gap);box-shadow:0 10px 30px rgba(17,24,39,.12);font-size:var(--font-size-small);line-height:1.4}
+.mini>*{background:var(--card);border-radius:6px;padding:var(--card-padding);min-width:0}
+.m-kpis{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--grid-gap);background:none;padding:0}
+.mk{background:var(--card);border-radius:6px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.mk span{color:var(--muted)}
+.mk strong{font-size:15px;color:var(--ink-strong);font-variant-numeric:tabular-nums}
+.mk em{font-style:normal;font-weight:700}
+.m-t{color:var(--muted);font-weight:600;margin-bottom:6px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:64px}
+.bars i{flex:1;min-width:3px;background:var(--blue);border-radius:2px 2px 0 0;height:var(--h,40%)}
+.bars i:nth-child(3n){background:#93C5FD}
+.m-line svg{display:block;width:100%;height:64px}
+.m-tbl{grid-column:1/-1}
+.m-tbl table{width:100%;border-collapse:collapse}
+.m-tbl th,.m-tbl td{text-align:left;padding:5px 8px;border-top:1px solid var(--line);font-weight:400;white-space:nowrap}
+.m-tbl thead th{border-top:0;color:var(--muted);font-weight:600}
+.up{color:var(--green-t)}.down{color:var(--red-t)}
+.meta{padding:1.4rem 0;border-block:1px solid var(--line);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.35rem .8rem;font-size:.9rem;color:var(--muted)}
+.chip strong{color:var(--ink-strong);font-size:.78rem;letter-spacing:.06em}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--grid-gap);margin-bottom:var(--grid-gap)}
+@media(min-width:820px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:var(--card-padding);display:flex;flex-direction:column;gap:3px}
+.k-l{font-size:var(--font-size-small);color:var(--muted);font-weight:600}
+.k-v{font-size:22px;font-weight:800;color:var(--ink-strong);font-variant-numeric:tabular-nums}
+.k-v i{font-style:normal;font-size:13px;font-weight:600;color:var(--muted)}
+.k-d{display:inline-flex;align-items:center;gap:.3rem;font-size:var(--font-size-small);font-weight:700}
+.cards{display:grid;gap:var(--grid-gap)}
+@media(min-width:900px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:var(--card-padding);transition:box-shadow .18s,transform .18s}
+.card:hover{box-shadow:0 8px 20px rgba(17,24,39,.1);transform:translateY(-2px)}
+.cicon{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:7px;background:#EFF6FF;color:var(--blue-deep);margin-bottom:.55rem}
+.card h3{font-size:1.02rem;color:var(--ink-strong);margin-bottom:.3rem}
+.card>p{font-size:.95rem;color:var(--muted);margin-bottom:.7rem}
+.mbar{display:flex;align-items:flex-end;gap:3px;height:76px}
+.mbar i{flex:1;background:var(--blue);border-radius:2px 2px 0 0;height:var(--h,40%);transition:background-color .18s}
+.mbar i:hover{background:var(--blue-deep)}
+.card svg.line{display:block;width:100%;height:76px}
+.tblwrap{max-height:172px;overflow:auto;border:1px solid var(--line);border-radius:6px}
+.tblwrap table{width:100%;border-collapse:collapse;font-size:13px}
+.tblwrap th,.tblwrap td{text-align:left;padding:0 10px;height:var(--table-row-height);border-bottom:1px solid var(--line);white-space:nowrap}
+.tblwrap thead th{position:sticky;top:0;background:#F9FAFB;color:var(--muted);font-weight:600;z-index:1}
+.tblwrap tbody tr:hover{background:#EFF6FF}
+.tblwrap td.num{font-variant-numeric:tabular-nums;font-weight:600}
+.tag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.tag.ok{background:#DCFCE7;color:#166534}
+.tag.warn{background:#FEF3C7;color:#92400E}
+.tag.bad{background:#FEE2E2;color:#991B1B}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1.2rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1rem}
+.switch-wrap{display:inline-flex;align-items:center;gap:.55rem}
+.switch{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:13px;background:#CBD5E1;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.switch:checked{background:var(--blue)}
+.switch:checked::after{transform:translateX(20px)}
+.switch-wrap label{font-weight:500;cursor:pointer}
+.sync{display:inline-flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.92rem}
+.spin{width:15px;height:15px;border-radius:50%;border:2.5px solid #CBD5E1;border-top-color:var(--blue);animation:rot 1s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+.formsec .panel{max-width:620px}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.95rem}
+.field label{font-weight:600;font-size:.95rem;color:var(--ink-strong)}
+.input,textarea{font:inherit;width:100%;padding:.6rem .8rem;border:1.5px solid #CBD5E1;border-radius:8px;background:#fff;color:var(--ink)}
+.input:hover,textarea:hover{border-color:var(--blue)}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--grid-gap)}
+.swatch{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.sw{display:block;height:56px;border-radius:6px;margin-bottom:.45rem;border:1px solid rgba(0,0,0,.08)}
+.swatch strong{display:block;font-size:.9rem;color:var(--ink-strong)}
+.swatch code{font-size:.82rem;color:var(--muted)}
+.trow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.4rem;border-bottom:1px dashed var(--line);padding:.9rem 0}
+.t-display{font-size:clamp(2.1rem,4.5vw,2.5rem);font-weight:800;color:var(--ink-strong);font-variant-numeric:tabular-nums}
+.t-h{font-size:20px;font-weight:700;color:var(--ink-strong)}
+.t-body{max-width:36em}
+.t-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-variant-numeric:tabular-nums}
+.t-meta{font-size:.84rem;color:var(--muted)}
+.site-foot{background:var(--ink-strong);color:#D1D5DB;padding:2.4rem 0;margin-top:1rem}
+.foot-grid{display:grid;gap:.7rem}
+.brand-f{font-weight:800;color:#fff}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot-links a{color:#D1D5DB}
+.foot-links a:hover{color:#60A5FA}
+.fine{font-size:.85rem;color:#9CA3AF}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body id="top">
+<header class="site-head">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      DenseBI · 高密度看板
+    </a>
+    <div class="nav-links"><a href="#widgets">组件</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></div>
+    <a class="btn btn-primary btn-sm" href="#subscribe">订阅日报</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">BI / Analytics · Data-Dense</p>
+        <h1 id="hero-t">一屏尽览，<br>每一像素都在传递数据</h1>
+        <p class="lede">12 列网格、8px 组件间距、12px 卡片内边距、36px 表格行高——用最小的留白换取最大的信息密度，同时保住可读性。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#widgets">新建看板
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+          <a class="btn btn-outline" href="#subscribe">导入数据源</a>
+        </div>
+      </div>
+      <div class="mini" role="img" aria-label="高密度看板示意：四个 KPI 指标、近 12 日营收柱状图、转化率折线图与区域营收表格">
+        <div class="m-kpis">
+          <div class="mk"><span>今日 GMV</span><strong>¥1,824万</strong><em class="up">+6.2%</em></div>
+          <div class="mk"><span>订单量</span><strong>42,371</strong><em class="up">+3.4%</em></div>
+          <div class="mk"><span>客单价</span><strong>¥430.5</strong><em class="down">-1.1%</em></div>
+          <div class="mk"><span>告警</span><strong>12 条</strong><em class="down">+4</em></div>
+        </div>
+        <div class="m-chart"><p class="m-t">近 12 日营收（万元）</p>
+          <div class="bars"><i style="--h:32%"></i><i style="--h:44%"></i><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:47%"></i><i style="--h:60%"></i><i style="--h:55%"></i><i style="--h:68%"></i><i style="--h:63%"></i><i style="--h:78%"></i><i style="--h:72%"></i><i style="--h:90%"></i></div>
+        </div>
+        <div class="m-line"><p class="m-t">支付转化率走势</p>
+          <svg viewBox="0 0 120 40" preserveAspectRatio="none"><polyline points="0,32 11,28 22,30 33,24 44,26 55,19 66,22 77,15 88,17 99,10 110,13 120,7" fill="none" stroke="#2563EB" stroke-width="2"/></svg>
+        </div>
+        <div class="m-tbl">
+          <table><thead><tr><th>区域</th><th>营收(万)</th><th>环比</th></tr></thead>
+          <tbody><tr><td>华东</td><td>82.4</td><td class="up">+6.1%</td></tr><tr><td>华南</td><td>64.9</td><td class="up">+3.8%</td></tr><tr><td>华北</td><td>51.2</td><td class="down">-1.2%</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap chips">
+      <span class="chip"><strong>类别</strong>BI / Analytics</span>
+      <span class="chip"><strong>年代</strong>2020s Modern</span>
+      <span class="chip"><strong>复杂度</strong>中 Medium</span>
+      <span class="chip"><strong>最适合</strong>企业报表 · 金融分析 · 运营看板</span>
+      <span class="chip"><strong>指纹</strong>12 列网格 · 8–12px 内边距 · 密而可读</span>
+    </div>
+  </section>
+  <section class="sec" id="widgets" aria-labelledby="w-t">
+    <div class="wrap">
+      <h2 id="w-t">看板组件与信息密度</h2>
+      <p class="sec-lede">KPI 行 + 图表卡 + 数据表：同屏多组件是这一风格的核心特征。</p>
+      <div class="kpis">
+        <div class="kpi"><span class="k-l">今日 GMV</span><span class="k-v">¥1,824<i>万</i></span><span class="k-d up"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>+6.2%</span></div>
+        <div class="kpi"><span class="k-l">月活跃用户</span><span class="k-v">248.4<i>万</i></span><span class="k-d up"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>+3.1%</span></div>
+        <div class="kpi"><span class="k-l">支付转化率</span><span class="k-v">4.68<i>%</i></span><span class="k-d down"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 8"/><path d="M14 17h6v-6"/></svg>-0.3pt</span></div>
+        <div class="kpi"><span class="k-l">未处理告警</span><span class="k-v">12<i>条</i></span><span class="k-d down"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 8"/><path d="M14 17h6v-6"/></svg>+4</span></div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="cicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M6 21V11M11 21V4M16 21v-9M21 21v-5"/></svg></span>
+          <h3>多组件网格</h3>
+          <p>组件按 12 列网格排布，间距压缩到 8px，一屏容纳更多维度。</p>
+          <div class="mbar" role="img" aria-label="16 根柱形的密集柱状图示意">
+            <i style="--h:28%"></i><i style="--h:42%"></i><i style="--h:35%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:62%"></i><i style="--h:41%"></i><i style="--h:70%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:52%"></i><i style="--h:84%"></i><i style="--h:66%"></i><i style="--h:92%"></i><i style="--h:74%"></i><i style="--h:88%"></i>
+          </div>
+        </article>
+        <article class="card">
+          <span class="cicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/><path d="M3 21h18"/></svg></span>
+          <h3>紧凑图表</h3>
+          <p>折线与面积渐变承载趋势，悬停行高亮与提示是主要微交互。</p>
+          <svg class="line" viewBox="0 0 220 76" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".26"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0 58L20 52 40 55 60 42 80 46 100 35 120 39 140 27 160 31 180 19 200 23 220 12V76H0Z" fill="url(#lg)"/>
+            <path d="M0 58L20 52 40 55 60 42 80 46 100 35 120 39 140 27 160 31 180 19 200 23 220 12" fill="none" stroke="#2563EB" stroke-width="2"/>
+          </svg>
+        </article>
+        <article class="card">
+          <span class="cicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg></span>
+          <h3>高密度数据表</h3>
+          <p>36px 行高、粘性表头、悬停行高亮，状态以徽章而非仅颜色表达。</p>
+          <div class="tblwrap" tabindex="0" aria-label="各业务线本月营收表，可滚动">
+            <table>
+              <thead><tr><th scope="col">业务线</th><th scope="col">营收(万)</th><th scope="col">环比</th><th scope="col">状态</th></tr></thead>
+              <tbody>
+                <tr><td>电商事业部</td><td class="num">1,208</td><td class="up">+8.2%</td><td><span class="tag ok">达标</span></td></tr>
+                <tr><td>本地生活</td><td class="num">894</td><td class="up">+4.6%</td><td><span class="tag ok">达标</span></td></tr>
+                <tr><td>广告平台</td><td class="num">761</td><td class="down">-2.1%</td><td><span class="tag warn">预警</span></td></tr>
+                <tr><td>云服务</td><td class="num">655</td><td class="up">+12.4%</td><td><span class="tag ok">达标</span></td></tr>
+                <tr><td>国际业务</td><td class="num">372</td><td class="down">-6.8%</td><td><span class="tag bad">告警</span></td></tr>
+                <tr><td>创新实验室</td><td class="num">128</td><td class="up">+1.9%</td><td><span class="tag warn">预警</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="controls" aria-labelledby="c-t">
+    <div class="wrap">
+      <h2 id="c-t">按钮与控件</h2>
+      <div class="panel">
+        <div class="ctl-row">
+          <button class="btn btn-primary" type="button">主按钮 · 新建看板</button>
+          <button class="btn btn-outline" type="button">次按钮 · 导入数据源</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 查看文档</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 导出中</button>
+        </div>
+        <div class="ctl-row">
+          <span class="switch-wrap"><input type="checkbox" id="refresh" class="switch" checked><label for="refresh">自动刷新（每 30 秒）</label></span>
+          <span class="tag ok">达标</span><span class="tag warn">预警</span><span class="tag bad">告警</span>
+          <span class="sync"><span class="spin" aria-hidden="true"></span>数据同步中</span>
+        </div>
+        <p class="note">悬停按钮出现底色/投影变化，按下有 1px 下沉，禁用态锁定指针并降低不透明度。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec formsec" id="subscribe" aria-labelledby="f-t">
+    <div class="wrap">
+      <h2 id="f-t">订阅数据日报</h2>
+      <p class="sec-lede">每天早上 8 点，把昨日核心指标塞进你的邮箱。</p>
+      <form class="panel" action="#" method="post">
+        <div class="field"><label for="s-name">您的称呼</label><input class="input" id="s-name" name="name" type="text" placeholder="例如：运营组小敏" autocomplete="name"></div>
+        <div class="field"><label for="s-mail">工作邮箱</label><input class="input" id="s-mail" name="email" type="email" placeholder="name@company.com" autocomplete="email" required></div>
+        <div class="field"><label for="s-note">关注指标备注</label><textarea id="s-note" name="note" rows="4" placeholder="例如：重点关注华南区 GMV 与告警数量……"></textarea></div>
+        <button class="btn btn-primary" type="submit">订阅日报</button>
+      </form>
+    </div>
+  </section>
+  <section class="sec" id="palette" aria-labelledby="p-t">
+    <div class="wrap">
+      <h2 id="p-t">配色板</h2>
+      <p class="sec-lede">中性底色承载界面，数据色只讲状态：蓝为主指标，绿涨、黄警、红险。</p>
+      <div class="swatches">
+        <div class="swatch"><span class="sw" style="background:#F5F5F5"></span><strong>中性底</strong><code>#F5F5F5</code></div>
+        <div class="swatch"><span class="sw" style="background:#333333"></span><strong>正文墨</strong><code>#333333</code></div>
+        <div class="swatch"><span class="sw" style="background:#2563EB"></span><strong>数据蓝</strong><code>#2563EB</code></div>
+        <div class="swatch"><span class="sw" style="background:#22C55E"></span><strong>达标绿</strong><code>#22C55E</code></div>
+        <div class="swatch"><span class="sw" style="background:#F59E0B"></span><strong>预警琥珀</strong><code>#F59E0B</code></div>
+        <div class="swatch"><span class="sw" style="background:#EF4444"></span><strong>告警红</strong><code>#EF4444</code></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="type" aria-labelledby="t-t">
+    <div class="wrap">
+      <h2 id="t-t">字体级阶</h2>
+      <div class="trow"><p class="t-display">¥1,824.6 万</p><p class="t-meta">显示级 · Inter 800 · 34–40px · tabular-nums</p></div>
+      <div class="trow"><p class="t-h">组件标题：本月营收概览</p><p class="t-meta">标题 · Inter/Noto Sans SC 700 · 20px</p></div>
+      <div class="trow"><p class="t-body">说明正文保持 16px、行高 1.6——密度来自组件排布，而不是牺牲正文可读性。</p><p class="t-meta">正文 · Noto Sans SC 400 · 16px</p></div>
+      <div class="trow"><p class="t-label">Axis Label · 数据标签 12px</p><p class="t-meta">标签 · Inter 600 · 12px · 字距 0.1em</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <p class="brand-f">DenseBI 高密度看板</p>
+    <nav class="foot-links" aria-label="页脚链接"><a href="#widgets">组件库</a><a href="#subscribe">订阅日报</a><a href="#top">回到顶部</a></nav>
+    <p>© 2026 DenseBI · 本页仅作 UI 风格演示</p>
+    <p class="fine">由 UI/UX Pro Max 风格库 · 编号 28 生成</p>
+  </div>
+</footer>
+</body>
+</html>

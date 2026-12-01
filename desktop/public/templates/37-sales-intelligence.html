@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>37 销售智能看板 · 风格演示</title>
+<meta name="description" content="面向销售管理的智能看板风格：商机管道看板、配额仪表盘、金银铜排行榜与赢单/输单状态色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --won:#16A34A; --won-ink:#15803D; --lost:#DC2626; --lost-ink:#B91C1C;
+  --progress:#2563EB; --blocked:#EA580C; --blocked-ink:#C2410C;
+  --gauge-track:#E5E7EB; --gauge-fill:var(--progress);
+  --rank-1-color:#FFD700; --rank-2-color:#C0C0C0; --rank-3-color:#CD7F32;
+  --bg:#F8FAFC; --panel:#FFFFFF; --line:#E2E8F0; --ink:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.07);
+  --font-display:"Plus Jakarta Sans","Inter",sans-serif; --font-body:"Inter",-apple-system,sans-serif;
+  --dur:240ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--progress);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;letter-spacing:-.01em}
+section{padding:2.4rem 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:800}
+.sec-head p{color:var(--ink-2);font-size:.9375rem;margin-top:.25rem}
+.num{font-variant-numeric:tabular-nums}
+/* 导航 */
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:1rem;min-height:60px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:800;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#2563EB,#16A34A);color:#fff}
+.nav ul{display:flex;gap:1.1rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;color:var(--ink-2);padding:.3rem .15rem;border-bottom:2px solid transparent;transition:color var(--dur) var(--ease)}
+.nav ul a:hover{color:var(--ink);border-color:var(--progress)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.55rem 1.2rem;font:inherit;font-size:.9375rem;font-weight:600;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn-primary{background:var(--progress);color:#fff}
+.btn-primary:hover{background:#1D4ED8;box-shadow:0 8px 20px rgba(37,99,235,.3)}
+.btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.btn-secondary:hover{border-color:#94A3B8;background:#F1F5F9}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:#E2E8F0;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#E2E8F0;color:#94A3B8;cursor:not-allowed;box-shadow:none;transform:none}
+/* Hero */
+.hero{padding:3rem 0 2.4rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:center}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1D4ED8;background:#DBEAFE;padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;margin:.9rem 0 1rem}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#2563EB,#16A34A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-2);max-width:30em;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+/* 仪表盘 + 排行榜 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;min-width:0}
+.board h3{font-size:1rem;margin-bottom:.9rem}
+.dash{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.25rem}
+.gauge-box{text-align:center}
+.gauge{width:min(100%,220px);height:auto;margin:0 auto;display:block}
+.gauge .track{fill:none;stroke:var(--gauge-track);stroke-width:14;stroke-linecap:round}
+.gauge .fill{fill:none;stroke:url(#gfill);stroke-width:14;stroke-linecap:round;stroke-dasharray:282.7;stroke-dashoffset:62.2;animation:sweep 1.2s var(--ease) both}
+@keyframes sweep{from{stroke-dashoffset:282.7}}
+.gauge-v{font-family:var(--font-display);font-weight:800;font-size:30px;fill:var(--ink)}
+.gauge-l{font-size:11px;fill:var(--ink-3)}
+.deals{display:grid;gap:.5rem;margin-top:.9rem;text-align:left}
+.deal{background:#F8FAFC;border:1px solid var(--line);border-left:4px solid var(--progress);border-radius:9px;padding:.5rem .7rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.8rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.deal:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(15,23,42,.1)}
+.deal.won{border-left-color:var(--won)} .deal.blocked{border-left-color:var(--blocked)}
+.deal b{font-size:.85rem}
+.st{font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.st.prog{color:#1D4ED8;background:#DBEAFE} .st.won{color:var(--won-ink);background:#DCFCE7} .st.blk{color:var(--blocked-ink);background:#FFEDD5}
+.lb{display:grid;gap:.5rem}
+.lb-row{display:grid;grid-template-columns:34px minmax(0,1fr) 92px;gap:.6rem;align-items:center;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:.55rem .7rem}
+.lb-row.first{background:linear-gradient(90deg,#FFFBEB,#F8FAFC);border-color:#FDE68A}
+.rank{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-family:var(--font-display);font-weight:800;font-size:.85rem;color:#1F2937;border:1px solid rgba(15,23,42,.18)}
+.r1{background:var(--rank-1-color)} .r2{background:var(--rank-2-color)} .r3{background:var(--rank-3-color)}
+.lb-name{font-size:.85rem;font-weight:600}
+.lb-bar{height:6px;border-radius:999px;background:var(--gauge-track);margin-top:4px;overflow:hidden}
+.lb-bar i{display:block;height:100%;border-radius:999px;background:var(--gauge-fill);width:var(--p);transform-origin:left;animation:fillx .9s var(--ease) both}
+.lb-row.first .lb-bar i{background:linear-gradient(90deg,#F59E0B,#FFD700)}
+@keyframes fillx{from{transform:scaleX(0)}}
+.lb-amt{text-align:right;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums}
+.lb-amt small{display:block;font-weight:500;color:var(--ink-3)}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.chip b{color:var(--ink);font-weight:600}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--rank-1-color);border:1px solid #D9A800}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(15,23,42,.12)}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;margin-bottom:.9rem}
+.card:nth-child(1) .ico{background:#DBEAFE;color:#1D4ED8}
+.card:nth-child(2) .ico{background:#FEF3C7;color:#B45309}
+.card:nth-child(3) .ico{background:#DCFCE7;color:var(--won-ink)}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;cursor:pointer}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;margin:0;transition:background-color var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:var(--won)}
+.switch input:checked::after{transform:translateX(20px)}
+/* 表单 */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+input:hover,textarea:hover{border-color:#94A3B8}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--progress);outline-offset:1px;border-color:var(--progress)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:.78rem;color:var(--ink-3)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .75rem;font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{color:var(--ink-3)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1rem}
+.type-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3)}
+.t-display{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.02em}
+.t-heading{font-family:var(--font-display);font-size:1.5rem;font-weight:800}
+.t-body{font-size:1rem;color:var(--ink-2)}
+.t-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B45309}
+/* 页脚 */
+footer{background:#0F172A;color:#CBD5E1;margin-top:2rem;padding:2rem 0}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;color:#fff;font-family:var(--font-display);font-weight:800}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#7C8BA1}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.dash{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.2rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.gauge .fill{stroke-dashoffset:62.2}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-3"/><path d="M17 20l2 2 4-4"/></svg></span>销售智能看板</a>
+    <ul>
+      <li><a href="#features">能力</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button">新建商机</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BI / Analytics · No.37</span>
+        <h1>从线索到<em>赢单</em>，全程可视</h1>
+        <p class="lead">商机在管道中流动，配额在仪表盘上逼近，金银铜排行榜实时刷新——绿色赢单、红色输单、蓝色推进、橙色受阻，状态即语言。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">查看销售管道</button>
+          <button class="btn btn-secondary" type="button">配额规划</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="dash">
+          <div class="gauge-box">
+            <h3>季度配额达成</h3>
+            <svg class="gauge" viewBox="0 0 200 122" role="img" aria-label="配额仪表盘：本季度已完成配额 78%，目标 300 万">
+              <defs><linearGradient id="gfill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563EB"/><stop offset="1" stop-color="#16A34A"/></linearGradient></defs>
+              <path class="track" d="M20 110 A90 90 0 0 1 180 110"/>
+              <path class="fill" d="M20 110 A90 90 0 0 1 180 110"/>
+              <text class="gauge-v num" x="100" y="96" text-anchor="middle">78%</text>
+              <text class="gauge-l" x="100" y="114" text-anchor="middle">目标 ¥3,000,000 · 剩余 22 天</text>
+            </svg>
+            <div class="deals" aria-label="管道中的商机示例">
+              <div class="deal"><span><b>华宇集团 · ERP 续约</b><br><span class="num" style="color:var(--ink-3)">¥420,000</span></span><span class="st prog">洽谈中</span></div>
+              <div class="deal won"><span><b>星辰科技 · 年度套餐</b><br><span class="num" style="color:var(--ink-3)">¥280,000</span></span><span class="st won">已赢单</span></div>
+              <div class="deal blocked"><span><b>北方物流 · 数据平台</b><br><span class="num" style="color:var(--ink-3)">¥190,000</span></span><span class="st blk">受阻</span></div>
+            </div>
+          </div>
+          <div>
+            <h3>销售排行榜 · 本季度</h3>
+            <div class="lb">
+              <div class="lb-row first"><span class="rank r1">1</span><span><span class="lb-name">陈晓 · 华东大区</span><span class="lb-bar" aria-hidden="true"><i style="--p:96%"></i></span></span><span class="lb-amt num">¥288 万<small>配额 96%</small></span></div>
+              <div class="lb-row"><span class="rank r2">2</span><span><span class="lb-name">李强 · 华南大区</span><span class="lb-bar" aria-hidden="true"><i style="--p:88%;animation-delay:.1s"></i></span></span><span class="lb-amt num">¥264 万<small>配额 88%</small></span></div>
+              <div class="lb-row"><span class="rank r3">3</span><span><span class="lb-name">赵敏 · 华北大区</span><span class="lb-bar" aria-hidden="true"><i style="--p:81%;animation-delay:.2s"></i></span></span><span class="lb-amt num">¥243 万<small>配额 81%</small></span></div>
+            </div>
+            <p class="hint" style="margin-top:.7rem">赢单率 32.4% · 预测准确率 91% · 平均成单周期 26 天</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip"><span class="dot" aria-hidden="true"></span>类别 <b>BI / Analytics</b></li>
+        <li class="chip">年代 <b>2020s Modern</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">最适合 <b>CRM 看板 · 商机追踪 · 配额管理</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>销售看板的三种张力：管道、配额、竞榜。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>
+          <h3>管道看板</h3><p>Kanban 商机卡以 4px 状态左边框编码阶段：蓝色推进、绿色赢单、橙色受阻，扫一眼就知道钱卡在哪。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><path d="M2 20h20"/></svg></span>
+          <h3>配额仪表</h3><p>SVG 圆弧仪表用 stroke-dashoffset 扫入达成率，灰色轨道 + 蓝绿渐变填充，目标与缺口同屏呈现。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg></span>
+          <h3>金银铜排行</h3><p>#FFD700 / #C0C0C0 / #CD7F32 三色徽章 + 配额进度条构成排行榜，名次变化以动效强调。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>状态徽章即销售语言：赢单、输单、推进、受阻。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">推进阶段</button>
+        <button class="btn btn-secondary" type="button">分配线索</button>
+        <button class="btn btn-ghost" type="button">查看全部</button>
+        <button class="btn btn-primary" type="button" disabled>同步 CRM…</button>
+        <label class="switch"><input type="checkbox" checked>仅看我的商机</label>
+        <span class="st won">已赢单</span>
+        <span class="st" style="color:var(--lost-ink);background:#FEE2E2">已输单</span>
+        <span class="st prog">洽谈中</span>
+        <span class="st blk">受阻</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>录入新商机</h2><p>三十秒入库，立即进入管道与预测计算。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="deal">商机名称</label><input type="text" id="deal" name="deal" placeholder="例：华宇集团 · ERP 二期"></div>
+          <div class="field"><label for="rep">负责销售邮箱</label><input type="email" id="rep" name="rep" placeholder="sales@company.com"></div>
+          <div class="field full"><label for="note">跟进备注</label><textarea id="note" name="note" placeholder="记录关键决策人、预算区间与下一步动作，例如：已见 CTO，预算约 40 万，下周出方案……"></textarea></div>
+          <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:1rem">
+            <button class="btn btn-primary" type="submit">保存商机</button>
+            <span class="hint">保存后自动计入管道金额与赢率预测</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>状态四色 + 金银铜名次色。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#16A34A"></div><div class="t"><span>赢单绿</span><code>#16A34A</code></div></div>
+        <div class="swatch"><div class="c" style="background:#DC2626"></div><div class="t"><span>输单红</span><code>#DC2626</code></div></div>
+        <div class="swatch"><div class="c" style="background:#2563EB"></div><div class="t"><span>推进蓝</span><code>#2563EB</code></div></div>
+        <div class="swatch"><div class="c" style="background:#EA580C"></div><div class="t"><span>受阻橙</span><code>#EA580C</code></div></div>
+        <div class="swatch"><div class="c" style="background:#FFD700"></div><div class="t"><span>冠军金</span><code>#FFD700</code></div></div>
+        <div class="swatch"><div class="c" style="background:#CD7F32"></div><div class="t"><span>季军铜</span><code>#CD7F32</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Plus Jakarta Sans 带来进取感，Inter 稳住信息密度。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · Plus Jakarta Sans 800 · 44px</span><span class="t-display">配额达成 78%</span></div>
+        <div class="type-row"><span class="spec">Heading · Plus Jakarta Sans 800 · 24px</span><span class="t-heading">Q3 销售管道总览</span></div>
+        <div class="type-row"><span class="spec">Body · Inter 400 · 16px</span><span class="t-body">本季度管道总额 ¥1,860 万，加权预测 ¥940 万；华东大区领跑，剩余 22 天需再赢单 ¥66 万即可达标。</span></div>
+        <div class="type-row"><span class="spec">Label · Inter 700 · 12px</span><span class="t-label">Pipeline · Win Rate 32.4%</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20a8 8 0 1 1 8-8"/><path d="M12 12l5-3"/></svg>销售智能看板</span>
+      <nav aria-label="页脚导航"><a href="#features">能力</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem">© 2026 Sales IQ Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 37 生成</p>
+  </div>
+</footer>
+</body>
+</html>

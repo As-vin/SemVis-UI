@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>72 SaaS 移动端（高科技精品） · 风格演示</title>
+<meta name="description" content="SaaS 移动端高科技精品风格：暖白画布、电光蓝渐变按钮、脉冲徽章与弹簧动效的商务级移动界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAFAFA; --fg:#0F172A; --muted:#F1F5F9; --muted-fg:#5B6472;
+  --accent:#0052FF; --accent-sec:#4D7CFF; --card:#FFFFFF; --border:#E2E8F0;
+  --radius:16px; --shadow:0 4px 10px rgba(15,23,42,.08),0 1px 3px rgba(15,23,42,.06);
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --font-display:"Calistoga","Microsoft YaHei",serif;
+  --font-body:"Inter","Microsoft YaHei",sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#E8EDF4;font-family:var(--font-body);color:var(--fg);font-size:16px;line-height:1.65;
+  display:flex;justify-content:center;padding:28px 12px;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* ── 手机框 ── */
+.phone{width:100%;max-width:430px;background:#0F172A;border-radius:48px;padding:10px;flex:none;height:fit-content;
+  box-shadow:0 40px 80px rgba(15,23,42,.35)}
+.screen{background:var(--bg);border-radius:40px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 24px 8px;font-size:13.5px;font-weight:700}
+.statusbar .sb-ic{display:flex;gap:6px;align-items:center}
+.home-indicator{width:120px;height:5px;background:#0F172A;border-radius:99px;margin:10px auto 12px;opacity:.85}
+/* 入场动画（交错淡入上移） */
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+main>section{animation:rise .7s var(--spring) both}
+main>section:nth-child(1){animation-delay:.05s}
+main>section:nth-child(2){animation-delay:.14s}
+main>section:nth-child(3){animation-delay:.23s}
+main>section:nth-child(4){animation-delay:.32s}
+main>section:nth-child(5){animation-delay:.41s}
+main>section:nth-child(6){animation-delay:.5s}
+main>section:nth-child(7){animation-delay:.59s}
+/* ── 导航（毛玻璃） ── */
+header{position:sticky;top:0;z-index:5;background:rgba(250,250,250,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.brand .logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-sec));display:grid;place-items:center;box-shadow:0 4px 12px rgba(0,82,255,.35)}
+nav ul{display:flex;gap:6px;list-style:none;padding:0 14px 12px;flex-wrap:wrap}
+nav ul a{font-size:13px;font-weight:600;color:var(--muted-fg);text-decoration:none;padding:7px 13px;border-radius:99px;transition:all .3s var(--spring)}
+nav ul a:hover{color:var(--accent);background:rgba(0,82,255,.07)}
+main{display:flex;flex-direction:column}
+section{padding:26px 18px;border-bottom:1px solid var(--border)}
+h2{font-family:var(--font-display);font-weight:400;font-size:23px;letter-spacing:-.01em;margin-bottom:4px}
+.sec-sub{font-size:14px;color:var(--muted-fg);margin-bottom:18px}
+/* 徽章（脉冲圆点） */
+.badge-pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0041CC;
+  background:rgba(0,82,255,.05);border:1px solid rgba(0,82,255,.2);border-radius:99px;padding:6px 13px;margin-bottom:12px}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,82,255,.35);opacity:1}50%{box-shadow:0 0 0 5px rgba(0,82,255,0);opacity:.65}}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-body);font-weight:700;font-size:15px;
+  min-height:56px;padding:15px 24px;border:none;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent),var(--accent-sec));color:#FFF;cursor:pointer;text-decoration:none;
+  box-shadow:0 8px 20px rgba(0,82,255,.28),0 2px 6px rgba(0,82,255,.2);transition:transform .35s var(--spring),box-shadow .35s var(--spring)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,82,255,.34)}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:var(--card);color:var(--fg);border:1px solid var(--border);box-shadow:var(--shadow)}
+.btn.secondary:hover{border-color:#C6D2E4}
+.btn.ghost{background:transparent;color:var(--accent);box-shadow:none}
+.btn.ghost:hover{background:rgba(0,82,255,.07);transform:none}
+.btn:disabled{background:var(--muted);color:#96A0AE;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.block{display:flex;width:100%}
+/* ── Hero ── */
+.hero{padding:32px 18px 28px}
+.hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(34px,9.4vw,42px);line-height:1.12;letter-spacing:-.01em;margin-bottom:14px}
+.hero h1 .blue{color:var(--accent)}
+.hero .sub{font-size:15.5px;color:var(--muted-fg);margin-bottom:22px}
+.hero-actions{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat .k{font-family:var(--font-mono);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-fg)}
+.stat .v{font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:3px}
+.stat .v small{font-size:12.5px;font-weight:600;color:#0A8754;margin-left:6px}
+.spark{grid-column:1/-1;height:44px;border-radius:10px;background:var(--muted);position:relative;overflow:hidden}
+.spark svg{position:absolute;inset:0;width:100%;height:100%}
+/* ── 信息条 ── */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-size:13px;font-weight:600;border:1px solid var(--border);border-radius:99px;padding:8px 14px;background:var(--card);box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.chip b{color:var(--accent);margin-right:6px}
+/* ── 特性卡片 ── */
+.cards{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;transition:transform .35s var(--spring),box-shadow .35s var(--spring)}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(15,23,42,.1)}
+.card:active{transform:scale(.97)}
+.card .ic{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(0,82,255,.1),rgba(77,124,255,.14));border:1px solid rgba(0,82,255,.18);display:grid;place-items:center;margin-bottom:12px}
+.card svg{color:var(--accent)}
+.card h3{font-size:17px;font-weight:700;margin-bottom:7px}
+.card p{font-size:14.5px;color:var(--muted-fg)}
+.card .mono{display:block;margin-top:10px;font-family:var(--font-mono);font-size:11.5px;color:#0041CC;background:rgba(0,82,255,.05);border-radius:8px;padding:6px 10px;width:fit-content}
+/* ── 控件 ── */
+.controls{display:flex;flex-direction:column;gap:14px}
+.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px}
+.switch{appearance:none;width:54px;height:30px;border-radius:99px;background:#D7DEE9;position:relative;cursor:pointer;flex:none;transition:background .35s var(--spring)}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#FFF;box-shadow:0 2px 5px rgba(15,23,42,.25);transition:transform .35s var(--spring)}
+.switch:checked{background:linear-gradient(135deg,var(--accent),var(--accent-sec))}
+.switch:checked::after{transform:translateX(24px)}
+.switch-row label{font-size:14.5px;font-weight:600;cursor:pointer}
+.tag{font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.06em;padding:6px 12px;border-radius:99px;background:var(--muted);color:#334155;border:1px solid var(--border)}
+.tag.blue{background:rgba(0,82,255,.08);border-color:rgba(0,82,255,.25);color:#0041CC}
+/* ── 表单 ── */
+form{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 16px}
+.field{margin-bottom:16px}
+label.f{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px}
+input[type=text],input[type=email],textarea{width:100%;min-height:52px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);padding:14px;font-family:var(--font-body);font-size:16px;color:var(--fg);transition:border-color .25s,box-shadow .25s}
+input::placeholder,textarea::placeholder{color:#8C96A5}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,82,255,.14)}
+textarea{min-height:96px;resize:vertical}
+.hint{font-size:12.5px;color:var(--muted-fg);margin-top:6px}
+/* ── 配色板 ── */
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swatch{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 1px 3px rgba(15,23,42,.05)}
+.swatch .block{height:62px}
+.swatch figcaption{font-family:var(--font-mono);font-size:11.5px;padding:9px 12px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:6px}
+.swatch code{color:var(--muted-fg)}
+/* ── 字体级阶 ── */
+.type-row{padding:15px 0;border-bottom:1px solid var(--border)}
+.type-meta{display:block;font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-fg);margin-bottom:6px}
+.t-display{font-family:var(--font-display);font-size:36px;line-height:1.1}
+.t-h{font-weight:700;font-size:22px;letter-spacing:-.01em}
+.t-body{font-size:16px;color:#334155}
+.t-label{font-family:var(--font-mono);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#0041CC}
+/* ── FAB ── */
+.fab{position:sticky;bottom:18px;margin:0 18px 6px auto;width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
+  background:linear-gradient(135deg,var(--accent),var(--accent-sec));color:#FFF;display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(0,82,255,.38);animation:bob 3.2s ease-in-out infinite;z-index:4;transition:transform .35s var(--spring)}
+.fab:active{transform:scale(.92)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+/* ── 页脚 ── */
+footer{background:var(--card);border-top:1px solid var(--border);padding:24px 18px}
+.foot-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;margin-bottom:14px}
+footer ul{list-style:none;display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+footer a{font-size:13.5px;font-weight:600;color:var(--muted-fg);text-decoration:none;transition:color .25s}
+footer a:hover{color:var(--accent)}
+.legal{font-size:12px;color:var(--muted-fg);display:flex;flex-direction:column;gap:5px;border-top:1px solid var(--border);padding-top:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}main>section{animation:none}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <span class="sb-ic">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="10" rx="1"/><rect x="13" y="0" width="3" height="12" rx="1" opacity=".35"/></svg>
+        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2.5"/><rect x="3" y="3.5" width="11" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.5v3" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <header>
+      <div class="nav-top">
+        <a class="brand" href="#top" id="top">
+          <span class="logo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+          </span>
+          脉冲仪表
+        </a>
+        <a class="btn" style="min-height:40px;padding:9px 16px;font-size:13.5px;border-radius:12px" href="#form">免费试用</a>
+      </div>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#feature">功能</a></li>
+          <li><a href="#controls">组件</a></li>
+          <li><a href="#palette">设计令牌</a></li>
+          <li><a href="#form">开通</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <span class="badge-pill"><span class="pulse-dot" aria-hidden="true"></span>SYNC LIVE · v3.2</span>
+        <h1 id="hero-title">把整个团队的指标，<br>装进<span class="blue">一只口袋</span></h1>
+        <p class="sub">暖白画布、精裁的白卡片与一道电光蓝渐变——为忙碌的运营者打造的高科技精品仪表盘。</p>
+        <div class="hero-actions">
+          <a class="btn block" href="#form">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            开始 14 天试用
+          </a>
+          <a class="btn secondary block" href="#feature">查看功能演示</a>
+        </div>
+        <div class="stat-card" role="group" aria-label="本周关键指标">
+          <div class="stat"><span class="k">MRR / 月度经常性收入</span><span class="v">¥128.4 万<small>+12.6%</small></span></div>
+          <div class="stat"><span class="k">ACTIVE / 活跃席位</span><span class="v">2,847<small>+214</small></span></div>
+          <div class="spark" aria-hidden="true">
+            <svg viewBox="0 0 320 44" preserveAspectRatio="none"><polyline points="0,34 30,30 60,32 90,24 120,26 150,18 180,21 210,14 240,16 270,9 300,12 320,6" fill="none" stroke="#0052FF" stroke-width="2.5" stroke-linecap="round"/><polyline points="0,34 30,30 60,32 90,24 120,26 150,18 180,21 210,14 240,16 270,9 300,12 320,6 320,44 0,44" fill="rgba(0,82,255,.08)" stroke="none"/></svg>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="meta-title">
+        <h2 id="meta-title">风格档案</h2>
+        <p class="sec-sub">来自风格库的产品说明书</p>
+        <div class="chips">
+          <span class="chip"><b>类别</b>移动端</span>
+          <span class="chip"><b>年代</b>2020s SaaS 移动化</span>
+          <span class="chip"><b>复杂度</b>中</span>
+          <span class="chip"><b>最适合</b>B2B 仪表盘 · 金融科技 · 运营分析</span>
+        </div>
+      </section>
+
+      <section id="feature" aria-labelledby="feature-title">
+        <h2 id="feature-title">精品三件套</h2>
+        <p class="sec-sub">卡片 24px 内距 · 弹簧过渡</p>
+        <div class="cards">
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15l3-4 3 2 4-6"/></svg>
+            </span>
+            <h3>实时指标流</h3>
+            <p>渐变描边的迷你趋势线嵌在白卡片里，数据标签一律使用等宽字体对齐。</p>
+            <span class="mono">metric.mrr → +12.6%</span>
+          </article>
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <h3>弹簧动效</h3>
+            <p>所有过渡使用 mass:1 / damping:15 / stiffness:120 的弹簧曲线，入场交错上浮 20px。</p>
+            <span class="mono">withSpring(120/15)</span>
+          </article>
+          <article class="card">
+            <span class="ic" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+            </span>
+            <h3>企业级安全</h3>
+            <p>SSO 单点登录与审计日志开箱即用，徽章上的脉冲圆点表示同步链路在线。</p>
+            <span class="mono">audit.log · SOC2</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">按钮与控件</h2>
+        <p class="sec-sub">渐变主操作 · 按压缩放 0.96</p>
+        <div class="controls">
+          <button class="btn block" type="button">主按钮 · 生成周报</button>
+          <div class="ctl-row">
+            <button class="btn secondary" type="button" style="flex:1">次按钮 · 导出</button>
+            <button class="btn ghost" type="button">幽灵按钮</button>
+          </div>
+          <button class="btn block" type="button" disabled>额度已用完</button>
+          <div class="switch-row">
+            <label for="sync-toggle">自动同步看板</label>
+            <input class="switch" type="checkbox" id="sync-toggle" checked>
+          </div>
+          <div class="ctl-row">
+            <span class="tag blue">PRO 席位</span>
+            <span class="tag">beta · 灰度中</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" aria-labelledby="form-title">
+        <h2 id="form-title">开通试用</h2>
+        <p class="sec-sub">无需信用卡 · 两分钟接入</p>
+        <form action="#" method="post">
+          <div class="field">
+            <label class="f" for="company">公司名称</label>
+            <input type="text" id="company" name="company" placeholder="例如：极光数据" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label class="f" for="email">工作邮箱</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" autocomplete="email">
+            <p class="hint">我们将发送接入密钥与快速上手指南。</p>
+          </div>
+          <div class="field">
+            <label class="f" for="msg">团队需求</label>
+            <textarea id="msg" name="msg" placeholder="团队规模、想追踪的核心指标……"></textarea>
+          </div>
+          <button class="btn block" type="submit">提交并获取密钥</button>
+        </form>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <h2 id="palette-title">配色板</h2>
+        <p class="sec-sub">电光蓝双色渐变 + 石板灰阶</p>
+        <div class="palette">
+          <figure class="swatch"><div class="block" style="background:#0052FF"></div><figcaption>电光蓝 <code>#0052FF</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#4D7CFF"></div><figcaption>渐变端 <code>#4D7CFF</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#FAFAFA;border-bottom:1px solid var(--border)"></div><figcaption>暖白底 <code>#FAFAFA</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#0F172A"></div><figcaption>石板墨 <code>#0F172A</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#F1F5F9"></div><figcaption>弱化面 <code>#F1F5F9</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#E2E8F0"></div><figcaption>描边灰 <code>#E2E8F0</code></figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title" style="border-bottom:none">
+        <h2 id="type-title">字体级阶</h2>
+        <p class="sec-sub">Calistoga × Inter × JetBrains Mono</p>
+        <div class="type-row"><span class="type-meta">显示级 · Calistoga / 36px</span><p class="t-display">季度增长简报</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Inter 700 / 22px</span><p class="t-h">北极星指标概览</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter 400 / 16px</span><p class="t-body">正文使用 Inter 常规字重，行高一点六五，在暖白画布上保持商务文档般的清爽。</p></div>
+        <div class="type-row" style="border-bottom:none"><span class="type-meta">标签 · JetBrains Mono 600 / 12px</span><p class="t-label">MRR · ARPU · CHURN</p></div>
+      </section>
+      <button class="fab" type="button" aria-label="新建看板">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </main>
+    <footer>
+      <div class="foot-brand">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0052FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>
+        脉冲仪表 PulseBoard
+      </div>
+      <ul>
+        <li><a href="#feature">产品能力</a></li>
+        <li><a href="#form">定价方案</a></li>
+        <li><a href="#palette">设计令牌</a></li>
+      </ul>
+      <div class="legal">
+        <span>© 2026 脉冲仪表 · 数据即决策</span>
+        <span>由 UI/UX Pro Max 风格库 · 编号 72 生成</span>
+      </div>
+    </footer>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+</div>
+</body>
+</html>

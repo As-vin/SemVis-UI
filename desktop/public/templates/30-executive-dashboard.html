@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 高管看板 · 风格演示</title>
+<meta name="description" content="高管看板风格演示：4–6 个大字号 KPI、趋势箭头与迷你走势线、红黄绿状态灯，一页读懂整季经营。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--kpi-font-size:48px;--sparkline-height:32px;--status-green:#22C55E;--status-yellow:#F59E0B;--status-red:#EF4444;--card-min-width:280px;
+--navy:#003366;--navy-deep:#00284F;--bg:#F1F5F9;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--focus:#1D4ED8;
+--ok-t:#166534;--warn-t:#92400E;--bad-t:#991B1B}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Inter,'Noto Sans SC',system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.site-head{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 10px rgba(0,51,102,.28)}
+.nav{display:flex;align-items:center;gap:1rem;height:62px}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;color:#fff;text-decoration:none}
+.brand svg{color:#7CB8FF;flex:none}
+.nav-links{display:none;gap:1.3rem;margin-left:auto}
+.nav-links a{color:#C7D9EE;text-decoration:none;font-weight:500;font-size:.95rem}
+.nav-links a:hover{color:#fff;text-decoration:underline}
+.nav>.btn{margin-left:auto}
+@media(min-width:780px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font:inherit;font-weight:700;font-size:.95rem;text-decoration:none;cursor:pointer;border:1.5px solid transparent;border-radius:9px;padding:.62rem 1.25rem;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.btn-sm{padding:.38rem .9rem;font-size:.88rem}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--navy-deep);box-shadow:0 8px 18px rgba(0,40,79,.3);transform:translateY(-1px)}
+.site-head .btn-primary{background:#fff;color:var(--navy)}
+.site-head .btn-primary:hover{background:#E2ECF7;transform:none;box-shadow:none}
+.btn-outline{background:#fff;color:var(--navy);border-color:var(--navy)}
+.btn-outline:hover{background:#E8F0F9;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{color:var(--ink);background:#E2E8F0}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none;transform:none}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin-bottom:.7rem}
+h1{font-size:clamp(1.9rem,4.6vw,2.8rem);line-height:1.25;margin-bottom:.9rem}
+h2{font-size:clamp(1.35rem,3vw,1.7rem);margin-bottom:.4rem}
+.lede,.sec-lede{color:var(--muted);max-width:35em}
+.lede{margin-bottom:1.4rem}
+.sec-lede{margin-bottom:1.3rem}
+.sec{padding:2.6rem 0}
+.hero{padding:3rem 0;background:linear-gradient(180deg,#E4EDF6,var(--bg))}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.cta-row{display:flex;gap:.7rem;flex-wrap:wrap}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem;box-shadow:0 14px 36px rgba(15,23,42,.12);display:grid;justify-items:center;gap:1.1rem}
+.gauge{width:min(210px,60vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--status-green) 0 78%,#DBE3EC 78% 100%);display:grid;place-items:center;position:relative}
+.gauge::before{content:"";position:absolute;inset:18px;border-radius:50%;background:#fff;box-shadow:inset 0 2px 8px rgba(15,23,42,.06)}
+.g-val{position:relative;text-align:center}
+.g-val strong{display:block;font-size:3.2rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.g-val span{color:var(--muted);font-size:.92rem}
+.lamps{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+.lamp{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.32rem .85rem;font-size:.86rem;font-weight:700}
+.lamp i{width:10px;height:10px;border-radius:50%;flex:none}
+.lamp.g{background:#DCFCE7;color:var(--ok-t)}.lamp.g i{background:var(--status-green)}
+.lamp.y{background:#FEF3C7;color:var(--warn-t)}.lamp.y i{background:var(--status-yellow)}
+.lamp.r{background:#FEE2E2;color:var(--bad-t)}.lamp.r i{background:var(--status-red);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}50%{box-shadow:0 0 0 7px rgba(239,68,68,0)}}
+.meta{padding:1.4rem 0;border-block:1px solid var(--line);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:.35rem .85rem;font-size:.9rem;color:var(--muted)}
+.chip strong{color:var(--navy);font-size:.78rem;letter-spacing:.06em}
+.kpis{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(var(--card-min-width),100%),1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--status-green);border-radius:12px;padding:1.2rem 1.3rem;transition:transform .22s ease,box-shadow .22s ease}
+.kpi:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(15,23,42,.12)}
+.kpi.warn{border-left-color:var(--status-yellow)}
+.kpi.bad{border-left-color:var(--status-red)}
+.k-top{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.kicon{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:8px;background:#E8F0F9;color:var(--navy);flex:none}
+.k-top h3{font-size:1rem;font-weight:700;margin-right:auto}
+.k-num{font-size:clamp(2rem,5vw,var(--kpi-font-size));font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.k-num i{font-style:normal;font-size:1.05rem;font-weight:600;color:var(--muted);margin-left:.15rem}
+.trend{display:inline-flex;align-items:center;gap:.35rem;font-weight:700;font-size:.95rem;margin:.35rem 0 .7rem}
+.trend.up{color:var(--ok-t)}.trend.down{color:var(--bad-t)}.trend.flat{color:var(--muted)}
+.spark{display:block;width:100%;height:var(--sparkline-height)}
+.sec-note{font-size:.9rem;color:var(--muted);margin-top:1rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem}
+.ctl-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-bottom:1rem}
+.switch-wrap{display:inline-flex;align-items:center;gap:.55rem}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:14px;background:#CBD5E1;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s}
+.switch:checked{background:var(--navy)}
+.switch:checked::after{transform:translateX(21px)}
+.switch-wrap label{font-weight:500;cursor:pointer}
+.note{color:var(--muted);font-size:.92rem;margin:0}
+.formsec form{max-width:600px}
+.field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.95rem}
+.field label{font-weight:600;font-size:.95rem}
+.input,textarea{font:inherit;width:100%;padding:.65rem .85rem;border:1.5px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink)}
+.input:hover,textarea:hover{border-color:var(--navy)}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--focus);outline-offset:1px;border-color:var(--focus)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem}
+.swatch{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.sw{display:block;height:56px;border-radius:7px;margin-bottom:.45rem;border:1px solid rgba(0,0,0,.08)}
+.swatch strong{display:block;font-size:.9rem}
+.swatch code{font-size:.82rem;color:var(--muted)}
+.trow{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1.4rem;border-bottom:1px dashed var(--line);padding:.95rem 0}
+.t-display{font-size:var(--kpi-font-size);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.t-h{font-size:24px;font-weight:700}
+.t-body{max-width:36em}
+.t-label{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.t-meta{font-size:.84rem;color:var(--muted)}
+.site-foot{background:var(--navy);color:#C7D9EE;padding:2.4rem 0;margin-top:1.2rem}
+.foot-grid{display:grid;gap:.7rem}
+.brand-f{font-weight:800;color:#fff}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot-links a{color:#C7D9EE}
+.foot-links a:hover{color:#fff}
+.fine{font-size:.85rem;color:#8FB0D4}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body id="top">
+<header class="site-head">
+  <nav class="nav wrap" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20L9 8l4 7 3-4 5 9H3z"/><path d="M16 4h5v5"/></svg>
+      峰览 Summit · 高管看板
+    </a>
+    <div class="nav-links"><a href="#kpis">核心指标</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></div>
+    <a class="btn btn-primary btn-sm" href="#subscribe">订阅晨报</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-t">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">BI / Analytics · Executive</p>
+        <h1 id="hero-t">五个数字，<br>看清整季生意</h1>
+        <p class="lede">为决策者做减法：只保留 4–6 个核心 KPI，用 48px 大数字、趋势箭头和红黄绿状态灯给出即刻判断——细节留给下一层看板。</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#kpis">查看本季概览
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-outline" href="#subscribe">订阅高管晨报</a>
+        </div>
+      </div>
+      <div class="gcard">
+        <div class="gauge" role="img" aria-label="经营健康度环形仪表：综合得分 78 分，处于良好区间">
+          <p class="g-val"><strong class="num" data-v="78" data-d="0">78</strong><span>综合健康分 / 100</span></p>
+        </div>
+        <div class="lamps">
+          <span class="lamp g"><i aria-hidden="true"></i>营收 良好</span>
+          <span class="lamp y"><i aria-hidden="true"></i>留存 关注</span>
+          <span class="lamp r"><i aria-hidden="true"></i>事故 告警</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap chips">
+      <span class="chip"><strong>类别</strong>BI / Analytics</span>
+      <span class="chip"><strong>年代</strong>2020s Modern</span>
+      <span class="chip"><strong>复杂度</strong>中 Medium</span>
+      <span class="chip"><strong>最适合</strong>C-suite 汇报 · 战略复盘 · 经营晨会</span>
+      <span class="chip"><strong>指纹</strong>大 KPI 数字 · 趋势箭头 · 红黄绿状态灯</span>
+    </div>
+  </section>
+  <section class="sec" id="kpis" aria-labelledby="k-t">
+    <div class="wrap">
+      <h2 id="k-t">2026 Q2 · 核心指标</h2>
+      <p class="sec-lede">每张卡回答一个问题：这件事现在是好、要盯、还是要救？</p>
+      <div class="kpis">
+        <article class="kpi">
+          <div class="k-top">
+            <span class="kicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.8a1.8 1.8 0 1 1 0 3.6H10.7a1.8 1.8 0 1 0 0 3.6h3.8"/></svg></span>
+            <h3>季度营收</h3><span class="lamp g"><i aria-hidden="true"></i>良好</span>
+          </div>
+          <p class="k-num"><span class="num" data-v="8.42" data-d="2">8.42</span><i>亿元</i></p>
+          <p class="trend up"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>较上季 +12.6%</p>
+          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 14,23 28,25 42,18 56,20 70,12 84,15 100,7" fill="none" stroke="#22C55E" stroke-width="2.5"/></svg>
+        </article>
+        <article class="kpi">
+          <div class="k-top">
+            <span class="kicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9"/><path d="M21 3l-9 9"/><path d="M15 3h6v6"/></svg></span>
+            <h3>净利率</h3><span class="lamp g"><i aria-hidden="true"></i>良好</span>
+          </div>
+          <p class="k-num"><span class="num" data-v="18.3" data-d="1">18.3</span><i>%</i></p>
+          <p class="trend up"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>较上季 +1.2pt</p>
+          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,22 14,24 28,20 42,21 56,16 70,18 84,12 100,10" fill="none" stroke="#22C55E" stroke-width="2.5"/></svg>
+        </article>
+        <article class="kpi warn">
+          <div class="k-top">
+            <span class="kicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M17 6.5a3 3 0 0 1 0 6M21 20c0-2.6-1.6-4.8-4-5.7"/></svg></span>
+            <h3>大客户留存</h3><span class="lamp y"><i aria-hidden="true"></i>关注</span>
+          </div>
+          <p class="k-num"><span class="num" data-v="91.4" data-d="1">91.4</span><i>%</i></p>
+          <p class="trend flat"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16"/></svg>较上季 -0.2pt，趋于持平</p>
+          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,14 14,15 28,13 42,16 56,15 70,17 84,16 100,17" fill="none" stroke="#F59E0B" stroke-width="2.5"/></svg>
+        </article>
+        <article class="kpi bad">
+          <div class="k-top">
+            <span class="kicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9.5 16.5h-19L12 3z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".4"/></svg></span>
+            <h3>重大事故</h3><span class="lamp r"><i aria-hidden="true"></i>告警</span>
+          </div>
+          <p class="k-num"><span class="num" data-v="3" data-d="0">3</span><i>起</i></p>
+          <p class="trend down"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l6 6 4-4 6 8"/><path d="M14 17h6v-6"/></svg>较上季 +2 起，需立即介入</p>
+          <svg class="spark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,26 14,26 28,22 42,24 56,18 70,20 84,12 100,8" fill="none" stroke="#EF4444" stroke-width="2.5"/></svg>
+        </article>
+      </div>
+      <p class="sec-note">状态灯均附文字标签，不单靠颜色传达；红灯以 2 秒脉冲提醒（关闭动画偏好时静止）。</p>
+    </div>
+  </section>
+  <section class="sec" id="controls" aria-labelledby="c-t">
+    <div class="wrap">
+      <h2 id="c-t">按钮与控件</h2>
+      <div class="panel">
+        <div class="ctl-row">
+          <button class="btn btn-primary" type="button">主按钮 · 生成董事会简报</button>
+          <button class="btn btn-outline" type="button">次按钮 · 切换季度</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 查看明细</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 数据刷新中</button>
+        </div>
+        <div class="ctl-row">
+          <span class="switch-wrap"><input type="checkbox" id="onlybad" class="switch"><label for="onlybad">仅显示异常指标</label></span>
+          <span class="lamp g"><i aria-hidden="true"></i>良好</span>
+          <span class="lamp y"><i aria-hidden="true"></i>关注</span>
+          <span class="lamp r"><i aria-hidden="true"></i>告警</span>
+        </div>
+        <p class="note">悬停按钮出现加深与投影，按下下沉 1px；禁用态降低不透明度并锁定指针。状态灯即本风格的徽章组件。</p>
+      </div>
+    </div>
+  </section>
+  <section class="sec formsec" id="subscribe" aria-labelledby="f-t">
+    <div class="wrap">
+      <h2 id="f-t">订阅高管晨报</h2>
+      <p class="sec-lede">每个工作日 7:30，把隔夜关键变化浓缩成一屏送达。</p>
+      <form class="panel" action="#" method="post">
+        <div class="field"><label for="s-name">您的称呼</label><input class="input" id="s-name" name="name" type="text" placeholder="例如：王总" autocomplete="name"></div>
+        <div class="field"><label for="s-mail">接收邮箱</label><input class="input" id="s-mail" name="email" type="email" placeholder="ceo@company.com" autocomplete="email" required></div>
+        <div class="field"><label for="s-focus">重点关注指标</label><textarea id="s-focus" name="focus" rows="4" placeholder="例如：营收、净利率与重大事故；异常时短信提醒……"></textarea></div>
+        <button class="btn btn-primary" type="submit">订阅晨报</button>
+      </form>
+    </div>
+  </section>
+  <section class="sec" id="palette" aria-labelledby="p-t">
+    <div class="wrap">
+      <h2 id="p-t">配色板</h2>
+      <p class="sec-lede">专业蓝灰白打底，红黄绿三色只用于状态判断。</p>
+      <div class="swatches">
+        <div class="swatch"><span class="sw" style="background:#003366"></span><strong>信任藏蓝</strong><code>#003366</code></div>
+        <div class="swatch"><span class="sw" style="background:#F1F5F9"></span><strong>云灰底</strong><code>#F1F5F9</code></div>
+        <div class="swatch"><span class="sw" style="background:#0F172A"></span><strong>石墨墨</strong><code>#0F172A</code></div>
+        <div class="swatch"><span class="sw" style="background:#22C55E"></span><strong>达标绿</strong><code>#22C55E</code></div>
+        <div class="swatch"><span class="sw" style="background:#F59E0B"></span><strong>关注黄</strong><code>#F59E0B</code></div>
+        <div class="swatch"><span class="sw" style="background:#EF4444"></span><strong>告警红</strong><code>#EF4444</code></div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="type" aria-labelledby="t-t">
+    <div class="wrap">
+      <h2 id="t-t">字体级阶</h2>
+      <div class="trow"><p class="t-display">¥8.42 亿</p><p class="t-meta">显示级（KPI 数字） · Inter 800 · 48px · tabular-nums</p></div>
+      <div class="trow"><p class="t-h">板块标题：本季核心指标</p><p class="t-meta">标题 · Inter/Noto Sans SC 700 · 24px</p></div>
+      <div class="trow"><p class="t-body">正文 16px、行高 1.6：高管看板的文字极少，但每一句都要一次读懂。</p><p class="t-meta">正文 · Noto Sans SC 400 · 16px</p></div>
+      <div class="trow"><p class="t-label">Status Label · 状态标签</p><p class="t-meta">标签 · Inter 600 · 12px · 字距 0.1em</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <p class="brand-f">峰览 Summit</p>
+    <nav class="foot-links" aria-label="页脚链接"><a href="#kpis">核心指标</a><a href="#subscribe">订阅晨报</a><a href="#top">回到顶部</a></nav>
+    <p>© 2026 Summit BI · 本页仅作 UI 风格演示</p>
+    <p class="fine">由 UI/UX Pro Max 风格库 · 编号 30 生成</p>
+  </div>
+</footer>
+<script>
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.querySelectorAll('.num[data-v]').forEach(function(el){
+    var v=parseFloat(el.dataset.v),d=parseInt(el.dataset.d||'0',10),t0=null;
+    function step(t){if(t0===null)t0=t;var p=Math.min((t-t0)/900,1),e=1-Math.pow(1-p,3);
+      el.textContent=(v*e).toFixed(d);if(p<1)requestAnimationFrame(step);else el.textContent=v.toFixed(d);}
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>

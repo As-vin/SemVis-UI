@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>52 像素艺术 · 风格演示</title>
+<meta name="description" content="像素艺术风格演示：8-bit 复古像素、方块无抗锯齿、NES 有限色板与阶跃式动画。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pixel-size:4px;                 /* 像素基准 */
+  --ink:#000000;
+  --paper:#FCFCFC;
+  --bg:#F7EFD6;                     /* 卡带米黄 */
+  --nes-red:#E40058;
+  --nes-blue:#0058F8;
+  --nes-green:#00A844;
+  --nes-yellow:#F8B800;
+  --font-pixel:'Press Start 2P','DotGothic16',monospace;   /* 拉丁像素 */
+  --font-body:'DotGothic16','Press Start 2P','Microsoft YaHei',monospace; /* 正文像素 */
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:none!important} /* 瞬时切换，无缓动 */
+body{font-family:var(--font-body);font-size:18px;line-height:1.7;color:var(--ink);background:var(--bg);image-rendering:pixelated;-webkit-font-smoothing:none;overflow-x:hidden}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:var(--pixel-size) solid var(--nes-blue);outline-offset:var(--pixel-size)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* 像素边框：十字外扩 box-shadow，无圆角、无抗锯齿 */
+.pxb{position:relative;margin:var(--pixel-size);box-shadow:0 calc(-1*var(--pixel-size)) 0 0 var(--ink),0 var(--pixel-size) 0 0 var(--ink),calc(-1*var(--pixel-size)) 0 0 0 var(--ink),var(--pixel-size) 0 0 0 var(--ink)}
+h1,h2,h3{font-family:var(--font-pixel);line-height:1.5}
+/* ── 顶部导航 ── */
+header{background:var(--paper);border-bottom:var(--pixel-size) solid var(--ink)}
+.nav{display:flex;align-items:center;gap:16px;min-height:68px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-pixel);font-size:14px;text-decoration:none;margin-right:auto}
+.brand svg{image-rendering:pixelated}
+.nav a.lnk{display:none;font-size:16px;text-decoration:none;border-bottom:var(--pixel-size) solid transparent}
+.nav a.lnk:hover{border-bottom-color:var(--nes-red);color:var(--nes-red)}
+@media(min-width:760px){.nav a.lnk{display:inline}}
+/* 按钮 */
+.btn{display:inline-block;font:400 13px/1.4 var(--font-pixel);padding:12px 18px;cursor:pointer;text-decoration:none;border:none;background:var(--nes-red);color:#fff}
+.btn:hover{background:var(--ink);color:var(--nes-yellow)}
+.btn:active{transform:translateY(var(--pixel-size))}
+.btn-secondary{background:var(--nes-blue);color:#fff}
+.btn-secondary:hover{background:var(--ink);color:#7BC8FF}
+.btn-ghost{background:var(--paper);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn:disabled{background:#9c9c9c;color:#e3e3e3;cursor:not-allowed;transform:none}
+/* ── 区块1 Hero ── */
+.hero{padding:64px 0 56px;background:var(--paper);border-bottom:var(--pixel-size) solid var(--ink)}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:860px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.eyebrow{display:inline-block;font-family:var(--font-pixel);font-size:11px;background:var(--nes-yellow);padding:8px 12px;margin-bottom:24px}
+h1{font-size:clamp(22px,4.6vw,38px)}
+h1 .red{color:var(--nes-red)}
+.cursor{display:inline-block;width:.5em;height:1em;background:var(--ink);vertical-align:-2px;animation:blink 1s steps(2,start) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .lead{margin:20px 0 30px;max-width:520px}
+.hero-cta{display:flex;gap:18px;flex-wrap:wrap}
+/* 像素飞船（box-shadow 精灵图） */
+.sprite-stage{display:grid;place-items:center;gap:26px;background:var(--ink);padding:44px 20px 34px}
+.invader-box{width:88px;height:64px;animation:hover-bob 1.2s steps(2,start) infinite}
+.invader{width:8px;height:8px;color:var(--nes-green);background:transparent;box-shadow:16px 0 0,64px 0 0,24px 8px 0,56px 8px 0,16px 16px 0,24px 16px 0,32px 16px 0,40px 16px 0,48px 16px 0,56px 16px 0,64px 16px 0,8px 24px 0,16px 24px 0,32px 24px 0,40px 24px 0,48px 24px 0,64px 24px 0,72px 24px 0,0 32px 0,8px 32px 0,16px 32px 0,24px 32px 0,32px 32px 0,40px 32px 0,48px 32px 0,56px 32px 0,64px 32px 0,72px 32px 0,80px 32px 0,0 40px 0,16px 40px 0,24px 40px 0,32px 40px 0,40px 40px 0,48px 40px 0,56px 40px 0,64px 40px 0,80px 40px 0,0 48px 0,16px 48px 0,64px 48px 0,80px 48px 0,24px 56px 0,32px 56px 0,48px 56px 0,56px 56px 0}
+@keyframes hover-bob{50%{transform:translateY(-8px)}}
+.hpbar{width:min(260px,80%);background:var(--paper)}
+.hpbar .cells{height:20px;width:70%;background:repeating-linear-gradient(90deg,var(--nes-green) 0 12px,var(--paper) 12px 16px)}
+.stage-label{font-family:var(--font-pixel);font-size:10px;color:var(--nes-yellow);letter-spacing:.1em}
+/* 跑马灯（阶跃动画） */
+.marquee{background:var(--ink);color:var(--nes-yellow);overflow:hidden;white-space:nowrap;padding:8px 0;border-bottom:var(--pixel-size) solid var(--ink)}
+.marquee p{display:inline-block;padding-left:100%;font-family:var(--font-pixel);font-size:11px;animation:mq 16s steps(64) infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+/* ── 区块2 信息条 ── */
+.info{padding:28px 0}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.chip{background:var(--paper);padding:8px 12px;font-size:15px}
+.chip b{color:var(--nes-blue)}
+/* ── 通用小节 ── */
+section.pad{padding:60px 0}
+.sec-head{display:inline-block;background:var(--ink);color:var(--paper);font-size:clamp(16px,2.6vw,22px);padding:12px 16px;margin-bottom:14px}
+.sub{max-width:620px;margin-bottom:36px}
+/* ── 区块3 特性卡片 ── */
+.cards{display:grid;gap:26px;grid-template-columns:1fr}
+@media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--paper);padding:24px 20px}
+.card:hover{background:#FFF7DE}
+.card .ic{width:52px;height:52px;display:grid;place-items:center;margin-bottom:16px;color:#fff}
+.card h3{font-size:13px;margin-bottom:10px}
+.card p{font-size:16px}
+.ic.r{background:var(--nes-red)}.ic.b{background:var(--nes-blue)}.ic.g{background:var(--nes-green)}
+/* ── 区块4 控件 ── */
+.controls-demo{display:flex;flex-wrap:wrap;align-items:center;gap:24px;background:var(--paper);padding:32px 24px}
+.toggle-field{display:flex;align-items:center;gap:14px}
+.toggle-input{position:absolute;opacity:0;width:56px;height:28px}
+.toggle{width:56px;height:28px;background:#c8c8c8;position:relative;flex:none;box-shadow:0 calc(-1*var(--pixel-size)) 0 0 var(--ink),0 var(--pixel-size) 0 0 var(--ink),calc(-1*var(--pixel-size)) 0 0 0 var(--ink),var(--pixel-size) 0 0 0 var(--ink);margin:var(--pixel-size)}
+.toggle::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;background:var(--ink)}
+.toggle-input:checked+.toggle{background:var(--nes-green)}
+.toggle-input:checked+.toggle::after{left:32px;background:var(--paper)}
+.toggle-input:focus-visible+.toggle{outline:var(--pixel-size) solid var(--nes-blue);outline-offset:6px}
+.toggle-field label{margin:0}
+.badge{display:inline-block;font-family:var(--font-pixel);font-size:10px;background:var(--nes-yellow);padding:8px 10px}
+.badge.blue{background:var(--nes-blue);color:#fff}
+/* ── 区块5 表单 ── */
+form{background:var(--paper);padding:32px 24px;display:grid;gap:24px;max-width:620px}
+label{display:block;font-family:var(--font-pixel);font-size:11px;margin-bottom:10px}
+input,textarea{width:100%;font:400 17px/1.6 var(--font-body);color:var(--ink);background:#fff;border:none;padding:12px 14px;box-shadow:0 calc(-1*var(--pixel-size)) 0 0 var(--ink),0 var(--pixel-size) 0 0 var(--ink),calc(-1*var(--pixel-size)) 0 0 0 var(--ink),var(--pixel-size) 0 0 0 var(--ink);margin:var(--pixel-size);border-radius:0;caret-color:var(--nes-red)}
+input::placeholder,textarea::placeholder{color:#767676}
+input:hover,textarea:hover{background:#FFF7DE}
+input:focus-visible,textarea:focus-visible{outline:var(--pixel-size) solid var(--nes-blue);outline-offset:6px}
+textarea{min-height:120px;resize:vertical}
+/* ── 区块6 配色板 ── */
+.swatches{display:grid;gap:22px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.swatches{grid-template-columns:repeat(6,1fr)}}
+.swatch{background:var(--paper)}
+.swatch .c{height:64px}
+.swatch figcaption{padding:8px 10px;font-size:14px;line-height:1.5}
+.swatch code{display:block;font-size:12px;font-family:var(--font-pixel);font-size:9px;padding-top:4px}
+/* ── 区块7 字体级阶 ── */
+.type-row{background:var(--paper);padding:22px 20px;margin-bottom:22px}
+.type-meta{display:block;font-size:14px;color:#444;margin-bottom:8px}
+.t-display{font-family:var(--font-pixel);font-size:clamp(20px,4vw,32px);line-height:1.5}
+.t-h{font-family:var(--font-pixel);font-size:20px;line-height:1.6}
+.t-body{font-size:18px;max-width:560px}
+.t-label{font-family:var(--font-pixel);font-size:10px;background:var(--nes-yellow);display:inline-block;padding:6px 8px}
+/* ── 页脚 ── */
+footer{background:var(--ink);color:var(--paper);padding:48px 0 40px;border-top:var(--pixel-size) solid var(--nes-red)}
+.f-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .brand{color:var(--paper)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{font-size:15px;text-decoration:none}
+footer a:hover{color:var(--nes-yellow)}
+footer :focus-visible{outline-color:var(--nes-yellow)}
+.f-meta{margin-top:26px;border-top:2px dashed #555;padding-top:18px;font-size:14px;color:#c8c8c8;display:grid;gap:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important}.cursor{opacity:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 8h16v10H4z"/><path d="M8 4h8v4H8z"/><path d="M8 12h2M14 12h2"/></svg>
+      像素艺术小屋
+    </a>
+    <a class="lnk" href="#features">道具库</a>
+    <a class="lnk" href="#controls">手柄</a>
+    <a class="lnk" href="#form">存档</a>
+    <a class="btn pxb" href="#form">插入卡带</a>
+  </div>
+</header>
+<div class="marquee" aria-hidden="true"><p>HI-SCORE 999999 ** PRESS START ** 1UP 剩余生命 x3 ** 新关卡已解锁：8-BIT 森林 ** INSERT COIN **</p></div>
+
+<main id="top">
+  <!-- 区块1 Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">WORLD 5-2 · 复古街机</span>
+        <h1>按下开始，<br>回到 <span class="red">8-BIT</span> 时代<span class="cursor" aria-hidden="true"></span></h1>
+        <p class="lead">方块即像素，像素即一切：无抗锯齿、无渐变过渡、无圆角妥协。每个 4px 都摆得明明白白。</p>
+        <div class="hero-cta">
+          <a class="btn pxb" href="#controls">开始游戏</a>
+          <a class="btn btn-secondary pxb" href="#features">查看道具</a>
+        </div>
+      </div>
+      <div class="sprite-stage pxb" role="img" aria-label="像素风演示画面：绿色像素飞船与血量条">
+        <div class="invader-box" aria-hidden="true"><i class="invader"></i></div>
+        <div class="hpbar pxb" aria-hidden="true"><div class="cells"></div></div>
+        <span class="stage-label" aria-hidden="true">HP 70/100 · STAGE CLEAR?</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块2 风格信息条 -->
+  <section class="info">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="wrap chips">
+      <span class="chip pxb"><b>类别</b>：通用风格</span>
+      <span class="chip pxb"><b>年代</b>：1980s 街机</span>
+      <span class="chip pxb"><b>复杂度</b>：中</span>
+      <span class="chip pxb"><b>最适合</b>：独立游戏 · 复古工具 · 创意作品集 · Web3</span>
+    </div>
+  </section>
+
+  <!-- 区块3 特性卡片 -->
+  <section class="pad" id="features">
+    <div class="wrap">
+      <h2 class="sec-head">三件传家道具</h2>
+      <p class="sub">像素艺术的视觉指纹全在细节里：像素字体、box-shadow 拼出的边框与精灵图、以及 steps() 阶跃动画。</p>
+      <div class="cards">
+        <article class="card pxb">
+          <div class="ic r pxb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 5h6v6H5zM13 5h6v6h-6zM5 13h6v6H5zM13 13h6v6h-6z"/></svg></div>
+          <h3>方块像素</h3>
+          <p>image-rendering: pixelated 保证放大不糊；界面由 4px 网格拼装，拒绝一切半像素。</p>
+        </article>
+        <article class="card pxb">
+          <div class="ic b pxb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 10h4v-4h8v4h4v8h-4M8 18H4v-8M8 18v-4h8v4M8 18h8"/></svg></div>
+          <h3>像素描边</h3>
+          <p>用 box-shadow 十字外扩画出「圆角像素框」，黑色轮廓 4px，一如卡带上的印刷。</p>
+        </article>
+        <article class="card pxb">
+          <div class="ic g pxb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 16l4-4 4 4 4-8 4 4"/><path d="M4 20h16"/></svg></div>
+          <h3>阶跃动画</h3>
+          <p>动画一律 steps()：光标 1s 两帧闪烁、飞船逐帧浮动、跑马灯一格一格前进，绝不平滑。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块4 按钮与控件 -->
+  <section class="pad" id="controls" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-head">手柄按键</h2>
+      <p class="sub">悬停即变色（0ms 过渡）、按下整体下沉 4px、断电按钮灰化——手感全是硬切换。</p>
+      <div class="controls-demo pxb">
+        <button class="btn pxb" type="button">A · 主按钮</button>
+        <button class="btn btn-secondary pxb" type="button">B · 次按钮</button>
+        <button class="btn btn-ghost pxb" type="button">SELECT · 幽灵</button>
+        <button class="btn pxb" type="button" disabled>禁用 · 没电</button>
+        <div class="toggle-field">
+          <input class="toggle-input" type="checkbox" id="sfx" checked>
+          <span class="toggle" aria-hidden="true"></span>
+          <label for="sfx">芯片音效</label>
+        </div>
+        <span class="badge pxb">1UP</span>
+        <span class="badge blue pxb">NEW!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块5 表单 -->
+  <section class="pad" id="form" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-head">存档小屋</h2>
+      <p class="sub">输入勇者名与暗号，旅店老板会帮你把进度刻进卡带电池里。</p>
+      <form class="pxb" action="#" method="post">
+        <div>
+          <label for="player">勇者名 PLAYER</label>
+          <input id="player" name="player" type="text" placeholder="例如：阿宝">
+        </div>
+        <div>
+          <label for="mail">飞鸽邮箱 MAIL</label>
+          <input id="mail" name="mail" type="email" placeholder="hero@8bit.town">
+        </div>
+        <div>
+          <label for="memo">冒险日志 LOG</label>
+          <textarea id="memo" name="memo" placeholder="记录这次冒险：打败了几只史莱姆、捡到了什么装备……"></textarea>
+        </div>
+        <div><button class="btn pxb" type="submit">写入存档</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 区块6 配色板 -->
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-head">NES 有限色板</h2>
+      <p class="sub">颜色越少越有味道：四原色加黑白描边，靠色块与抖动表达一切。</p>
+      <div class="swatches">
+        <figure class="swatch pxb"><div class="c" style="background:#E40058"></div><figcaption>红斗篷<code>#E40058</code></figcaption></figure>
+        <figure class="swatch pxb"><div class="c" style="background:#0058F8"></div><figcaption>水管蓝<code>#0058F8</code></figcaption></figure>
+        <figure class="swatch pxb"><div class="c" style="background:#00A844"></div><figcaption>史莱姆绿<code>#00A844</code></figcaption></figure>
+        <figure class="swatch pxb"><div class="c" style="background:#F8B800"></div><figcaption>金币黄<code>#F8B800</code></figcaption></figure>
+        <figure class="swatch pxb"><div class="c" style="background:#000000"></div><figcaption>描边黑<code>#000000</code></figcaption></figure>
+        <figure class="swatch pxb"><div class="c" style="background:#FCFCFC;border-bottom:2px solid #eee"></div><figcaption>屏幕白<code>#FCFCFC</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块7 字体级阶 -->
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="sec-head">字体级阶</h2>
+      <div class="type-row pxb"><span class="type-meta">显示级 · Press Start 2P / DotGothic16 · 32px</span><p class="t-display">GAME START 冒险开始</p></div>
+      <div class="type-row pxb"><span class="type-meta">标题 · Press Start 2P / DotGothic16 · 20px</span><p class="t-h">STAGE 5-2 地下水道</p></div>
+      <div class="type-row pxb"><span class="type-meta">正文 · DotGothic16 · 18px / 1.7</span><p class="t-body">正文使用点阵字体，字形边缘保持硬朗的像素颗粒；长文阅读时行高放宽到 1.7，让每个方块字都有呼吸的空间。</p></div>
+      <div class="type-row pxb"><span class="type-meta">标签 · Press Start 2P · 10px</span><p><span class="t-label">ITEM GET!</span></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="brand" href="#top">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 8h16v10H4z"/><path d="M8 4h8v4H8z"/><path d="M8 12h2M14 12h2"/></svg>
+        像素艺术小屋
+      </a>
+      <nav aria-label="页脚导航">
+        <a href="#features">道具库</a>
+        <a href="#controls">手柄</a>
+        <a href="#form">存档</a>
+        <a href="#top">返回顶部</a>
+      </nav>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 PIXEL ART DEMO · GAME OVER? CONTINUE!</span>
+      <span>由 UI/UX Pro Max 风格库 · 编号 52 生成</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

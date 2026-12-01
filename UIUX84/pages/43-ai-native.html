@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>43 AI 原生 UI · 风格演示</title>
+<meta name="description" content="AI 原生 UI 风格演示：极简界面框架、会话式布局、流式文本、三点打字指示与上下文卡片，为智能助手而生。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ai-accent:#6366F1; --ai-accent-deep:#4F46E5; --success:#10B981; --bg:#F5F5F5; --surface:#FFFFFF;
+  --user-bubble-bg:#E0E7FF; --ai-bubble-bg:#F9FAFB; --ink:#1F2937; --ink-soft:#4B5563; --line:#E5E7EB;
+  --input-height:48px; --typing-dot-size:8px; --message-gap:16px; --radius:16px;
+  --font-display:'Sora',sans-serif; --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}
+a{color:var(--ai-accent-deep)}
+:focus-visible{outline:3px solid var(--ai-accent);outline-offset:2px;border-radius:6px}
+.container{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink)}
+h2{font-size:clamp(23px,3.4vw,30px);margin-bottom:8px}
+.sub{color:var(--ink-soft);margin-bottom:26px;max-width:56ch}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ── 导航 ── */
+header{background:rgba(255,255,255,.85);backdrop-filter:blur(10px);position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:13px 20px;max-width:1060px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand .mark{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--ai-accent),#8B5CF6);display:grid;place-items:center;color:#FFF}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--ai-accent-deep)}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-body);font-weight:600;font-size:15.5px;padding:11px 22px;
+  border-radius:12px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,box-shadow .2s,transform .2s}
+.btn-primary{background:var(--ai-accent-deep);color:#FFF;box-shadow:0 4px 14px rgba(79,70,229,.3)}
+.btn-primary:hover{background:#4338CA;transform:translateY(-1px)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 2px 6px rgba(79,70,229,.3)}
+.btn-secondary{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn-secondary:hover{border-color:var(--ai-accent);color:var(--ai-accent-deep)}
+.btn-secondary:active{background:#EEF2FF}
+.btn-ghost{color:var(--ai-accent-deep);background:transparent}
+.btn-ghost:hover{background:#EEF2FF}
+.btn-ghost:active{background:#E0E7FF}
+.btn:disabled{background:#E5E7EB;color:#9CA3AF;box-shadow:none;cursor:not-allowed;transform:none}
+/* ── Hero ── */
+.hero{padding:72px 0 60px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1fr 1fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#EEF2FF;color:var(--ai-accent-deep);font-weight:600;font-size:13.5px;padding:7px 14px;border-radius:999px;margin-bottom:18px}
+.eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--success);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.2;margin-bottom:16px;letter-spacing:-.01em}
+.hero h1 .grad{background:linear-gradient(90deg,var(--ai-accent),#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-soft);max-width:48ch;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+/* 会话窗 */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 40px rgba(17,24,39,.08);overflow:hidden;display:flex;flex-direction:column}
+.chat-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:14.5px}
+.chat-head .st{width:8px;height:8px;border-radius:50%;background:var(--success)}
+.chat-head span.model{margin-left:auto;color:var(--ink-soft);font-weight:500;font-size:13px}
+.chat-body{display:flex;flex-direction:column;gap:var(--message-gap);padding:18px}
+.msg{max-width:85%;padding:12px 16px;border-radius:16px;font-size:15px;line-height:1.55}
+.msg.ai{background:var(--ai-bubble-bg);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.msg.user{background:var(--user-bubble-bg);color:#312E81;border-top-right-radius:4px;align-self:flex-end}
+.ctx{align-self:flex-start;border-left:3px solid var(--ai-accent);background:#EEF2FF;border-radius:8px;padding:10px 14px;font-size:13.5px;color:#3730A3;max-width:85%}
+.stream{overflow:hidden;position:relative}
+.stream::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,rgba(99,102,241,.12),transparent 70%);animation:shine 2.4s linear infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.typing{display:inline-flex;gap:5px;align-items:center;background:var(--ai-bubble-bg);border:1px solid var(--line);border-radius:16px;border-top-left-radius:4px;padding:13px 16px;align-self:flex-start}
+.typing i{width:var(--typing-dot-size);height:var(--typing-dot-size);border-radius:50%;background:var(--ai-accent);animation:dot 1.2s ease-in-out infinite}
+.typing i:nth-child(2){animation-delay:.2s}
+.typing i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+.chat-input{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.chat-input input{flex:1;height:var(--input-height);border:1px solid var(--line);border-radius:12px;padding:0 14px;font-size:15px;font-family:var(--font-body);color:var(--ink)}
+.chat-input input:focus-visible{outline:none;border-color:var(--ai-accent);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+.send{width:var(--input-height);height:var(--input-height);flex:none;border:none;border-radius:12px;background:var(--ai-accent-deep);color:#FFF;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.send:hover{background:#4338CA}
+/* ── 信息条 ── */
+.strip{padding:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;color:var(--ink-soft)}
+.chip b{color:var(--ai-accent-deep);margin-right:6px;font-weight:600}
+/* ── 特性卡片 ── */
+.cards{display:grid;gap:18px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;transition:box-shadow .25s,transform .25s}
+.card:hover{box-shadow:0 10px 30px rgba(17,24,39,.08);transform:translateY(-3px)}
+.card .icon{width:44px;height:44px;border-radius:12px;background:#EEF2FF;color:var(--ai-accent-deep);display:grid;place-items:center;margin-bottom:14px}
+.card h3{font-size:17.5px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--ink-soft)}
+/* ── 控件 ── */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;font-size:15px}
+.switch input{position:absolute;opacity:0;width:50px;height:28px;cursor:pointer}
+.slider{width:50px;height:28px;border-radius:999px;background:#D1D5DB;position:relative;transition:background .2s;flex:none}
+.slider::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFF;box-shadow:0 1px 4px rgba(0,0,0,.25);transition:transform .2s}
+.switch input:checked+.slider{background:var(--ai-accent-deep)}
+.switch input:checked+.slider::after{transform:translateX(22px)}
+.switch input:focus-visible+.slider{outline:3px solid var(--ai-accent);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#D1FAE5;color:#065F46}
+.badge.beta{background:#EEF2FF;color:#3730A3}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+/* ── 表单 ── */
+form{display:grid;gap:16px}
+.field{display:grid;gap:7px}
+label{font-weight:600;font-size:14px;color:var(--ink)}
+input[type=text],input[type=email],textarea{background:var(--surface);border:1px solid #D1D5DB;border-radius:12px;color:var(--ink);
+  font-family:var(--font-body);font-size:16px;padding:12px 14px;width:100%;transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#9CA3AF}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ai-accent);box-shadow:0 0 0 3px rgba(99,102,241,.25)}
+textarea{min-height:104px;resize:vertical}
+@media(min-width:760px){.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* ── 配色板 ── */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.swatch{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sw{height:80px}
+.swatch figcaption{padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+.swatch figcaption b{display:block;color:var(--ink);font-weight:600}
+/* ── 字体级阶 ── */
+.type-row{border-top:1px solid var(--line);padding:20px 0;display:grid;gap:6px}
+.type-meta{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--ai-accent-deep);text-transform:uppercase}
+.t-display{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5.5vw,50px);line-height:1.15;letter-spacing:-.01em}
+.t-h{font-family:var(--font-display);font-weight:600;font-size:25px}
+.t-body{font-size:16px;max-width:60ch;color:var(--ink)}
+.t-label{font-size:13.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase}
+/* ── 页脚 ── */
+footer{background:var(--surface);border-top:1px solid var(--line);padding:36px 0;margin-top:16px}
+.foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.foot-links a{color:var(--ink-soft);text-decoration:none}
+.foot-links a:hover{color:var(--ai-accent-deep)}
+.foot small{display:block;width:100%;color:#6B7280;font-size:13px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="AI 原生 UI 首页">
+      <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+      AI 原生 UI
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">能力</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </nav>
+    <a class="btn btn-primary" href="#form">申请体验</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>助手在线 · 随时待命</span>
+        <h1>把整个界面<br>交给<span class="grad">一场对话</span></h1>
+        <p class="lead">极简界面框架、流式文本回复、三点打字指示与上下文卡片——AI 原生时代的交互不再是点击菜单，而是自然的一问一答。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">开始对话</a>
+          <a class="btn btn-secondary" href="#features">了解能力</a>
+        </div>
+      </div>
+      <div class="chat" role="group" aria-label="会话界面示例">
+        <div class="chat-head"><span class="st" aria-hidden="true"></span>小原助手<span class="model">nova-4o · 已连接</span></div>
+        <div class="chat-body">
+          <p class="msg ai">你好，我是你的 AI 助手。今天想从哪件事开始？</p>
+          <p class="msg user">帮我把下周的产品评审会准备一下。</p>
+          <p class="ctx">已引用上下文：《产品路线图 Q3.pdf》等 3 份文档</p>
+          <p class="msg ai stream">好的，我已生成会议大纲：议程共 5 项，重点是新版对话流改版；正在为你继续整理数据附录……</p>
+          <span class="typing" aria-label="助手正在输入"><i></i><i></i><i></i></span>
+        </div>
+        <div class="chat-input">
+          <label class="sr-only" for="mock-msg">输入消息</label>
+          <input type="text" id="mock-msg" placeholder="向助手描述你的任务……">
+          <button class="send" type="button" aria-label="发送消息"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>通用 UI</span>
+      <span class="chip"><b>年代</b>2020s AI 时代</span>
+      <span class="chip"><b>复杂度</b>低</span>
+      <span class="chip"><b>最适合</b>聊天机器人 · 语音助手 · Copilot 工具</span>
+      <span class="chip"><b>无障碍</b>WCAG AA</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>核心视觉指纹</h2>
+      <p class="sub">界面退后，对话向前：一切装饰为信息流让路，唯一的强调色属于智能本身。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H5l-2 2V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></svg></span>
+          <h3>会话式布局</h3>
+          <p>左右分列的气泡流承载全部交互，输入框固定底部，随时可以继续追问。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h4M10 12h6M18 12h2M4 6h10M4 18h7"/></svg></span>
+          <h3>流式文本</h3>
+          <p>回复逐字浮现并伴随微光扫过，三点脉冲指示器让「思考中」变得可感知。</p>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M8 15h5"/></svg></span>
+          <h3>上下文卡片</h3>
+          <p>左侧描边的引用卡片清晰标注知识来源，让每一句回答都有出处可查。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sub">克制的圆角矩形与单一强调色（#6366F1），状态变化轻盈不打扰。</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn btn-primary" type="button">发送指令</button>
+          <button class="btn btn-secondary" type="button">查看来源</button>
+          <button class="btn btn-ghost" type="button">重新生成</button>
+          <button class="btn" type="button" disabled>模型加载中</button>
+        </div>
+        <div class="row">
+          <label class="switch" for="sw-stream">
+            <input type="checkbox" id="sw-stream" role="switch" checked>
+            <span class="slider" aria-hidden="true"></span>
+            启用流式输出
+          </label>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>助手在线</span>
+          <span class="badge beta"><span class="dot" aria-hidden="true"></span>Beta 能力</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="container">
+      <h2>申请早期体验</h2>
+      <p class="sub">填写以下信息，我们会为你的团队开通 AI 助手工作台。</p>
+      <form class="panel" action="#" method="post">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">姓名</label>
+            <input type="text" id="f-name" name="name" placeholder="如：陈原" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-mail">工作邮箱</label>
+            <input type="email" id="f-mail" name="email" placeholder="you@company.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-usecase">想让 AI 帮你做什么</label>
+          <textarea id="f-usecase" name="usecase" placeholder="描述你的团队场景，例如客服问答、代码评审、知识库检索……"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">提交申请</button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <div class="swatches">
+        <figure class="swatch"><div class="sw" style="background:#6366F1"></div><figcaption><b>AI 紫</b>#6366F1</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#4F46E5"></div><figcaption><b>行动紫</b>#4F46E5</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#10B981"></div><figcaption><b>在线绿</b>#10B981</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#E0E7FF"></div><figcaption><b>用户气泡</b>#E0E7FF</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#F5F5F5;border-bottom:1px solid #E5E7EB"></div><figcaption><b>中性底</b>#F5F5F5</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <div class="type-row"><span class="type-meta">显示级 · Sora 700 · clamp(34–50px)</span><p class="t-display">对话即界面</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Sora 600 · 25px</span><p class="t-h">让智能安静地工作</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">好的 AI 界面几乎不该被注意到：没有多余的按钮与层级，只有一条清晰的信息流，和一个永远等在底部的输入框。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Inter 600 · 13.5px</span><p class="t-label">Context · 3 Sources</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+      AI 原生 UI
+    </a>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">能力</a><a href="#palette">配色</a><a href="#type">字体</a><a href="#top">返回顶部</a>
+    </nav>
+    <small>© 2026 原生智能实验室 · 对话优先 —— 由 UI/UX Pro Max 风格库 · 编号 43 生成</small>
+  </div>
+</footer>
+</body>
+</html>

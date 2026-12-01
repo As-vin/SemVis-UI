@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>35 用户行为分析 · 风格演示</title>
+<meta name="description" content="转化漏斗、用户旅程与留存队列的行为分析看板风格：漏斗逐级收窄、流失徽章告警、队列热力网格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --funnel-width:100%; --flow-opacity:.6; --cohort-cell-size:40px;
+  --retention-line-color:#3B82F6;
+  --engage-1:#DBEAFE; --engage-2:#93C5FD; --engage-3:#60A5FA; --engage-4:#3B82F6; --engage-5:#1D4ED8;
+  --success:#22C55E; --success-ink:#15803D; --warn:#EF4444; --warn-ink:#B91C1C;
+  --bg:#F8FAFC; --panel:#FFFFFF; --line:#E2E8F0; --ink:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07);
+  --font-display:"Manrope","Inter",sans-serif; --font-body:"Inter",-apple-system,sans-serif;
+  --dur:260ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--retention-line-color);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;letter-spacing:-.01em}
+section{padding:2.4rem 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:800}
+.sec-head p{color:var(--ink-2);font-size:.9375rem;margin-top:.25rem}
+/* 导航 */
+header{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:1rem;min-height:60px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:800;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,#3B82F6,#22C55E);color:#fff}
+.nav ul{display:flex;gap:1.1rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;color:var(--ink-2);padding:.3rem .15rem;border-bottom:2px solid transparent;transition:color var(--dur) var(--ease)}
+.nav ul a:hover{color:var(--ink);border-color:var(--retention-line-color)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.55rem 1.2rem;font:inherit;font-size:.9375rem;font-weight:600;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn-primary{background:var(--retention-line-color);color:#fff}
+.btn-primary:hover{background:#2563EB;box-shadow:0 8px 20px rgba(37,99,235,.28)}
+.btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.btn-secondary:hover{border-color:#94A3B8;background:#F1F5F9}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:#E2E8F0;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#E2E8F0;color:#94A3B8;cursor:not-allowed;box-shadow:none;transform:none}
+/* Hero */
+.hero{padding:3rem 0 2.4rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:center}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1D4ED8;background:#DBEAFE;padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:800;margin:.9rem 0 1rem}
+.hero h1 em{font-style:normal;color:var(--retention-line-color)}
+.hero p.lead{color:var(--ink-2);max-width:30em;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.kpis{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.kpi{display:inline-flex;align-items:center;gap:.5rem;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;font-size:.82rem;color:var(--ink-2)}
+.kpi b{color:var(--ink);font-variant-numeric:tabular-nums}
+.kpi svg{color:var(--retention-line-color)}
+/* 漏斗 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;min-width:0}
+.board h3{font-size:1rem;margin-bottom:1rem}
+.funnel{width:var(--funnel-width);display:grid;gap:.35rem}
+.stage{position:relative;height:52px;margin:0 auto;width:var(--w);min-width:180px;border-radius:9px;display:flex;align-items:center;justify-content:space-between;padding:0 1rem;color:#fff;font-size:.88rem;font-weight:600;clip-path:polygon(0 0,100% 0,96% 100%,4% 100%);transform-origin:top center;animation:pour .7s var(--ease) both}
+.stage b{font-variant-numeric:tabular-nums;font-size:1rem}
+.s1{background:linear-gradient(90deg,#1D4ED8,#3B82F6)}
+.s2{background:linear-gradient(90deg,#2563EB,#60A5FA);animation-delay:.12s}
+.s3{background:linear-gradient(90deg,#0891B2,#22D3EE);animation-delay:.24s}
+.s3 b,.s3 span{color:#083344}
+.s4{background:linear-gradient(90deg,#15803D,#22C55E);animation-delay:.36s}
+@keyframes pour{from{transform:scaleX(.12);opacity:0}}
+.drop{display:flex;justify-content:center}
+.drop span{display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:700;color:var(--warn-ink);background:#FEE2E2;border-radius:999px;padding:2px 9px}
+.drop svg{width:10px;height:10px}
+/* 队列热力图 */
+.cohort{margin-top:1.25rem}
+.cohort h4{font-size:.85rem;color:var(--ink-2);margin-bottom:.6rem;font-weight:600}
+.cohort-grid{display:grid;grid-template-columns:88px repeat(5,minmax(30px,var(--cohort-cell-size)));gap:4px;align-items:center;font-size:.72rem;color:var(--ink-3)}
+.cohort-grid .cell{height:30px;border-radius:6px;display:grid;place-items:center;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.cohort-grid .cell.lo{color:#1E3A8A}
+.cohort-grid .rowl{font-weight:600;color:var(--ink-2)}
+.scale{display:flex;align-items:center;gap:.4rem;margin-top:.6rem;font-size:.72rem;color:var(--ink-3)}
+.scale i{width:18px;height:10px;border-radius:3px;display:inline-block}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.chip b{color:var(--ink);font-weight:600}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--success)}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(15,23,42,.12)}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;margin-bottom:.9rem}
+.card:nth-child(1) .ico{background:#DBEAFE;color:#1D4ED8}
+.card:nth-child(2) .ico{background:#DCFCE7;color:#15803D}
+.card:nth-child(3) .ico{background:#FEE2E2;color:#B91C1C}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;cursor:pointer}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;margin:0;transition:background-color var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.3);transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:var(--success)}
+.switch input:checked::after{transform:translateX(20px)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.badge.ok{color:var(--success-ink);background:#DCFCE7}
+.badge.bad{color:var(--warn-ink);background:#FEE2E2}
+.badge.info{color:#1D4ED8;background:#DBEAFE}
+/* 表单 */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid #CBD5E1;border-radius:9px;background:#fff;color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#94A3B8}
+input:hover,textarea:hover{border-color:#94A3B8}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--retention-line-color);outline-offset:1px;border-color:var(--retention-line-color)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:.78rem;color:var(--ink-3)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .75rem;font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{color:var(--ink-3)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1rem}
+.type-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:200px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3)}
+.t-display{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.75rem);font-weight:800;letter-spacing:-.02em}
+.t-heading{font-family:var(--font-display);font-size:1.5rem;font-weight:800}
+.t-body{font-size:1rem;color:var(--ink-2)}
+.t-label{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--retention-line-color)}
+/* 页脚 */
+footer{background:#0F172A;color:#CBD5E1;margin-top:2rem;padding:2rem 0}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;color:#fff;font-family:var(--font-display);font-weight:800}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#7C8BA1}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.2rem}.stage{min-width:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-5.5 7v6L10 20v-9z"/></svg></span>用户行为分析</a>
+    <ul>
+      <li><a href="#features">能力</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button">创建漏斗</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BI / Analytics · No.35</span>
+        <h1>用户在哪一步<em>离开了你</em></h1>
+        <p class="lead">从访问到付费的每一级漏斗、每一条旅程、每一个留存队列：绿色代表继续前进，红色标出流失缺口，蓝色刻画留存曲线。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">分析转化漏斗</button>
+          <button class="btn btn-secondary" type="button">查看用户旅程</button>
+        </div>
+        <div class="kpis">
+          <span class="kpi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/></svg>30 日留存 <b>42.6%</b></span>
+          <span class="kpi">整体转化 <b>18.2%</b></span>
+          <span class="kpi">平均会话 <b>6 分 24 秒</b></span>
+        </div>
+      </div>
+      <div class="board">
+        <h3>注册转化漏斗 · 近 30 天</h3>
+        <div class="funnel" role="img" aria-label="转化漏斗：访问落地页 48200 人（100%）、注册账号 29900 人（62%）、完成激活 19800 人（41%）、升级付费 8700 人（18%）；最大流失发生在访问到注册之间，流失 38%">
+          <div class="stage s1" style="--w:100%"><span>访问落地页</span><b>48,200 · 100%</b></div>
+          <div class="drop" aria-hidden="true"><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>流失 38%</span></div>
+          <div class="stage s2" style="--w:74%"><span>注册账号</span><b>62%</b></div>
+          <div class="drop" aria-hidden="true"><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>流失 21%</span></div>
+          <div class="stage s3" style="--w:54%"><span style="color:#083344">完成激活</span><b>41%</b></div>
+          <div class="drop" aria-hidden="true"><span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>流失 23%</span></div>
+          <div class="stage s4" style="--w:34%"><span>升级付费</span><b>18%</b></div>
+        </div>
+        <div class="cohort">
+          <h4>周留存队列（按注册周分组）</h4>
+          <div class="cohort-grid" role="img" aria-label="队列留存热力图：6 月第 1 周至第 3 周注册用户，第 1 至 5 周的留存率由深到浅，首周约七成，第五周约三成">
+            <span></span><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span>
+            <span class="rowl">6月第1周</span><span class="cell" style="background:var(--engage-5)">72</span><span class="cell" style="background:var(--engage-4)">58</span><span class="cell" style="background:var(--engage-3)">47</span><span class="cell lo" style="background:var(--engage-2)">39</span><span class="cell lo" style="background:var(--engage-1)">31</span>
+            <span class="rowl">6月第2周</span><span class="cell" style="background:var(--engage-5)">75</span><span class="cell" style="background:var(--engage-4)">61</span><span class="cell" style="background:var(--engage-3)">50</span><span class="cell lo" style="background:var(--engage-2)">41</span><span class="cell lo" style="background:var(--engage-1)">33</span>
+            <span class="rowl">6月第3周</span><span class="cell" style="background:var(--engage-5)">78</span><span class="cell" style="background:var(--engage-4)">66</span><span class="cell" style="background:var(--engage-3)">53</span><span class="cell lo" style="background:var(--engage-2)">44</span><span class="cell lo" style="background:var(--engage-1)">36</span>
+          </div>
+          <p class="scale" aria-hidden="true">留存率(%) 低<i style="background:var(--engage-1)"></i><i style="background:var(--engage-2)"></i><i style="background:var(--engage-3)"></i><i style="background:var(--engage-4)"></i><i style="background:var(--engage-5)"></i>高（5 级）</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip"><span class="dot" aria-hidden="true"></span>类别 <b>BI / Analytics</b></li>
+        <li class="chip">年代 <b>2020s Modern</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">最适合 <b>转化漏斗 · 用户旅程 · 留存队列</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>行为分析的三件武器：漏斗、旅程、队列。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16l-5.5 7v6L10 20v-9z"/></svg></span>
+          <h3>逐级漏斗</h3><p>clip-path 梯形逐级收窄并自上而下注入动画，每级之间的红色流失徽章直接点名问题环节。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 7l3.5 9M17 7l-3.5 9" opacity=".6"/></svg></span>
+          <h3>旅程流向</h3><p>桑基式流向以 0.6 透明度灰色连线表达分流强度，主路径与旁路一眼分明。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>队列热力</h3><p>40px 网格单元 + 5 级蓝色标度构成留存热力图，同一队列横读衰减、不同队列纵比改进。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>转化脉冲、参与度徽章与隐私开关。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">生成漏斗</button>
+        <button class="btn btn-secondary" type="button">导出队列</button>
+        <button class="btn btn-ghost" type="button">清空筛选</button>
+        <button class="btn btn-primary" type="button" disabled>采样中…</button>
+        <label class="switch"><input type="checkbox" checked>匿名化采集</label>
+        <span class="badge ok">转化 +2.3pp</span>
+        <span class="badge bad">流失预警</span>
+        <span class="badge info">队列 · 6月W3</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>创建行为事件</h2><p>定义关键事件，即刻纳入漏斗与留存计算。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="evt">事件名称</label><input type="text" id="evt" name="evt" placeholder="例：completed_onboarding"></div>
+          <div class="field"><label for="owner">负责人邮箱</label><input type="email" id="owner" name="owner" placeholder="pm@company.com"></div>
+          <div class="field full"><label for="desc">触发条件描述</label><textarea id="desc" name="desc" placeholder="描述事件触发时机与需要携带的属性，例如：用户完成新手引导第 3 步时触发……"></textarea></div>
+          <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:1rem">
+            <button class="btn btn-primary" type="submit">保存事件</button>
+            <span class="hint">数据采集默认匿名化，符合隐私合规要求</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>转化蓝、参与绿、流失红与 5 级热力标度。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#3B82F6"></div><div class="t"><span>留存蓝</span><code>#3B82F6</code></div></div>
+        <div class="swatch"><div class="c" style="background:#22C55E"></div><div class="t"><span>参与绿</span><code>#22C55E</code></div></div>
+        <div class="swatch"><div class="c" style="background:#EF4444"></div><div class="t"><span>流失红</span><code>#EF4444</code></div></div>
+        <div class="swatch"><div class="c" style="background:#1D4ED8"></div><div class="t"><span>热力深蓝</span><code>#1D4ED8</code></div></div>
+        <div class="swatch"><div class="c" style="background:#93C5FD"></div><div class="t"><span>热力浅蓝</span><code>#93C5FD</code></div></div>
+        <div class="swatch"><div class="c" style="background:#F8FAFC"></div><div class="t"><span>画布底</span><code>#F8FAFC</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Manrope 圆润有力做标题，Inter 中性清晰做正文。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · Manrope 800 · 44px</span><span class="t-display">转化率 18.2%</span></div>
+        <div class="type-row"><span class="spec">Heading · Manrope 800 · 24px</span><span class="t-heading">注册漏斗 · 近 30 天</span></div>
+        <div class="type-row"><span class="spec">Body · Inter 400 · 16px</span><span class="t-body">访问到注册之间流失 38%，是整条漏斗的最大缺口；建议对落地页首屏做 A/B 实验并缩短注册表单。</span></div>
+        <div class="type-row"><span class="spec">Label · Inter 700 · 12px</span><span class="t-label">Cohort · Week 3 · Retention 53%</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16l-5.5 7v6L10 20v-9z"/></svg>用户行为分析</span>
+      <nav aria-label="页脚导航"><a href="#features">能力</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem">© 2026 Behavior Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 35 生成</p>
+  </div>
+</footer>
+</body>
+</html>

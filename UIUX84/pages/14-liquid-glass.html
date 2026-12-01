@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 液态玻璃 · 风格演示</title>
+<meta name="description" content="液态玻璃（Liquid Glass）风格演示：虹彩渐变、SVG 湍流形变、动态模糊与色像差，400–600ms 流体缓动。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070A1C; --ink:#F2F5FF; --muted:#AAB6DC;
+  --pink:#FF2E88; --violet:#7C4DFF; --cyan:#00E0FF; --mint:#38FFC3;
+  --glass:rgba(255,255,255,.09); --glass-hi:rgba(255,255,255,.16); --border-color:rgba(255,255,255,.26);
+  --blur-amount:18px; --radius:22px;
+  --morph-duration:500ms; --ease:cubic-bezier(.3,.9,.25,1);
+  --font-display:'Outfit','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);min-width:320px;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.22}
+svg{display:block}
+/* ── 虹彩流体背景 ── */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;animation:hue 18s linear infinite}
+.orb{position:absolute;width:52vmax;height:52vmax;filter:blur(70px);opacity:.5;animation:morph 11s ease-in-out infinite alternate}
+.orb-1{top:-18vmax;left:-12vmax;background:radial-gradient(circle at 35% 35%,var(--pink),transparent 65%)}
+.orb-2{top:20%;right:-20vmax;background:radial-gradient(circle at 50% 40%,var(--violet),transparent 65%);animation-delay:-4s}
+.orb-3{bottom:-22vmax;left:14%;background:radial-gradient(circle at 55% 45%,var(--cyan),transparent 65%);animation-delay:-8s}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes morph{
+  0%{border-radius:62% 38% 55% 45%/48% 62% 38% 52%;transform:translate(0,0) scale(1)}
+  100%{border-radius:40% 60% 44% 56%/60% 40% 62% 38%;transform:translate(4vmax,-3vmax) scale(1.08)}
+}
+/* ── 玻璃面 ── */
+.glass{background:linear-gradient(160deg,var(--glass-hi),var(--glass) 55%);backdrop-filter:blur(var(--blur-amount)) saturate(165%);-webkit-backdrop-filter:blur(var(--blur-amount)) saturate(165%);border:1px solid var(--border-color);border-radius:var(--radius);box-shadow:0 14px 44px rgba(3,6,24,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+/* ── 色像差标题 ── */
+.aberration{position:relative;z-index:0}
+.aberration::before,.aberration::after{content:attr(data-text);position:absolute;inset:0;z-index:-1;pointer-events:none;mix-blend-mode:screen}
+.aberration::before{color:var(--pink);transform:translateX(-2.5px);opacity:.75}
+.aberration::after{color:var(--cyan);transform:translateX(2.5px);opacity:.75}
+/* ── 顶部导航 ── */
+header{position:sticky;top:0;z-index:50;background:rgba(9,12,32,.55);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.14)}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.15rem var(--font-display)}
+.brand-mark{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:#04122A;background:linear-gradient(135deg,var(--mint),var(--cyan) 55%,var(--violet));box-shadow:0 0 18px rgba(0,224,255,.5)}
+.nav-links{display:flex;gap:.2rem;flex-wrap:wrap;list-style:none;margin-left:auto}
+.nav-links a{display:inline-block;padding:.45rem .8rem;color:var(--ink);text-decoration:none;font-weight:500;border-radius:999px;border:1px solid transparent;transition:border-color var(--morph-duration) var(--ease),background var(--morph-duration) var(--ease)}
+.nav-links a:hover{border-color:var(--border-color);background:var(--glass)}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:999px;font:600 1rem var(--font-body);cursor:pointer;text-decoration:none;border:1px solid transparent;transition:transform var(--morph-duration) var(--ease),box-shadow var(--morph-duration) var(--ease),background-position var(--morph-duration) var(--ease),border-color var(--morph-duration) var(--ease)}
+.btn-primary{color:#04122A;background:linear-gradient(100deg,var(--mint),var(--cyan) 45%,#7DF3FF 70%,var(--mint));background-size:220% 100%;background-position:0% 0;box-shadow:0 8px 28px rgba(0,224,255,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-primary:hover{background-position:95% 0;transform:translateY(-2px);box-shadow:0 14px 38px rgba(56,255,195,.42),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn-secondary{color:var(--ink);background:var(--glass-hi);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--border-color);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-secondary:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+.btn-ghost{color:var(--ink);background:transparent;border-color:rgba(255,255,255,.4)}
+.btn-ghost:hover{border-color:var(--cyan);box-shadow:0 0 20px rgba(0,224,255,.3)}
+.btn:active{transform:translateY(1px) scale(.985)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sm{padding:.55rem 1.1rem;font-size:.9rem}
+/* ── Hero ── */
+.hero{padding:4rem 0 3rem}
+.hero-grid{display:grid;gap:2.6rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;font:600 .8rem/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mint);background:rgba(56,255,195,.1);border:1px solid rgba(56,255,195,.4)}
+.hero h1{font-size:clamp(2.2rem,5.8vw,3.7rem);font-weight:700;margin:1.1rem 0 .9rem}
+.hero p{color:var(--muted);max-width:32em;margin-bottom:1.7rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.hero-visual{position:relative;min-height:320px;display:grid;place-items:center}
+.blob-fallback{position:absolute;width:min(300px,70vw);aspect-ratio:1;border-radius:58% 42% 55% 45%/50% 58% 42% 50%;background:conic-gradient(from 40deg,var(--pink),var(--violet),var(--cyan),var(--mint),var(--pink));filter:blur(26px);opacity:.55}
+.blob-svg{position:relative;width:min(360px,82vw);height:auto;filter:drop-shadow(0 20px 50px rgba(124,77,255,.4))}
+.hero-chip{position:absolute;bottom:8%;right:4%;padding:.6rem 1rem;font:600 .85rem var(--font-body);border-radius:999px;animation:floaty 6s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* ── 信息条 ── */
+.chips{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0 .2rem}
+.chip{display:flex;flex-direction:column;gap:.15rem;padding:.65rem 1.05rem;border-radius:16px}
+.chip b{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.chip span{font-weight:600;font-size:.95rem}
+/* ── 区块通用 ── */
+section{padding:2.7rem 0}
+.section-title{font-size:clamp(1.5rem,3.4vw,2.15rem);margin-bottom:.4rem}
+.section-sub{color:var(--muted);margin-bottom:1.8rem;max-width:40em}
+/* ── 特性卡片 ── */
+.cards{display:grid;gap:1.4rem}
+.card{padding:1.8rem 1.6rem;transition:transform var(--morph-duration) var(--ease),border-color var(--morph-duration) var(--ease),box-shadow var(--morph-duration) var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.45);box-shadow:0 22px 60px rgba(3,6,24,.6),0 0 30px rgba(0,224,255,.18),inset 0 1px 0 rgba(255,255,255,.4)}
+.card h3{font-size:1.25rem;margin:.9rem 0 .5rem}
+.card p{font-size:.95rem;color:var(--muted)}
+.card-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#04122A;background:linear-gradient(135deg,var(--mint),var(--cyan) 60%,var(--violet));box-shadow:0 0 22px rgba(0,224,255,.4)}
+/* ── 控件 ── */
+.panel{padding:1.8rem 1.6rem}
+.control-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.control-row:last-child{margin-bottom:0}
+.switch-input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:600}
+.switch-track{position:relative;width:64px;height:32px;border-radius:16px;background:var(--glass);border:1px solid var(--border-color);transition:background var(--morph-duration) var(--ease),box-shadow var(--morph-duration) var(--ease)}
+.switch-knob{position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:linear-gradient(160deg,#FFFFFF,#CFE7FF);box-shadow:0 2px 8px rgba(3,6,24,.55);transition:transform var(--morph-duration) var(--ease)}
+.switch-input:checked+.switch .switch-track{background:linear-gradient(100deg,rgba(56,255,195,.5),rgba(0,224,255,.5));box-shadow:0 0 18px rgba(0,224,255,.45)}
+.switch-input:checked+.switch .switch-knob{transform:translateX(32px)}
+.switch-input:focus-visible+.switch .switch-track{outline:3px solid var(--cyan);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:999px;font:600 .82rem/1 var(--font-body);letter-spacing:.05em;color:var(--mint);border:1px solid rgba(56,255,195,.45);background:rgba(56,255,195,.1);box-shadow:0 0 16px rgba(56,255,195,.2)}
+.hint{font-size:.85rem;color:var(--muted)}
+/* ── 表单 ── */
+.form-grid{display:grid;gap:1.1rem}
+.field label{display:block;font-weight:600;margin-bottom:.4rem}
+.field input,.field textarea{width:100%;padding:.85rem 1.05rem;border-radius:16px;border:1px solid var(--border-color);background:rgba(255,255,255,.07);color:var(--ink);font:400 1rem var(--font-body);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color var(--morph-duration) var(--ease),box-shadow var(--morph-duration) var(--ease)}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#8E9AC4}
+.field input:hover,.field textarea:hover{border-color:rgba(255,255,255,.45)}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;box-shadow:0 0 24px rgba(0,224,255,.25)}
+/* ── 配色板 ── */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.1rem}
+.swatch{overflow:hidden;border-radius:18px}
+.swatch-color{height:84px}
+.swatch figcaption{padding:.6rem .9rem;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.swatch code{display:block;font-weight:700;color:var(--ink)}
+/* ── 字体级阶 ── */
+.type-row{display:grid;gap:.3rem;padding:1.1rem 0;border-bottom:1px dashed rgba(255,255,255,.18)}
+.type-row:last-child{border-bottom:0}
+.type-meta{font:600 .78rem/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+.t-display{font:700 clamp(2rem,4.6vw,2.6rem)/1.2 var(--font-display)}
+.t-heading{font:600 1.75rem/1.3 var(--font-display)}
+.t-body{font:400 1rem/1.65 var(--font-body);color:var(--ink)}
+.t-label{font:600 .8125rem/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+/* ── 页脚 ── */
+footer{margin-top:2.5rem;padding:2.2rem 0;border-top:1px solid rgba(255,255,255,.14);background:rgba(9,12,32,.5);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between}
+.footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;list-style:none}
+.footer-links a{color:var(--muted);text-decoration:none;transition:color var(--morph-duration) var(--ease)}
+.footer-links a:hover{color:var(--cyan)}
+.footer-meta{width:100%;margin-top:.8rem;font-size:.85rem;color:var(--muted)}
+@media (min-width:760px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .field-full,.form-grid .form-actions{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .blob-svg{display:none}
+  .aberration::before,.aberration::after{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+<header>
+  <div class="container">
+    <nav aria-label="主导航">
+      <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c3.5 4.4 7 8 7 12a7 7 0 01-14 0c0-4 3.5-7.6 7-12z"/></svg></span>流光玻璃</span>
+      <ul class="nav-links">
+        <li><a href="#features">风格特性</a></li>
+        <li><a href="#controls">控件展示</a></li>
+        <li><a href="#palette">配色板</a></li>
+        <li><a href="#type">字体级阶</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="#form">申请内测</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="风格介绍">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Liquid Glass · 2020s 高端质感</span>
+        <h1 class="aberration" data-text="让界面如液体般流动">让界面如液体般流动</h1>
+        <p>虹彩油膜光谱在深空底色上缓慢流转，SVG 湍流位移让形状如液体般呼吸；backdrop-filter 动态模糊叠加红青色像差，每一次过渡都以 400–600ms 的流体曲线完成。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">感受流动</a>
+          <a class="btn btn-ghost" href="#form">了解更多</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="blob-fallback"></div>
+        <svg class="blob-svg" viewBox="0 0 420 420" role="presentation">
+          <defs>
+            <linearGradient id="iri" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF2E88"/><stop offset=".35" stop-color="#7C4DFF"/>
+              <stop offset=".7" stop-color="#00E0FF"/><stop offset="1" stop-color="#38FFC3"/>
+            </linearGradient>
+            <filter id="liquid" x="-30%" y="-30%" width="160%" height="160%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="n">
+                <animate attributeName="baseFrequency" values="0.012;0.02;0.012" dur="12s" repeatCount="indefinite"/>
+              </feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="52">
+                <animate attributeName="scale" values="40;72;40" dur="10s" repeatCount="indefinite"/>
+              </feDisplacementMap>
+            </filter>
+          </defs>
+          <circle cx="210" cy="210" r="138" fill="url(#iri)" filter="url(#liquid)" opacity=".92"/>
+          <circle cx="210" cy="210" r="138" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.5" filter="url(#liquid)"/>
+        </svg>
+        <span class="glass hero-chip">400–600ms 流体缓动</span>
+      </div>
+    </div>
+  </section>
+  <section aria-label="风格信息">
+    <div class="container chips">
+      <div class="chip glass"><b>类别</b><span>General 通用风格</span></div>
+      <div class="chip glass"><b>年代</b><span>2020s 现代</span></div>
+      <div class="chip glass"><b>复杂度</b><span>High 高</span></div>
+      <div class="chip glass"><b>最适合</b><span>高端 SaaS / 奢华电商 / 创意品牌</span></div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title aberration" data-text="风格特性">风格特性</h2>
+      <p class="section-sub">液态玻璃 = 玻璃拟态的流体进化：形状会形变、色彩会流转、模糊会呼吸。</p>
+      <div class="cards">
+        <article class="card glass">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 15H3l9-15z"/><path d="M12 3v15"/><path d="M7.5 10.5L12 18l4.5-7.5"/></svg></span>
+          <h3>虹彩渐变</h3>
+          <p>油膜光谱般的多色渐变随时间缓慢旋转流动（hue-rotate 18s 循环），营造全息般的高级质感。</p>
+        </article>
+        <article class="card glass">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c2.5-4 5-4 7.5 0s5 4 7.5 0 3.5-3 5-1"/><path d="M2 18c2.5-4 5-4 7.5 0s5 4 7.5 0"/></svg></span>
+          <h3>SVG 液态形变</h3>
+          <p>feTurbulence 湍流驱动 feDisplacementMap 位移，让玻璃球体如液滴般呼吸、涌动、重塑轮廓。</p>
+        </article>
+        <article class="card glass">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg></span>
+          <h3>动态模糊与色像差</h3>
+          <p>backdrop-filter 实时磨砂 + saturate 提纯，标题叠加红青双色错位，制造镜头般的光学质感。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="container">
+      <h2 class="section-title">按钮与控件</h2>
+      <p class="section-sub">悬停时渐变位移并泛起辉光，按压则轻微收缩——一切过渡都是流体的。</p>
+      <div class="panel glass">
+        <div class="control-row">
+          <button class="btn btn-primary" type="button">流体主按钮</button>
+          <button class="btn btn-secondary" type="button">磨砂次按钮</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮</button>
+          <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+        </div>
+        <div class="control-row">
+          <input class="switch-input" type="checkbox" id="sw-liquid" checked>
+          <label class="switch" for="sw-liquid"><span class="switch-track"><span class="switch-knob"></span></span>流光开关</label>
+          <span class="badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5c3.2 4 6.4 7.3 6.4 11a6.4 6.4 0 01-12.8 0c0-3.7 3.2-7 6.4-11z"/></svg>Premium 质感</span>
+          <span class="hint">悬停 / 按压 / 禁用状态均有流体反馈</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="container">
+      <h2 class="section-title">表单示例 · 申请内测</h2>
+      <p class="section-sub">输入框是一片薄玻璃：聚焦时亮起电光青焦点环并泛出辉光。</p>
+      <form class="panel glass form-grid" action="#" method="post">
+        <div class="field">
+          <label for="f-name">姓名</label>
+          <input id="f-name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">电子邮箱</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field field-full">
+          <label for="f-idea">想用液态玻璃打造什么</label>
+          <textarea id="f-idea" name="idea" placeholder="描述你的产品或品牌场景……"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">提交申请</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2 class="section-title">配色板</h2>
+      <p class="section-sub">彩虹光谱的高饱和虹彩，漂浮在深空基底与半透明玻璃层之上。</p>
+      <div class="swatches">
+        <figure class="swatch glass"><div class="swatch-color" style="background:#FF2E88"></div><figcaption>霓虹品红<code>#FF2E88</code></figcaption></figure>
+        <figure class="swatch glass"><div class="swatch-color" style="background:#7C4DFF"></div><figcaption>虹彩紫<code>#7C4DFF</code></figcaption></figure>
+        <figure class="swatch glass"><div class="swatch-color" style="background:#00E0FF"></div><figcaption>电光青<code>#00E0FF</code></figcaption></figure>
+        <figure class="swatch glass"><div class="swatch-color" style="background:#38FFC3"></div><figcaption>流体薄荷<code>#38FFC3</code></figcaption></figure>
+        <figure class="swatch glass"><div class="swatch-color" style="background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.08))"></div><figcaption>玻璃白<code>rgba(255,255,255,.15)</code></figcaption></figure>
+        <figure class="swatch glass"><div class="swatch-color" style="background:#070A1C"></div><figcaption>深空底<code>#070A1C</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="container">
+      <h2 class="section-title">字体级阶</h2>
+      <div class="panel glass">
+        <div class="type-row"><span class="type-meta">显示级 · Outfit 700 · 42px</span><p class="t-display aberration" data-text="流动的光与形">流动的光与形</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Outfit 600 · 28px</span><p class="t-heading">虹彩、湍流与呼吸感</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">液态玻璃以动态模糊与流体形变构建界面层级，透明度与光泽共同传达「悬浮于内容之上」的空间秩序。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Inter 600 · 13px · 字距 0.14em</span><p class="t-label">Liquid Glass · 液态玻璃</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c3.5 4.4 7 8 7 12a7 7 0 01-14 0c0-4 3.5-7.6 7-12z"/></svg></span>流光玻璃</span>
+    <ul class="footer-links">
+      <li><a href="#features">风格指南</a></li>
+      <li><a href="#controls">性能提示</a></li>
+      <li><a href="#form">无障碍说明</a></li>
+    </ul>
+    <div class="footer-meta">
+      <p>© 2026 流光玻璃 · 折射每一束进入界面的光</p>
+      <p>由 UI/UX Pro Max 风格库 · 编号 14 生成</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

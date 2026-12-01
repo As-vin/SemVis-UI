@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>61 自然提纯 · 风格演示</title>
+<meta name="description" content="自然提纯风格演示：赤陶、砂色与橄榄的大地色系，颗粒纹理、柔和阴影与自然缓动的手作温度界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --terracotta:#C67B5C; --sand-beige:#D4C4A8; --warm-clay:#B5651D; --soft-cream:#F5F0E1;
+  --earth-brown:#8B4513; --olive-green:#6B7B3C; --olive-deep:#57652F; --warm-stone:#9C8B7A;
+  --ink:#3B2E23; --ink-soft:#6E5B4A; --card-bg:#FFFDF6;
+  --grain-opacity:.1; --ease-natural:cubic-bezier(.25,.6,.3,1); --dur:250ms;
+  --radius-organic:22px 30px 26px 34px; --shadow-soft:0 10px 30px rgba(87,60,38,.14);
+  --font-display:"Fraunces",Georgia,serif; --font-body:"Karla",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--soft-cream);color:var(--ink);font-size:16.5px;line-height:1.7}
+/* 颗粒纹理层 */
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;mix-blend-mode:multiply;opacity:var(--grain-opacity);background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(%23g)' opacity='0.6'/></svg>")}
+:focus-visible{outline:3px solid var(--warm-clay);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.25;color:var(--ink)}
+h2{font-size:1.7rem;margin-bottom:.5rem}
+h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--terracotta);margin-top:.55rem}
+.sec{padding:3.2rem 0}
+.sec-sub{color:var(--ink-soft);max-width:50ch;margin-bottom:1.9rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes drift-leaf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(3deg)}}
+/* 顶部导航 */
+header{position:sticky;top:0;z-index:10;background:rgba(245,240,225,.88);backdrop-filter:blur(8px);border-bottom:1px solid rgba(156,139,122,.35)}
+.nav{max-width:1080px;margin:0 auto;padding:.8rem 1.25rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--olive-green)}
+.nav ul{display:flex;gap:.25rem;list-style:none;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a.link{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:500;padding:.35rem .7rem;border-radius:999px;transition:color var(--dur) var(--ease-natural),background var(--dur) var(--ease-natural)}
+.nav a.link:hover{color:var(--earth-brown);background:rgba(198,123,92,.14)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--font-body);font-weight:700;font-size:1rem;padding:.8rem 1.7rem;border:none;border-radius:18px 24px 20px 26px;cursor:pointer;text-decoration:none;transition:transform var(--dur) var(--ease-natural),box-shadow var(--dur) var(--ease-natural),background var(--dur) var(--ease-natural)}
+.btn-primary{background:var(--earth-brown);color:#FFF8EC;box-shadow:var(--shadow-soft)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(87,60,38,.22);background:#7A3C10}
+.btn-secondary{background:var(--olive-deep);color:#F8F6EC;box-shadow:var(--shadow-soft)}
+.btn-secondary:hover{transform:translateY(-3px);background:#4C5829}
+.btn-ghost{background:transparent;border:2px solid var(--terracotta);color:#8C4A2F}
+.btn-ghost:hover{background:rgba(198,123,92,.14);transform:translateY(-3px)}
+.btn:active{transform:translateY(0);box-shadow:0 4px 12px rgba(87,60,38,.18)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sm{padding:.5rem 1.15rem;font-size:.92rem}
+/* Hero */
+.hero{display:grid;gap:2.6rem;align-items:center;padding:3.6rem 0 2.4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.83rem;font-weight:700;letter-spacing:.14em;color:var(--olive-deep);border:1px solid rgba(107,123,60,.45);border-radius:999px;padding:.32rem .95rem;background:rgba(107,123,60,.08)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.5rem);margin:1rem 0 .9rem}
+.hero h1 em{font-style:italic;color:var(--warm-clay)}
+.hero p{color:var(--ink-soft);max-width:46ch;margin-bottom:1.7rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.arch-stage{display:grid;place-items:center}
+.arch{position:relative;width:min(260px,68vw);height:min(330px,84vw);border-radius:999px 999px 26px 30px;background:linear-gradient(170deg,var(--terracotta),#A9603F 80%);box-shadow:var(--shadow-soft),inset 0 -18px 36px rgba(87,42,20,.25);display:grid;place-items:center}
+.arch::before{content:"";position:absolute;inset:16px;border-radius:inherit;border:1px dashed rgba(245,240,225,.5)}
+.sun{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 36% 32%,#EADFC4,var(--sand-beige) 70%);box-shadow:0 8px 22px rgba(60,42,30,.25)}
+.leaf{position:absolute;right:-16px;top:34%;color:var(--olive-green);animation:drift-leaf 6s var(--ease-natural) infinite}
+/* 信息条 */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{background:var(--card-bg);border:1px solid rgba(156,139,122,.4);border-radius:999px;padding:.42rem 1rem;font-size:.9rem;color:var(--ink)}
+.chip b{color:var(--warm-clay);font-weight:700;margin-right:.35rem}
+/* 特性卡片 */
+.cards{display:grid;gap:1.3rem}
+.card{background:var(--card-bg);border:1px solid rgba(156,139,122,.32);border-radius:var(--radius-organic);padding:1.7rem 1.5rem;box-shadow:var(--shadow-soft);transition:transform var(--dur) var(--ease-natural),box-shadow var(--dur) var(--ease-natural)}
+.card:nth-child(2){border-radius:30px 22px 34px 26px}
+.card:nth-child(3){border-radius:26px 34px 22px 30px}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(87,60,38,.18)}
+.card .ico{width:54px;height:54px;display:grid;place-items:center;border-radius:20px 26px 22px 28px;background:rgba(198,123,92,.15);color:var(--earth-brown);margin-bottom:1rem}
+.card:nth-child(2) .ico{background:rgba(107,123,60,.15);color:var(--olive-deep)}
+.card:nth-child(3) .ico{background:rgba(212,196,168,.4);color:#7A6A50}
+.card h3{font-size:1.2rem;margin-bottom:.45rem}
+.card p{color:var(--ink-soft);font-size:.95rem}
+/* 控件演示 */
+.demo{background:var(--card-bg);border:1px solid rgba(156,139,122,.32);border-radius:30px 24px 32px 26px;box-shadow:var(--shadow-soft);padding:1.8rem 1.5rem;display:grid;gap:1.5rem}
+.demo-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.demo-label{width:100%;font-size:.84rem;font-weight:700;color:var(--warm-stone);letter-spacing:.08em}
+.switch{appearance:none;-webkit-appearance:none;width:60px;height:33px;border-radius:999px;background:var(--sand-beige);border:1px solid rgba(156,139,122,.5);position:relative;cursor:pointer;transition:background var(--dur) var(--ease-natural)}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:25px;height:25px;border-radius:50%;background:var(--card-bg);box-shadow:0 3px 8px rgba(87,60,38,.3);transition:transform var(--dur) var(--ease-natural)}
+.switch:checked{background:var(--olive-green)}
+.switch:checked::after{transform:translateX(26px)}
+.switch-line{display:inline-flex;align-items:center;gap:.7rem}
+.switch-line label{cursor:pointer;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:700;color:#5C4326;background:rgba(212,196,168,.5);border:1px solid rgba(156,139,122,.5);border-radius:999px;padding:.32rem .9rem}
+.badge svg{color:var(--olive-deep)}
+/* 表单 */
+form{background:var(--card-bg);border:1px solid rgba(156,139,122,.32);border-radius:32px 26px 34px 28px;box-shadow:var(--shadow-soft);padding:1.9rem 1.5rem;display:grid;gap:1.25rem}
+.field{display:grid;gap:.45rem}
+label{font-weight:700;font-size:.95rem;color:var(--ink)}
+input[type="text"],input[type="email"],textarea{font:inherit;color:var(--ink);background:#FBF7EB;border:1.5px solid rgba(156,139,122,.55);border-radius:14px 18px 15px 19px;padding:.78rem 1rem;width:100%;transition:border-color var(--dur) var(--ease-natural),background var(--dur) var(--ease-natural)}
+input::placeholder,textarea::placeholder{color:#96856F}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--warm-clay);outline-offset:2px;border-color:var(--warm-clay);background:#fff}
+textarea{min-height:112px;resize:vertical}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1.1rem}
+.sw{background:var(--card-bg);border:1px solid rgba(156,139,122,.35);border-radius:20px 26px 22px 28px;overflow:hidden;box-shadow:0 6px 18px rgba(87,60,38,.1)}
+.sw i{display:block;height:82px}
+.sw figcaption{padding:.55rem .85rem;font-size:.84rem;color:var(--ink-soft)}
+.sw code{display:block;color:var(--ink);font-weight:700}
+/* 字体级阶 */
+.type-list{display:grid;gap:1.2rem}
+.type-item{border-bottom:1px solid rgba(156,139,122,.4);padding-bottom:1.1rem}
+.type-meta{font-size:.8rem;font-weight:700;color:var(--warm-stone);letter-spacing:.1em;display:block;margin-bottom:.3rem}
+.t-display{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,3rem);color:var(--earth-brown)}
+.t-title{font-family:var(--font-display);font-weight:600;font-size:1.75rem}
+.t-body{font-size:1.03rem;color:var(--ink)}
+.t-label{font-size:.82rem;font-weight:700;letter-spacing:.16em;color:var(--olive-deep);text-transform:uppercase}
+/* 页脚 */
+footer{margin-top:2.6rem;background:#EFE7D3;border-top:1px solid rgba(156,139,122,.4)}
+.foot{max-width:1080px;margin:0 auto;padding:2.1rem 1.25rem;display:grid;gap:1rem}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot a{color:var(--ink-soft);text-decoration:none;font-weight:500}
+.foot a:hover{color:var(--earth-brown);text-decoration:underline}
+.foot small{color:var(--ink-soft);display:block}
+@media (min-width:760px){
+  .hero{grid-template-columns:1.08fr .92fr;padding-top:4.6rem}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .demo{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr auto;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-4.5-1.5-7-4.8-7-9V6.5C7.5 5 9.8 4 12 4s4.5 1 7 2.5V12c0 4.2-2.5 7.5-7 9Z"/><path d="M12 21V10.5"/><path d="M12 13.5c1.8-.3 3.2-1.5 3.8-3.3M12 16.5c-1.8-.3-3.2-1.5-3.8-3.3"/></svg>
+      拾土工作室
+    </a>
+    <ul>
+      <li><a class="link" href="#features">理念</a></li>
+      <li><a class="link" href="#controls">控件</a></li>
+      <li><a class="link" href="#palette">配色</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#form">预订手作</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">NATURE DISTILLED · 2025+</span>
+      <h1 id="hero-title">把大地的颜色，<em>提纯</em>进界面</h1>
+      <p>赤陶的暖、砂石的静、橄榄的沉——配上一层细细的颗粒与舒缓的 ease-out 呼吸，像午后阳光晒过的陶土器皿。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#form">开始定制</a>
+        <a class="btn btn-ghost" href="#features">了解理念</a>
+      </div>
+    </div>
+    <div class="arch-stage" aria-hidden="true">
+      <div class="arch">
+        <div class="sun"></div>
+        <span class="leaf">
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14Z"/><path d="M5 19c3.5-3.5 7-7 10-10"/></svg>
+        </span>
+      </div>
+    </div>
+  </section>
+  <section class="sec wrap" aria-label="风格信息">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="chips">
+      <span class="chip"><b>类别</b>通用 General</span>
+      <span class="chip"><b>年代</b>2025+ 手作温度</span>
+      <span class="chip"><b>复杂度</b>低</span>
+      <span class="chip"><b>最适合</b>康养品牌 · 可持续产品 · 匠人良品 · 家居香氛</span>
+    </div>
+  </section>
+  <section id="features" class="sec wrap">
+    <h2>三种自然质感</h2>
+    <p class="sec-sub">从窑炉、沙丘与橄榄园里提取的设计语言。</p>
+    <div class="cards">
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8l1.5 4c.5 1.5-.5 3-2 3h-7c-1.5 0-2.5-1.5-2-3L8 4Z"/><path d="M9 11v5c0 2 1.3 4 3 4s3-2 3-4v-5"/></svg></span>
+        <h3>赤陶温度</h3>
+        <p>以 Terracotta 为主视觉的暖色骨架，圆角各不相同，像手捏陶坯留下的弧线。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4 20c1.5-4 4.4-6 8-6s6.5 2 8 6"/><path d="M9.5 4.5C10 3.6 11 3 12 3s2 .6 2.5 1.5"/></svg></span>
+        <h3>颗粒呼吸</h3>
+        <p>全页覆盖 10% 透明度的噪点颗粒，屏幕从「玻璃」变成一张微微粗糙的水彩纸。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></span>
+        <h3>自然缓动</h3>
+        <p>250ms 的 ease-out 起落与柔和投影，交互如叶片落地——迅速开始，轻轻结束。</p>
+      </article>
+    </div>
+  </section>
+  <section id="controls" class="sec wrap">
+    <h2>按钮与控件</h2>
+    <p class="sec-sub">悬停时向上浮起 3px，阴影随之加深；按下即稳稳落回地面。</p>
+    <div class="demo">
+      <div class="demo-row">
+        <span class="demo-label">按钮状态</span>
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn btn-primary" type="button" disabled>禁用态</button>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">开关与徽标</span>
+        <span class="switch-line">
+          <input class="switch" type="checkbox" id="season" checked>
+          <label for="season">应季材料优先</label>
+        </span>
+        <span class="badge">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14Z"/></svg>
+          天然原料认证
+        </span>
+      </div>
+    </div>
+  </section>
+  <section id="form" class="sec wrap">
+    <h2>预订一件手作</h2>
+    <p class="sec-sub">告诉我们你的偏好，匠人将回信确认烧制档期。</p>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">收件人姓名</label>
+        <input type="text" id="name" name="name" placeholder="例如：陶陶" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">联系邮箱</label>
+        <input type="email" id="email" name="email" placeholder="you@atelier.earth" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="pref">器物偏好</label>
+        <textarea id="pref" name="pref" placeholder="想要的器型、釉色与用途，比如：一只砂色的宽口茶碗……"></textarea>
+      </div>
+      <div><button class="btn btn-primary" type="submit">寄出心愿单</button></div>
+    </form>
+  </section>
+  <section id="palette" class="sec wrap">
+    <h2>配色板</h2>
+    <p class="sec-sub">七种从土地里取回的颜色，全部经阳光晒褪一度。</p>
+    <div class="swatches">
+      <figure class="sw"><i style="background:#C67B5C"></i><figcaption>赤陶<code>#C67B5C</code></figcaption></figure>
+      <figure class="sw"><i style="background:#D4C4A8"></i><figcaption>砂米<code>#D4C4A8</code></figcaption></figure>
+      <figure class="sw"><i style="background:#B5651D"></i><figcaption>暖陶土<code>#B5651D</code></figcaption></figure>
+      <figure class="sw"><i style="background:#F5F0E1"></i><figcaption>软奶油<code>#F5F0E1</code></figcaption></figure>
+      <figure class="sw"><i style="background:#8B4513"></i><figcaption>大地棕<code>#8B4513</code></figcaption></figure>
+      <figure class="sw"><i style="background:#6B7B3C"></i><figcaption>橄榄绿<code>#6B7B3C</code></figcaption></figure>
+      <figure class="sw"><i style="background:#9C8B7A"></i><figcaption>暖石灰<code>#9C8B7A</code></figcaption></figure>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <h2>字体级阶</h2>
+    <div class="type-list">
+      <div class="type-item"><span class="type-meta">显示级 · Fraunces 600 · 48px</span><p class="t-display">窑变与晨光</p></div>
+      <div class="type-item"><span class="type-meta">标题 · Fraunces 600 · 28px</span><p class="t-title">砂色茶碗的一天</p></div>
+      <div class="type-item"><span class="type-meta">正文 · Karla 400 · 16.5px</span><p class="t-body">自然提纯不是复刻自然，而是把土壤、砂石与植物的色温蒸馏成最少的几种颜色，再用颗粒与柔影让它们落回纸面。</p></div>
+      <div class="type-item"><span class="type-meta">标签 · Karla 700 · 13px</span><p class="t-label">EARTHBORN · NO.61</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <p style="font-family:var(--font-display);font-weight:600;font-size:1.1rem">拾土工作室</p>
+      <small>每件器物含 3% 的不完美，与 100% 的耐心。</small>
+    </div>
+    <div class="foot-links">
+      <a href="#features">理念</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#top">回到顶部</a>
+    </div>
+    <small>© 2026 Nature Distilled Atelier · 慢慢来</small>
+    <small>由 UI/UX Pro Max 风格库 · 编号 61 生成</small>
+  </div>
+</footer>
+</body>
+</html>

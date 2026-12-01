@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>62 交互光标设计 · 风格演示</title>
+<meta name="description" content="交互光标设计风格演示页：自定义光标、悬停变形、磁吸按钮、光标拖尾与 mix-blend-mode 反色反馈，触屏设备自动回退系统指针。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cursor-size:20px;--cursor-hover-scale:1.5;--magnetic-distance:100px;--trail-length:10;--trail-fade:.1;--blend-mode:difference;
+  --bg:#0F0F12;--surface:#17171C;--line:#2B2B33;--ink:#F5F5F7;--muted:#ACACB6;
+  --accent:#C9F73A;--magnet:#8B7CFF;--click:#FF6B4A;--radius:16px;
+  --font-display:'Space Grotesk',sans-serif;--font-body:'Inter',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--font-body);overflow-x:hidden}
+.wrap{width:min(1120px,92vw);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+/* ===== 自定义光标（仅精确指针设备启用，触屏自动回退） ===== */
+.cursor-layer{display:none}
+@media (hover:hover) and (pointer:fine){
+  body.has-cursor,body.has-cursor a,body.has-cursor button,body.has-cursor input,body.has-cursor textarea,body.has-cursor label{cursor:none}
+  body.has-cursor .cursor-layer{display:block}
+}
+.cursor-dot,.cursor-ring span,.cursor-trail i{pointer-events:none;border-radius:50%}
+.cursor-dot{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;background:#fff;mix-blend-mode:var(--blend-mode);z-index:10000}
+.cursor-ring{position:fixed;left:0;top:0;z-index:9999}
+.cursor-ring span{display:block;width:calc(var(--cursor-size)*1.8);height:calc(var(--cursor-size)*1.8);margin:calc(var(--cursor-size)*-.9) 0 0 calc(var(--cursor-size)*-.9);border:1.5px solid #fff;mix-blend-mode:var(--blend-mode);transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .2s}
+body.is-hover .cursor-ring span{transform:scale(var(--cursor-hover-scale))}
+body.is-pressed .cursor-ring span{transform:scale(.8);border-color:var(--click)}
+.cursor-trail i{position:fixed;left:0;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--accent);opacity:0;z-index:9998}
+body.trail-off .cursor-trail{display:none}
+.magnetic{transition:transform .18s cubic-bezier(.22,1,.36,1);will-change:transform}
+/* ===== 头部 ===== */
+header{position:sticky;top:0;z-index:50;background:rgba(15,15,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px}
+.brand svg{color:var(--accent)}
+.nav-links{display:none;gap:28px;font-size:15px;color:var(--muted)}
+.nav-links a:hover{color:var(--accent)}
+@media (min-width:760px){.nav-links{display:flex}}
+/* ===== 按钮 ===== */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;border:1px solid transparent;font:600 16px var(--font-body);transition:transform .2s,box-shadow .2s,background .2s,color .2s,border-color .2s}
+.btn.primary{background:var(--accent);color:#0F0F12;border-color:var(--accent)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(201,247,58,.25)}
+.btn.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--accent);color:var(--accent)}
+.btn.ghost{background:none;color:var(--muted)}
+.btn.ghost:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:disabled{opacity:.4;filter:grayscale(1);pointer-events:none}
+/* ===== Hero ===== */
+.hero{display:grid;gap:40px;padding:72px 0 56px}
+@media (min-width:900px){.hero{grid-template-columns:1.05fr .95fr;align-items:center;padding:96px 0 72px}}
+.eyebrow{display:inline-block;font:600 12px/1 var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);border:1px solid var(--line);padding:8px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p.lead{color:var(--muted);max-width:34em;margin-bottom:28px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hint{font-size:14px;color:var(--muted);margin-top:14px}
+.playground{position:relative;min-height:340px;border:1px dashed var(--line);border-radius:24px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 70% 20%,rgba(139,124,255,.12),transparent 55%)}
+.zone{position:absolute;width:calc(var(--magnetic-distance)*2.2);height:calc(var(--magnetic-distance)*2.2);border:1.5px dashed var(--magnet);border-radius:50%;opacity:.55;animation:spinSlow 24s linear infinite}
+.magnet-btn{position:relative;z-index:2;width:120px;height:120px;border-radius:50%;border:1px solid var(--accent);background:var(--surface);color:var(--accent);font:700 17px var(--font-display)}
+.magnet-btn:hover{background:var(--accent);color:#0F0F12}
+.big-word{position:absolute;bottom:10px;left:16px;font:700 clamp(3.4rem,9vw,5.5rem)/1 var(--font-display);color:transparent;-webkit-text-stroke:1px #56565f;letter-spacing:.04em;user-select:none}
+.orb{position:absolute;border-radius:50%;filter:blur(2px)}
+.orb-a{width:16px;height:16px;background:var(--click);top:18%;left:14%;animation:float 7s ease-in-out infinite}
+.orb-b{width:10px;height:10px;background:var(--magnet);bottom:24%;right:12%;animation:float 9s ease-in-out infinite reverse}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-16px)}}
+/* ===== 信息条 / 区块 ===== */
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:24px 0;border-block:1px solid var(--line)}
+.chips li{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--muted)}
+.chips b{color:var(--ink);font-weight:600}
+.section{padding:64px 0}
+.section h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:10px}
+.section-sub{color:var(--muted);margin-bottom:32px;max-width:40em}
+/* ===== 特性卡片 ===== */
+.cards{display:grid;gap:18px}
+@media (min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.card .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);color:var(--accent);margin-bottom:16px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+/* ===== 控件 ===== */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:6px;font:600 12px/1 var(--font-body);letter-spacing:.08em;background:rgba(201,247,58,.14);color:var(--accent);border:1px solid rgba(201,247,58,.4)}
+.badge.alt{background:rgba(139,124,255,.14);color:#B9AEFF;border-color:rgba(139,124,255,.45)}
+.switch{position:relative;display:inline-flex}
+.switch input{position:absolute;opacity:0;width:44px;height:24px}
+.switch label{display:inline-flex;align-items:center;gap:12px;font-size:15px;color:var(--ink)}
+.switch .track{width:46px;height:26px;border-radius:999px;background:var(--line);position:relative;transition:background .2s;flex:none}
+.switch .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.switch input:checked+label .track{background:var(--accent)}
+.switch input:checked+label .track::after{transform:translateX(20px);background:#0F0F12}
+.switch input:focus-visible+label .track{outline:3px solid var(--accent);outline-offset:2px}
+/* ===== 表单 ===== */
+form{display:grid;gap:18px;max-width:620px}
+.field{display:grid;gap:8px}
+label.f-label{font:600 14px var(--font-body);color:var(--ink)}
+input[type=text],input[type=email],textarea{width:100%;background:#131318;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font:400 16px var(--font-body);transition:border-color .2s}
+input:hover,textarea:hover{border-color:#4a4a55}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+/* ===== 配色板 / 字体级阶 ===== */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;list-style:none;padding:0}
+.swatches li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:6px}
+.sw{display:block;height:64px;border-radius:8px;background:var(--c);border:1px solid rgba(255,255,255,.12)}
+.swatches code{font-size:13px;color:var(--ink)}
+.swatches small{color:var(--muted);font-size:13px}
+.type-list{display:grid;gap:22px}
+.type-row{border-bottom:1px solid var(--line);padding-bottom:18px}
+.t-meta{font:500 13px var(--font-body);color:var(--muted);letter-spacing:.06em}
+.t-display{font:700 clamp(2.6rem,7vw,3.5rem)/1.1 var(--font-display)}
+.t-heading{font:700 2rem/1.2 var(--font-display)}
+.t-body{font:400 16px/1.65 var(--font-body);max-width:38em}
+.t-label{font:600 12px/1 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+/* ===== 页脚 ===== */
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:14px}
+.footer-in{display:grid;gap:16px}
+.f-links{display:flex;gap:22px}
+.f-links a:hover{color:var(--accent)}
+.f-gen{color:#7d7d88}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="cursor-layer" aria-hidden="true">
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="cursor-ring" id="cursorRing"><span></span></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="交互光标设计 首页">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6.5 1.8L9 18.5 5 3z"/><path d="M13.5 13.5L19 19"/></svg>
+      交互光标设计
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features">风格特性</a><a href="#controls">控件</a><a href="#form">表单</a><a href="#palette">配色</a>
+    </nav>
+    <a class="btn primary magnetic" href="#controls">体验磁吸</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div>
+      <span class="eyebrow">Style No.62 · Interactive Cursor</span>
+      <h1>光标即界面，<em>指针即表达</em></h1>
+      <p class="lead">把鼠标指针升级为第一交互元素：悬停时变形放大、靠近按钮时被磁力吸引、移动时留下渐隐拖尾，并以 mix-blend-mode 反色穿越明暗内容。</p>
+      <div class="hero-actions">
+        <button class="btn primary magnetic" type="button">感受磁吸按钮</button>
+        <a class="btn secondary" href="#features">了解风格构成</a>
+      </div>
+      <p class="hint">提示：触屏设备将自动回退为系统指针，功能不受影响。</p>
+    </div>
+    <div class="playground">
+      <span class="zone" aria-hidden="true"></span>
+      <button class="magnet-btn magnetic" type="button" aria-label="磁吸演示按钮">磁吸我</button>
+      <p class="big-word" aria-hidden="true">HOVER</p>
+      <span class="orb orb-a" aria-hidden="true"></span>
+      <span class="orb orb-b" aria-hidden="true"></span>
+    </div>
+  </section>
+  <section class="wrap" aria-label="风格信息">
+    <ul class="chips">
+      <li><b>类别</b>通用风格</li>
+      <li><b>年代</b>2025+ 交互时代</li>
+      <li><b>复杂度</b>中等</li>
+      <li><b>最适合</b>创意作品集 · 互动体验 · 代理机构官网</li>
+    </ul>
+  </section>
+  <section class="section" id="features">
+    <div class="wrap">
+      <h2>风格特性</h2>
+      <p class="section-sub">三个核心手法共同构成「光标即工具」的体验语言，全部由 CSS 变量驱动：尺寸 20px、悬停缩放 1.5、磁吸半径 100px。</p>
+      <div class="cards">
+        <article class="card" data-cursor>
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" stroke-dasharray="4 4"/></svg></span>
+          <h3>悬停变形</h3>
+          <p>指针进入可交互元素时，外环以 1.5 倍缩放包裹目标，250ms 弹性缓动明确传达「可点击」。</p>
+        </article>
+        <article class="card" data-cursor>
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><path d="M6 4h4v5H6zM14 4h4v5h-4z"/></svg></span>
+          <h3>磁吸引力</h3>
+          <p>在 100px 磁吸区内，按钮向指针方向轻微位移，形成被吸附的物理错觉，离开后弹性归位。</p>
+        </article>
+        <article class="card" data-cursor>
+          <span class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="18" r="1.4"/><circle cx="10" cy="14" r="1.8"/><circle cx="15" cy="10" r="2.2"/><path d="M18.5 5.5l1-1"/></svg></span>
+          <h3>光标拖尾</h3>
+          <p>10 枚渐隐粒子以插值跟随主指针，透明度按 0.1 递减，勾勒出移动轨迹与速度感。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="controls">
+    <div class="wrap">
+      <h2>按钮与控件</h2>
+      <p class="section-sub">悬停观察光标变形与按钮位移；按下鼠标可见外环收缩并变为点击反馈色。</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn primary magnetic" type="button">主按钮 · 磁吸</button>
+          <button class="btn secondary" type="button">次按钮</button>
+          <button class="btn ghost" type="button">幽灵按钮</button>
+          <button class="btn primary" type="button" disabled>已禁用</button>
+        </div>
+        <div class="row">
+          <div class="switch">
+            <input type="checkbox" id="trailToggle" checked>
+            <label for="trailToggle"><span class="track" aria-hidden="true"></span>启用光标拖尾</label>
+          </div>
+          <span class="badge">BLEND · DIFFERENCE</span>
+          <span class="badge alt">MAGNETIC · 100PX</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="form">
+    <div class="wrap">
+      <h2>表单示例</h2>
+      <p class="section-sub">输入框沿用暗面材质，焦点时呈现 3px 荧光焦点环，键盘用户与鼠标用户同样清晰。</p>
+      <form action="#" method="post">
+        <div class="field">
+          <label class="f-label" for="name">姓名</label>
+          <input type="text" id="name" name="name" placeholder="请输入你的姓名" autocomplete="name">
+        </div>
+        <div class="field">
+          <label class="f-label" for="email">邮箱</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="f-label" for="msg">留言</label>
+          <textarea id="msg" name="msg" placeholder="想在项目里加入自定义光标？说说你的场景。"></textarea>
+        </div>
+        <div><button class="btn primary magnetic" type="submit">提交留言</button></div>
+      </form>
+    </div>
+  </section>
+  <section class="section" id="palette">
+    <div class="wrap">
+      <h2>配色板</h2>
+      <p class="section-sub">高对比底色保证自定义光标随处可见，三个功能色分别服务强调、磁吸与点击反馈。</p>
+      <ul class="swatches">
+        <li><span class="sw" style="--c:#0F0F12" aria-hidden="true"></span><code>#0F0F12</code><small>夜幕底色</small></li>
+        <li><span class="sw" style="--c:#F5F5F7" aria-hidden="true"></span><code>#F5F5F7</code><small>高对比前景</small></li>
+        <li><span class="sw" style="--c:#C9F73A" aria-hidden="true"></span><code>#C9F73A</code><small>光标强调</small></li>
+        <li><span class="sw" style="--c:#8B7CFF" aria-hidden="true"></span><code>#8B7CFF</code><small>磁吸指示</small></li>
+        <li><span class="sw" style="--c:#FF6B4A" aria-hidden="true"></span><code>#FF6B4A</code><small>点击反馈</small></li>
+      </ul>
+    </div>
+  </section>
+  <section class="section" aria-label="字体级阶">
+    <div class="wrap">
+      <h2>字体级阶</h2>
+      <div class="type-list">
+        <div class="type-row"><p class="t-display">光标即语言</p><span class="t-meta">显示级 · Space Grotesk Bold · 56px</span></div>
+        <div class="type-row"><p class="t-heading">指针塑造交互节奏</p><span class="t-meta">标题 · Space Grotesk Bold · 32px</span></div>
+        <div class="type-row"><p class="t-body">正文使用 Inter，16px、1.65 倍行高，在深色界面上保持长文本的稳定可读性。</p><span class="t-meta">正文 · Inter Regular · 16px</span></div>
+        <div class="type-row"><p class="t-label">Cursor / Magnetic / Trail</p><span class="t-meta">标签 · Inter SemiBold · 12px · 大写字距</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap footer-in">
+    <a class="brand" href="#top">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l14 7-6.5 1.8L9 18.5 5 3z"/><path d="M13.5 13.5L19 19"/></svg>
+      交互光标设计
+    </a>
+    <nav class="f-links" aria-label="页脚导航"><a href="#features">风格特性</a><a href="#palette">配色板</a><a href="#top">回到顶部</a></nav>
+    <p>© 2026 交互光标设计演示 · 仅用于风格研究</p>
+    <p class="f-gen">由 UI/UX Pro Max 风格库 · 编号 62 生成</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var toggle=document.getElementById('trailToggle');
+  if(toggle){toggle.addEventListener('change',function(){document.body.classList.toggle('trail-off',!toggle.checked)})}
+  if(!fine){return}
+  document.body.classList.add('has-cursor');
+  var dot=document.getElementById('cursorDot'),ring=document.getElementById('cursorRing'),tw=document.getElementById('cursorTrail');
+  var N=10,trail=[],mx=innerWidth/2,my=innerHeight/2,rx=mx,rey=my,i;
+  for(i=0;i<N;i++){var s=document.createElement('i');tw.appendChild(s);trail.push({el:s,x:mx,y:my})}
+  addEventListener('mousemove',function(e){mx=e.clientX;my=e.clientY;dot.style.transform='translate('+mx+'px,'+my+'px)'});
+  addEventListener('mousedown',function(){document.body.classList.add('is-pressed')});
+  addEventListener('mouseup',function(){document.body.classList.remove('is-pressed')});
+  Array.prototype.forEach.call(document.querySelectorAll('a,button,input,textarea,[data-cursor]'),function(el){
+    el.addEventListener('mouseenter',function(){document.body.classList.add('is-hover')});
+    el.addEventListener('mouseleave',function(){document.body.classList.remove('is-hover')});
+  });
+  var magnets=Array.prototype.slice.call(document.querySelectorAll('.magnetic')),MD=100;
+  (function frame(){
+    var k=reduce?1:.16;rx+=(mx-rx)*k;rey+=(my-rey)*k;
+    ring.style.transform='translate('+rx+'px,'+rey+'px)';
+    if(!reduce){
+      var px=rx,py=rey;
+      trail.forEach(function(p,j){p.x+=(px-p.x)*.35;p.y+=(py-p.y)*.35;p.el.style.transform='translate('+p.x+'px,'+p.y+'px)';p.el.style.opacity=(1-j/N)*.5;px=p.x;py=p.y});
+      magnets.forEach(function(el){var r=el.getBoundingClientRect(),dx=mx-(r.left+r.width/2),dy=my-(r.top+r.height/2);el.style.transform=Math.hypot(dx,dy)<MD?'translate('+dx*.28+'px,'+dy*.28+'px)':''});
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>
+</body>
+</html>

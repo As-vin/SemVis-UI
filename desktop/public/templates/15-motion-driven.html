@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 动效驱动 · 风格演示</title>
+<meta name="description" content="动效驱动（Motion-Driven）风格演示：滚动揭示、3–5 层视差、300–400ms GPU 加速入场动效与页面过渡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7FB; --card:#FFFFFF; --ink:#14162B; --muted:#4B5069;
+  --indigo:#4F46E5; --magenta:#D946EF; --purple:#A21CAF;
+  --success:#22C55E; --error:#EF4444;
+  --radius:20px; --dur:350ms; --ease:cubic-bezier(.22,.9,.3,1);
+  --shadow:0 6px 18px rgba(20,22,43,.08); --shadow-lift:0 18px 40px rgba(20,22,43,.16);
+  --font-display:'Space Grotesk','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg);min-width:320px;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+.container{width:min(1100px,92%);margin-inline:auto}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2}
+svg{display:block}
+#progress{position:fixed;top:0;left:0;right:0;height:4px;z-index:60;background:linear-gradient(90deg,var(--indigo),var(--magenta));transform:scaleX(0);transform-origin:0 50%}
+/* ── 滚动揭示（无 JS 时默认可见） ── */
+.reveal{transition:opacity var(--dur) ease,transform var(--dur) var(--ease)}
+html.js .reveal{opacity:0;transform:translateY(26px)}
+html.js .reveal.is-in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:rise .38s var(--ease) both}
+.rise-2{animation-delay:.1s}.rise-3{animation-delay:.2s}.rise-4{animation-delay:.3s}
+/* ── 顶部导航 ── */
+header{position:sticky;top:0;z-index:50;background:rgba(246,247,251,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(20,22,43,.08)}
+nav{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.85rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font:700 1.15rem var(--font-display)}
+.brand-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--magenta));box-shadow:0 6px 16px rgba(79,70,229,.35)}
+.nav-links{display:flex;gap:.2rem;flex-wrap:wrap;list-style:none;margin-left:auto}
+.nav-links a{position:relative;display:inline-block;padding:.45rem .8rem;color:var(--ink);text-decoration:none;font-weight:500}
+.nav-links a::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.25rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--indigo),var(--magenta));transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur) var(--ease)}
+.nav-links a:hover::after{transform:scaleX(1)}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.8rem 1.6rem;border-radius:12px;font:600 1rem var(--font-body);cursor:pointer;text-decoration:none;border:2px solid transparent;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),background-color var(--dur) ease,color var(--dur) ease}
+.btn-primary{color:#fff;background:linear-gradient(100deg,var(--indigo),var(--purple));box-shadow:0 10px 24px rgba(79,70,229,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(162,28,175,.4)}
+.btn-secondary{color:var(--ink);background:var(--card);border-color:rgba(20,22,43,.12);box-shadow:var(--shadow)}
+.btn-secondary:hover{transform:translateY(-3px);box-shadow:var(--shadow-lift)}
+.btn-ghost{color:var(--ink);background:transparent;border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sm{padding:.55rem 1.1rem;font-size:.9rem}
+/* ── Hero + 视差层 ── */
+.hero{position:relative;padding:5rem 0 4.5rem;min-height:82vh;display:flex;align-items:center;overflow:hidden}
+.hero-art{position:absolute;inset:0;pointer-events:none}
+.layer{position:absolute;will-change:transform}
+.layer-1{top:-12%;right:-16%;width:56vmin;height:56vmin;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(217,70,239,.4),rgba(79,70,229,.25) 55%,transparent 72%);filter:blur(28px)}
+.layer-2{top:16%;left:-7%;width:34vmin;height:34vmin;border-radius:50%;border:3vmin solid rgba(79,70,229,.16)}
+.layer-3{bottom:6%;right:16%;width:22vmin;height:22vmin;background:linear-gradient(135deg,var(--magenta),var(--indigo));clip-path:polygon(50% 0,100% 100%,0 100%);opacity:.28;border-radius:12px}
+.layer-4{top:24%;right:36%;width:30vmin;height:22vmin;background-image:radial-gradient(rgba(20,22,43,.22) 1.5px,transparent 1.5px);background-size:18px 18px;opacity:.6}
+.layer-5{bottom:18%;left:16%;width:14vmin;height:14vmin;border-radius:34% 66% 58% 42%/48% 36% 64% 52%;background:linear-gradient(135deg,rgba(34,197,94,.5),rgba(79,70,229,.4));filter:blur(2px)}
+.hero-inner{position:relative;z-index:1;max-width:720px}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;font:600 .8rem/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);background:rgba(79,70,229,.1);border:1px solid rgba(79,70,229,.35)}
+.hero h1{font-size:clamp(2.3rem,6vw,4rem);font-weight:700;margin:1.1rem 0 .9rem}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--indigo),var(--magenta));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:34em;margin-bottom:1.7rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+.scroll-cue{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);color:var(--muted);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+/* ── 信息条 ── */
+.chips{display:flex;gap:.8rem;flex-wrap:wrap;padding:1rem 0 .2rem}
+.chip{display:flex;flex-direction:column;gap:.15rem;padding:.65rem 1.05rem;border-radius:14px;background:var(--card);border:1px solid rgba(20,22,43,.08);box-shadow:var(--shadow)}
+.chip b{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.chip span{font-weight:600;font-size:.95rem}
+/* ── 区块通用 ── */
+section{padding:2.8rem 0}
+.section-title{font-size:clamp(1.5rem,3.4vw,2.15rem);margin-bottom:.4rem}
+.section-sub{color:var(--muted);margin-bottom:1.8rem;max-width:42em}
+/* ── 特性卡片 ── */
+.cards{display:grid;gap:1.4rem}
+.card{position:relative;padding:1.8rem 1.6rem;border-radius:var(--radius);background:var(--card);border:1px solid rgba(20,22,43,.07);box-shadow:var(--shadow);overflow:hidden;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--indigo),var(--magenta));transform:scaleX(0);transform-origin:0 50%;transition:transform var(--dur) var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lift)}
+.card:hover::before{transform:scaleX(1)}
+.card h3{font-size:1.25rem;margin:.9rem 0 .5rem}
+.card p{font-size:.95rem;color:var(--muted)}
+.card-icon{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--purple));box-shadow:0 8px 18px rgba(79,70,229,.3)}
+/* ── 控件 ── */
+.panel{padding:1.8rem 1.6rem;border-radius:var(--radius);background:var(--card);border:1px solid rgba(20,22,43,.07);box-shadow:var(--shadow)}
+.control-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.control-row:last-child{margin-bottom:0}
+.switch-input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{display:inline-flex;align-items:center;gap:.7rem;cursor:pointer;font-weight:600}
+.switch-track{position:relative;width:60px;height:32px;border-radius:16px;background:#C9CBDA;transition:background var(--dur) ease}
+.switch-knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(20,22,43,.3);transition:transform var(--dur) var(--ease)}
+.switch-input:checked+.switch .switch-track{background:linear-gradient(90deg,var(--indigo),var(--purple))}
+.switch-input:checked+.switch .switch-knob{transform:translateX(28px)}
+.switch-input:focus-visible+.switch .switch-track{outline:3px solid var(--indigo);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border-radius:999px;font:600 .82rem/1 var(--font-body)}
+.badge-brand{color:#3730A3;background:#E0E7FF}
+.badge-success{color:#14532D;background:#DCFCE7}
+.badge-error{color:#7F1D1D;background:#FEE2E2}
+.hint{font-size:.85rem;color:var(--muted)}
+/* ── 表单 ── */
+.form-grid{display:grid;gap:1.1rem}
+.field label{display:block;font-weight:600;margin-bottom:.4rem}
+.field input,.field textarea{width:100%;padding:.85rem 1.05rem;border-radius:12px;border:2px solid rgba(20,22,43,.14);background:#fff;color:var(--ink);font:400 1rem var(--font-body);transition:border-color var(--dur) ease,box-shadow var(--dur) ease,transform var(--dur) var(--ease)}
+.field textarea{min-height:110px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:#7A7F99}
+.field input:hover,.field textarea:hover{border-color:rgba(79,70,229,.5)}
+.field input:focus-visible,.field textarea:focus-visible{outline:3px solid var(--indigo);outline-offset:2px;border-color:var(--indigo);box-shadow:0 8px 22px rgba(79,70,229,.18)}
+/* ── 配色板 ── */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.1rem}
+.swatch{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid rgba(20,22,43,.07);box-shadow:var(--shadow);transition:transform var(--dur) var(--ease)}
+.swatch:hover{transform:translateY(-4px)}
+.swatch-color{height:84px}
+.swatch figcaption{padding:.6rem .9rem;font-size:.85rem;line-height:1.45;color:var(--muted)}
+.swatch code{display:block;font-weight:700;color:var(--ink)}
+/* ── 字体级阶 ── */
+.type-row{display:grid;gap:.3rem;padding:1.1rem 0;border-bottom:1px dashed rgba(20,22,43,.15)}
+.type-row:last-child{border-bottom:0}
+.type-meta{font:600 .78rem/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--purple)}
+.t-display{font:700 clamp(2rem,4.6vw,2.75rem)/1.15 var(--font-display)}
+.t-heading{font:600 1.75rem/1.3 var(--font-display)}
+.t-body{font:400 1rem/1.65 var(--font-body)}
+.t-label{font:600 .8125rem/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+/* ── 页脚 ── */
+footer{margin-top:2.5rem;padding:2.2rem 0;background:var(--ink);color:#E6E8F4}
+.footer-grid{display:flex;flex-wrap:wrap;gap:1.4rem;align-items:center;justify-content:space-between}
+footer .brand{color:#fff}
+.footer-links{display:flex;gap:1.2rem;flex-wrap:wrap;list-style:none}
+.footer-links a{color:#C7CBE3;text-decoration:none;transition:color var(--dur) ease}
+.footer-links a:hover{color:#fff}
+.footer-meta{width:100%;margin-top:.8rem;font-size:.85rem;color:#C7CBE3}
+@media (min-width:760px){
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .form-grid .field-full,.form-grid .form-actions{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html.js .reveal{opacity:1;transform:none}
+  .scroll-cue{display:none}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<header>
+  <div class="container">
+    <nav aria-label="主导航">
+      <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>动势实验室</span>
+      <ul class="nav-links">
+        <li><a href="#features">风格特性</a></li>
+        <li><a href="#controls">控件展示</a></li>
+        <li><a href="#palette">配色板</a></li>
+        <li><a href="#type">字体级阶</a></li>
+      </ul>
+      <a class="btn btn-primary btn-sm" href="#form">开始动效之旅</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="风格介绍">
+    <div class="hero-art" aria-hidden="true">
+      <div class="layer layer-1" data-speed="0.12"></div>
+      <div class="layer layer-2" data-speed="0.2"></div>
+      <div class="layer layer-3" data-speed="0.3"></div>
+      <div class="layer layer-4" data-speed="0.38"></div>
+      <div class="layer layer-5" data-speed="0.46"></div>
+    </div>
+    <div class="container hero-inner">
+      <span class="eyebrow rise">Motion-Driven · 2020s 现代</span>
+      <h1 class="rise rise-2">滚动一寸，<br><em>叙事一层</em></h1>
+      <p class="rise rise-3">以运动承载信息层级：滚动揭示逐段展开内容，3–5 层视差营造纵深，全部入场动画在 300–400ms 内以 transform / opacity 完成，GPU 加速、丝滑不掉帧。</p>
+      <div class="hero-actions rise rise-4">
+        <a class="btn btn-primary" href="#features">向下滚动体验</a>
+        <a class="btn btn-ghost" href="#form">加入体验计划</a>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
+  </section>
+  <section aria-label="风格信息">
+    <div class="container chips">
+      <div class="chip reveal"><b>类别</b><span>General 通用风格</span></div>
+      <div class="chip reveal d1"><b>年代</b><span>2020s 现代</span></div>
+      <div class="chip reveal d2"><b>复杂度</b><span>High 高</span></div>
+      <div class="chip reveal d3"><b>最适合</b><span>作品集 / 叙事网站 / 互动体验 / 创意 SaaS</span></div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="container">
+      <h2 class="section-title reveal">风格特性</h2>
+      <p class="section-sub reveal d1">动效不是装饰，而是导航：它告诉用户「你在哪、发生了什么、接下来看哪」。</p>
+      <div class="cards reveal">
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v14"/><path d="M6 11l6 6 6-6"/><path d="M4 21h16"/></svg></span>
+          <h3>滚动揭示</h3>
+          <p>IntersectionObserver 监听视口，元素进入时上浮淡入，配合 80ms 级联延迟形成节奏感。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5" opacity=".45"/></svg></span>
+          <h3>3–5 层视差</h3>
+          <p>光球、圆环、几何块与点阵以不同速度随滚动位移，用相对运动构建空间纵深。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>300–400ms 入场</h3>
+          <p>所有过渡仅用 transform 与 opacity，will-change 提示合成层，动画时长严格控制在 300–400ms。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="container">
+      <h2 class="section-title reveal">按钮与控件</h2>
+      <p class="section-sub reveal d1">悬停上浮、按压回弹、状态色反馈——每个控件都有明确的运动语言。</p>
+      <div class="panel reveal d1">
+        <div class="control-row">
+          <button class="btn btn-primary" type="button">主按钮</button>
+          <button class="btn btn-secondary" type="button">次按钮</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮</button>
+          <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+        </div>
+        <div class="control-row">
+          <input class="switch-input" type="checkbox" id="sw-motion" checked>
+          <label class="switch" for="sw-motion"><span class="switch-track"><span class="switch-knob"></span></span>启用入场动效</label>
+          <span class="badge badge-brand">GPU 加速</span>
+          <span class="badge badge-success"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>成功 #22C55E</span>
+          <span class="badge badge-error"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>错误 #EF4444</span>
+          <span class="hint">反馈色取自过渡状态规范</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="container">
+      <h2 class="section-title reveal">表单示例 · 加入体验计划</h2>
+      <p class="section-sub reveal d1">聚焦时输入框亮起焦点环并轻微浮起，提交按钮以动势引导视线。</p>
+      <form class="panel form-grid reveal d1" action="#" method="post">
+        <div class="field">
+          <label for="f-name">姓名</label>
+          <input id="f-name" name="name" type="text" placeholder="请输入您的姓名" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-email">电子邮箱</label>
+          <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div class="field field-full">
+          <label for="f-story">想讲一个什么样的故事</label>
+          <textarea id="f-story" name="story" placeholder="描述你的叙事场景：产品发布、品牌故事、年度报告……"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">提交申请</button>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2 class="section-title reveal">配色板</h2>
+      <p class="section-sub reveal d1">高对比的运动主色 + 语义化反馈色：颜色也在为动效叙事。</p>
+      <div class="swatches reveal d1">
+        <figure class="swatch"><div class="swatch-color" style="background:#4F46E5"></div><figcaption>动势靛蓝<code>#4F46E5</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#D946EF"></div><figcaption>动感品红<code>#D946EF</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#A21CAF"></div><figcaption>深品紫<code>#A21CAF</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#22C55E"></div><figcaption>成功绿<code>#22C55E</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#EF4444"></div><figcaption>错误红<code>#EF4444</code></figcaption></figure>
+        <figure class="swatch"><div class="swatch-color" style="background:#14162B"></div><figcaption>墨蓝黑<code>#14162B</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="container">
+      <h2 class="section-title reveal">字体级阶</h2>
+      <div class="panel reveal d1">
+        <div class="type-row"><span class="type-meta">显示级 · Space Grotesk 700 · 44px</span><p class="t-display">让页面动起来</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Space Grotesk 600 · 28px</span><p class="t-heading">滚动即叙事，运动即层级</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">动效驱动的界面以运动传达因果与空间关系，入场、悬停与过渡共同构成一套可被感知的节奏系统。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Inter 600 · 13px · 字距 0.14em</span><p class="t-label">Motion-Driven · 动效驱动</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <span class="brand"><span class="brand-mark"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>动势实验室</span>
+    <ul class="footer-links">
+      <li><a href="#features">风格指南</a></li>
+      <li><a href="#controls">性能实践</a></li>
+      <li><a href="#form">无障碍说明</a></li>
+    </ul>
+    <div class="footer-meta">
+      <p>© 2026 动势实验室 · 尊重 prefers-reduced-motion 的每一次选择</p>
+      <p>由 UI/UX Pro Max 风格库 · 编号 15 生成</p>
+    </div>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var els=document.querySelectorAll('.reveal');
+if('IntersectionObserver' in window&&!reduce){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-in');io.unobserve(en.target);}});
+  },{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){io.observe(el);});
+}else{els.forEach(function(el){el.classList.add('is-in');});}
+var layers=document.querySelectorAll('[data-speed]'),bar=document.getElementById('progress'),ticking=false;
+function onScroll(){
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(function(){
+    var y=window.scrollY||0;
+    if(!reduce){layers.forEach(function(l){l.style.transform='translate3d(0,'+(y*parseFloat(l.dataset.speed)).toFixed(1)+'px,0)';});}
+    if(bar){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(y/h,1):0)+')';}
+    ticking=false;
+  });
+}
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+</script>
+</body>
+</html>

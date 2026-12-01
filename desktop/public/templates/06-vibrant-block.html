@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 高饱和分块 · 风格演示</title>
+<meta name="description" content="高饱和分块（Vibrant &amp; Block-based）风格演示：霓虹撞色大色块、48px 大间距、32px+ 大字号与持续滚动的动态图案。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --block-gap:48px;
+  --type-size-lg:32px;
+  --neon-green:#39FF14;
+  --purple:#BF00FF;
+  --purple-text:#D24DFF;
+  --pink:#FF1493;
+  --cyan:#00FFFF;
+  --orange:#FFAA00;
+  --pink-alt:#FF006E;
+  --lime:#CCFF00;
+  --ink:#0A0A0A;
+  --bg:#0D0A14;
+  --panel:#171226;
+  --text-color:#F4F1FA;
+  --text-dim:rgba(244,241,250,.8);
+  --radius:24px;
+  --dur:250ms;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --font-display:'Space Grotesk','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text-color);font-size:18px;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.07) 2px,transparent 2px);background-size:28px 28px;animation:drift 16s linear infinite}
+@keyframes drift{from{background-position:0 0}to{background-position:56px 84px}}
+main,header,footer{position:relative;z-index:1}
+.container{width:min(1140px,92%);margin-inline:auto}
+a{color:inherit}
+::selection{background:var(--pink);color:#0A0A0A}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:8px}
+.icon{width:26px;height:26px;flex:none}
+section{scroll-snap-align:start;scroll-margin-top:88px}
+/* ===== 顶部导航 ===== */
+.site-header{position:sticky;top:0;z-index:60;background:rgba(13,10,20,.92);border-bottom:2px solid rgba(244,241,250,.14)}
+.nav{display:flex;align-items:center;gap:16px;padding:14px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:20px}
+.brand .icon{color:var(--neon-green)}
+.nav-links{display:none;list-style:none;gap:6px;margin-left:auto}
+.nav-links a{display:block;padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--text-dim);transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--neon-green);color:var(--ink)}
+.nav>.btn{margin-left:auto}
+@media(min-width:820px){.nav-links{display:flex}.nav>.btn{margin-left:8px}}
+/* ===== 按钮 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;font-family:var(--font-display);font-size:17px;font-weight:700;text-decoration:none;border:3px solid transparent;cursor:pointer;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.btn-sm{padding:10px 20px;font-size:15px}
+.btn-primary{background:var(--neon-green);color:var(--ink)}
+.btn-primary:hover{background:var(--cyan);transform:translateY(-3px)}
+.btn-primary:active{transform:translateY(1px) scale(.97)}
+.btn-secondary{background:var(--purple);color:var(--ink)}
+.btn-secondary:hover{background:var(--pink);transform:translateY(-3px)}
+.btn-secondary:active{transform:translateY(1px) scale(.97)}
+.btn-ghost{background:transparent;border-color:var(--text-color);color:var(--text-color)}
+.btn-ghost:hover{background:var(--text-color);color:var(--ink);transform:translateY(-3px)}
+.btn-ghost:active{transform:translateY(1px)}
+.btn:disabled{background:#3A3547;color:#9B94AC;cursor:not-allowed;transform:none;border-color:transparent}
+/* ===== Hero ===== */
+.hero{padding:88px 0 64px}
+.hero-grid{display:grid;gap:var(--block-gap);align-items:center}
+@media(min-width:940px){.hero-grid{grid-template-columns:1.15fr .85fr}}
+.eyebrow{display:inline-block;font-family:var(--font-display);font-weight:700;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--orange);padding:8px 16px;border-radius:999px}
+h1{font-family:var(--font-display);font-size:clamp(40px,9vw,84px);line-height:1.04;font-weight:700;margin:22px 0 18px;letter-spacing:-.01em}
+h1 .w-green{color:var(--neon-green)}
+h1 .w-cyan{color:var(--cyan)}
+h1 .w-pink{color:var(--pink)}
+.lead{color:var(--text-dim);font-size:19px;max-width:30em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:18px;margin-top:34px}
+.hero-art{display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:120px;gap:20px}
+.hero-art .b{border-radius:var(--radius)}
+.b-green{background:var(--neon-green);grid-row:span 2;border-radius:var(--radius)}
+.b-cyan{background:var(--cyan);border-radius:50%;aspect-ratio:1;height:auto;align-self:center;justify-self:center;width:110px}
+.b-pink{background:var(--pink)}
+.b-purple{background:var(--purple);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.b-orange{background:var(--orange);border-radius:999px}
+/* ===== 风格信息条 ===== */
+.info{padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:14px;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;border:2px solid currentColor}
+.c-green{color:var(--neon-green)}
+.c-cyan{color:var(--cyan)}
+.c-orange{color:var(--orange)}
+.c-purple{color:var(--purple-text)}
+.chip strong{font-weight:400;color:var(--text-dim)}
+/* ===== 小节 ===== */
+.section{padding:72px 0}
+.section-head{margin-bottom:var(--block-gap)}
+h2{font-family:var(--font-display);font-size:clamp(32px,5vw,44px);font-weight:700;line-height:1.1}
+.section-sub{color:var(--text-dim);margin-top:10px;max-width:38em;font-size:18px}
+/* ===== 特性大色块 ===== */
+.blocks{display:grid;gap:28px}
+@media(min-width:860px){.blocks{grid-template-columns:repeat(3,1fr);gap:var(--block-gap)}}
+.block{border-radius:var(--radius);padding:36px 30px;color:var(--ink);transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.block:hover{transform:rotate(-1.2deg) scale(1.02)}
+.bk-green{background:var(--neon-green)}
+.bk-green:hover{background:var(--lime)}
+.bk-cyan{background:var(--cyan)}
+.bk-cyan:hover{background:var(--neon-green)}
+.bk-pink{background:var(--pink)}
+.bk-pink:hover{background:var(--orange)}
+.block .icon-ring{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--ink);color:#fff;margin-bottom:22px}
+h3{font-family:var(--font-display);font-size:26px;font-weight:700;margin-bottom:10px}
+.block p{font-size:17px;font-weight:500}
+/* ===== 控件 ===== */
+.controls-panel{background:var(--panel);border-radius:var(--radius);border:2px solid rgba(244,241,250,.14);padding:36px 30px;display:grid;gap:32px}
+.control-group{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.control-label{width:100%;font-family:var(--font-display);font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);font-weight:700}
+.switch-input{position:absolute;opacity:0;width:1px;height:1px}
+.switch{display:inline-flex;align-items:center;gap:14px;cursor:pointer;font-size:17px;font-weight:700}
+.track{width:62px;height:34px;border-radius:999px;background:var(--bg);border:3px solid var(--text-color);position:relative;flex:none;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--text-color);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.switch-input:checked+.switch .track{background:var(--neon-green);border-color:var(--neon-green)}
+.switch-input:checked+.switch .knob{transform:translateX(28px);background:var(--ink)}
+.switch-input:focus-visible+.switch .track{outline:3px solid var(--cyan);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font-family:var(--font-display);font-size:14px;font-weight:700;letter-spacing:.06em;background:var(--orange);color:var(--ink)}
+.badge .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+/* ===== 表单 ===== */
+.form{background:var(--panel);border-radius:var(--radius);border:2px solid rgba(244,241,250,.14);padding:36px 30px;display:grid;gap:20px;max-width:660px}
+.field{display:grid;gap:9px}
+label{font-family:var(--font-display);font-size:16px;font-weight:700}
+input,textarea{width:100%;padding:14px 18px;border-radius:16px;border:2px solid rgba(244,241,250,.3);background:var(--bg);color:var(--text-color);font:inherit;font-size:17px;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:rgba(244,241,250,.55)}
+input:hover,textarea:hover{border-color:rgba(244,241,250,.55)}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:2px;border-color:var(--cyan)}
+textarea{resize:vertical;min-height:120px}
+/* ===== 配色板 ===== */
+.palette{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));list-style:none}
+.swatch-item{display:grid;gap:10px}
+.swatch{height:96px;border-radius:18px;transition:transform var(--dur) var(--ease)}
+.swatch-item:hover .swatch{transform:scale(1.05) rotate(-2deg)}
+.swatch-item strong{font-size:16px}
+.swatch-item code{font-size:14px;color:var(--text-dim)}
+/* ===== 字体级阶 ===== */
+.type-scale{background:var(--panel);border-radius:var(--radius);border:2px solid rgba(244,241,250,.14);padding:12px 30px}
+.type-row{padding:24px 0;border-bottom:2px solid rgba(244,241,250,.12);display:grid;gap:8px}
+.type-row:last-child{border-bottom:0}
+.type-meta{font-size:14px;color:var(--cyan);letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.t-display{font-family:var(--font-display);font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1.05;color:var(--neon-green)}
+.t-heading{font-family:var(--font-display);font-size:32px;font-weight:700}
+.t-body{font-size:18px;color:var(--text-dim)}
+.t-label{font-family:var(--font-display);font-size:14px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--orange)}
+/* ===== 页脚 ===== */
+.site-footer{margin-top:24px;border-top:6px solid transparent;border-image:linear-gradient(90deg,var(--neon-green),var(--cyan),var(--purple),var(--pink),var(--orange)) 1;background:#080611}
+.footer-inner{padding:44px 0;display:grid;gap:22px}
+.footer-top{display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;list-style:none}
+.footer-links a{display:block;padding:8px 14px;border-radius:999px;color:var(--text-dim);text-decoration:none;font-weight:700;font-size:15px;transition:background var(--dur) var(--ease),color var(--dur) var(--ease)}
+.footer-links a:hover{background:var(--pink);color:var(--ink)}
+.footer-legal{color:var(--text-dim);font-size:15px;display:grid;gap:4px}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;scroll-snap-type:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <nav class="nav container" aria-label="主导航">
+    <a class="brand" href="#top"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M3 17h8"/></svg><span>高饱和分块</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">色块</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <a class="btn btn-primary btn-sm" href="#demo-form">加入我们</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Vibrant · Block-Based</p>
+        <h1 id="hero-title"><span class="w-green">大色块</span>，<span class="w-cyan">大字号</span>，<br><span class="w-pink">大能量</span>。</h1>
+        <p class="lead">五种霓虹撞色、48px 起步的大间距、32px+ 的大标题，加上持续滚动的点阵图案——把年轻的能量直接铺满屏幕。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">看看色块</a>
+          <a class="btn btn-ghost" href="#palette">全部配色</a>
+        </div>
+      </div>
+      <div class="hero-art" role="img" aria-label="由霓虹绿方块、青色圆形、艳粉矩形、紫色三角与橙色胶囊组成的几何拼贴装饰">
+        <span class="b b-green"></span>
+        <span class="b b-cyan"></span>
+        <span class="b b-pink"></span>
+        <span class="b b-purple"></span>
+        <span class="b b-orange"></span>
+      </div>
+    </div>
+  </section>
+  <section class="info container" aria-label="风格信息">
+    <ul class="chips">
+      <li class="chip c-green">类别<strong>·</strong>通用风格</li>
+      <li class="chip c-cyan">年代<strong>·</strong>2020s Modern</li>
+      <li class="chip c-orange">复杂度<strong>·</strong>中等</li>
+      <li class="chip c-purple">最适合<strong>·</strong>初创品牌 / 创意机构 / 社交娱乐</li>
+    </ul>
+  </section>
+  <section id="features" class="section container" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">三块高能积木</h2>
+      <p class="section-sub">每个区块就是一整块颜色：内容坐在色块上，间距拉到 48px，远看像一张海报。</p>
+    </div>
+    <div class="blocks">
+      <article class="block bk-green">
+        <span class="icon-ring"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+        <h3>霓虹撞色</h3>
+        <p>荧光绿撞电紫、艳粉撞亮青，互补与三元配色制造 7:1 以上的强对比冲击。</p>
+      </article>
+      <article class="block bk-cyan">
+        <span class="icon-ring"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <h3>块状布局</h3>
+        <p>整块整块地排版：大圆角矩形、正圆与三角形几何体，间距 48px 起，呼吸感十足。</p>
+      </article>
+      <article class="block bk-pink">
+        <span class="icon-ring"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3 12h18"/></svg></span>
+        <h3>动态图案</h3>
+        <p>背景点阵以 16 秒循环持续漂移，悬停时色块瞬间换色，界面永远在动。</p>
+      </article>
+    </div>
+  </section>
+  <section id="controls" class="section container" aria-labelledby="controls-title">
+    <div class="section-head">
+      <h2 id="controls-title">按钮与控件</h2>
+      <p class="section-sub">悬停即换色：绿变青、紫变粉，250ms 的大胆色彩位移代替微妙渐隐。</p>
+    </div>
+    <div class="controls-panel">
+      <div class="control-group">
+        <span class="control-label">按钮状态</span>
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn" type="button" disabled>已禁用</button>
+      </div>
+      <div class="control-group">
+        <span class="control-label">开关与徽标</span>
+        <input class="switch-input" type="checkbox" id="vibe-switch" checked>
+        <label class="switch" for="vibe-switch"><span class="track" aria-hidden="true"><span class="knob"></span></span>开启动态图案</label>
+        <span class="badge"><span class="dot" aria-hidden="true"></span>NEW · 新能量上线</span>
+      </div>
+    </div>
+  </section>
+  <section id="demo-form" class="section container" aria-labelledby="form-title">
+    <div class="section-head">
+      <h2 id="form-title">表单示例</h2>
+      <p class="section-sub">深色面板收住四周的高饱和，聚焦时用亮青色 3px 焦点环点亮当前输入框。</p>
+    </div>
+    <form class="form" action="#" method="post">
+      <div class="field">
+        <label for="f-name">昵称</label>
+        <input id="f-name" name="name" type="text" placeholder="你想被怎么称呼？" autocomplete="nickname">
+      </div>
+      <div class="field">
+        <label for="f-email">邮箱</label>
+        <input id="f-email" name="email" type="email" placeholder="name@example.com" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="f-message">想法</label>
+        <textarea id="f-message" name="message" placeholder="说说你想用这套撞色做什么产品"></textarea>
+      </div>
+      <div><button class="btn btn-secondary" type="submit">发射创意</button></div>
+    </form>
+  </section>
+  <section id="palette" class="section container" aria-labelledby="palette-title">
+    <div class="section-head">
+      <h2 id="palette-title">配色板</h2>
+      <p class="section-sub">五个主角色加三个替补色，同屏最多使用 4–6 种，保持撞色而不混乱。</p>
+    </div>
+    <ul class="palette">
+      <li class="swatch-item"><span class="swatch" style="background:#39FF14" aria-hidden="true"></span><strong>荧光绿</strong><code>#39FF14</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#BF00FF" aria-hidden="true"></span><strong>电紫</strong><code>#BF00FF</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#FF1493" aria-hidden="true"></span><strong>艳粉</strong><code>#FF1493</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#00FFFF" aria-hidden="true"></span><strong>亮青</strong><code>#00FFFF</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#FFAA00" aria-hidden="true"></span><strong>日光橙</strong><code>#FFAA00</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#FF006E" aria-hidden="true"></span><strong>冲击粉</strong><code>#FF006E</code></li>
+      <li class="swatch-item"><span class="swatch" style="background:#CCFF00" aria-hidden="true"></span><strong>柠檬绿</strong><code>#CCFF00</code></li>
+    </ul>
+  </section>
+  <section id="type" class="section container" aria-labelledby="type-title">
+    <div class="section-head">
+      <h2 id="type-title">字体级阶</h2>
+      <p class="section-sub">展示层使用 Space Grotesk 的几何骨架，正文使用 Inter，标题一律 32px 起。</p>
+    </div>
+    <div class="type-scale">
+      <div class="type-row"><span class="type-meta">显示级 · Space Grotesk 700 · 64px</span><p class="t-display">大字冲击</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Space Grotesk 700 · 32px</span><p class="t-heading">块与块之间留足 48px</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Inter 400 · 18px</span><p class="t-body">高饱和色块负责情绪，深色底负责阅读，大字号让信息一眼命中。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Space Grotesk 700 · 14px</span><p class="t-label">Vibrant / 高饱和</p></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner container">
+    <div class="footer-top">
+      <p class="brand"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><circle cx="17" cy="7" r="4"/><rect x="13" y="13" width="8" height="8" rx="2"/><path d="M3 17h8"/></svg><span>高饱和分块</span></p>
+      <ul class="footer-links">
+        <li><a href="#features">色块体系</a></li>
+        <li><a href="#palette">撞色方案</a></li>
+        <li><a href="#type">字体规范</a></li>
+      </ul>
+    </div>
+    <div class="footer-legal">
+      <p>© 2026 高饱和分块演示页 · 仅作 UI 风格展示用途</p>
+      <p>由 UI/UX Pro Max 风格库 · 编号 06 生成</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

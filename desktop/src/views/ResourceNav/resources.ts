@@ -1,0 +1,266 @@
+export interface ResourceItem {
+  id: string;
+  name: string;
+  desc: string;
+  url: string;
+  category: string;
+  tags: string[];
+  /** 是否支持 iframe 内嵌打开；false 则直接调用外部浏览器 */
+  embeddable?: boolean;
+}
+
+export const RESOURCE_CATEGORIES = [
+  { key: "all", label: "全部" },
+  { key: "template", label: "HTML模板" },
+  { key: "icon", label: "图标库" },
+  { key: "component", label: "组件库" },
+  { key: "chart", label: "可视化图表" },
+  { key: "design", label: "设计灵感" },
+  { key: "tool", label: "前端工具" },
+  { key: "repo", label: "开源仓库" },
+];
+
+export const RESOURCES: ResourceItem[] = [
+  // HTML模板（含内部 UIUX84）
+  {
+    id: "ai-design-library",
+    name: "AI 设计库",
+    desc: "保存的 AI 设计方案，可预览、复制代码和提示词工程",
+    url: "internal://ai-design-library",
+    category: "template",
+    tags: ["AI", "设计", "保存", "可复用"],
+  },
+  {
+    id: "uiux84",
+    name: "UIUX84 模板库",
+    desc: "84 套风格模板，分类/搜索/预览/复制",
+    url: "internal://template-gallery",
+    category: "template",
+    tags: ["HTML", "模板", "84"],
+  },
+  {
+    id: "uiverse",
+    name: "UiVerse",
+    desc: "上万免费 UI 组件，一键复制 HTML/Tailwind 代码",
+    url: "https://uiverse.io/",
+    category: "template",
+    tags: ["免费", "一键复制", "Tailwind"],
+  },
+  {
+    id: "tailwind-components",
+    name: "Tailwind Components",
+    desc: "纯 Tailwind 免费页面区块、完整页面模板",
+    url: "https://tailwindcomponents.com/",
+    category: "template",
+    tags: ["Tailwind", "区块", "完整页面"],
+    embeddable: false,
+  },
+  {
+    id: "free-css",
+    name: "Free CSS",
+    desc: "数千套免费静态 HTML 官网、落地页模板",
+    url: "https://www.free-css.com/free-css-templates",
+    category: "template",
+    tags: ["HTML", "官网", "落地页"],
+    embeddable: false,
+  },
+  // 图标库
+  {
+    id: "lucide",
+    name: "Lucide Icons",
+    desc: "极简线性 SVG 图标库，Vue/React/原生全支持",
+    url: "https://lucide.dev/icons/",
+    category: "icon",
+    tags: ["SVG", "开源", "多框架"],
+  },
+  {
+    id: "iconfont",
+    name: "阿里 Iconfont",
+    desc: "国内最全矢量图标库，支持项目管理与字体生成",
+    url: "https://www.iconfont.cn/collections/index",
+    category: "icon",
+    tags: ["矢量", "国内", "免费"],
+    embeddable: false,
+  },
+  {
+    id: "heroicons",
+    name: "Heroicons",
+    desc: "Tailwind 官方图标，两套风格，企业风干净图标",
+    url: "https://heroicons.com/",
+    category: "icon",
+    tags: ["Tailwind", "SVG", "官方"],
+  },
+  {
+    id: "remixicon",
+    name: "Remix Icon",
+    desc: "中性简约线性/填充双风格，免费商用",
+    url: "https://remixicon.com/",
+    category: "icon",
+    tags: ["开源", "商用", "双风格"],
+  },
+  // 组件库
+  {
+    id: "element-plus",
+    name: "Element Plus",
+    desc: "Vue3 企业级中后台首选组件库",
+    url: "https://element-plus.org/zh-CN/component/button.html",
+    category: "component",
+    tags: ["Vue3", "企业级", "中后台"],
+  },
+  {
+    id: "ant-design",
+    name: "Ant Design",
+    desc: "国内最成熟企业级 React 设计系统",
+    url: "https://ant.design/components/overview-cn",
+    category: "component",
+    tags: ["React", "企业级", "阿里"],
+  },
+  {
+    id: "shadcn-ui",
+    name: "Shadcn UI",
+    desc: "Tailwind 爆款，无打包组件，直接复制代码高度可定制",
+    url: "https://ui.shadcn.com/docs/components/accordion",
+    category: "component",
+    tags: ["Tailwind", "无依赖", "可定制"],
+  },
+  {
+    id: "arco-design",
+    name: "Arco Design",
+    desc: "字节跳动出品，完整设计系统，配套 Figma 组件稿",
+    url: "https://arco.design/vue/component/button",
+    category: "component",
+    tags: ["字节", "设计系统", "Figma"],
+  },
+  {
+    id: "tdesign",
+    name: "TDesign",
+    desc: "腾讯统一多端设计规范，后台/小程序通用",
+    url: "https://tdesign.tencent.com/vue/components/button",
+    category: "component",
+    tags: ["腾讯", "多端", "统一规范"],
+  },
+  {
+    id: "naive-ui",
+    name: "Naive UI",
+    desc: "高性能 Vue3 组件，TS 友好，轻量化",
+    url: "https://www.naiveui.com/zh-CN/light/components/button",
+    category: "component",
+    tags: ["Vue3", "TS", "轻量"],
+  },
+  {
+    id: "mantine",
+    name: "Mantine",
+    desc: "120+ 组件，内置暗黑模式、表单、弹窗全套",
+    url: "https://mantine.dev/core/button/",
+    category: "component",
+    tags: ["React", "暗黑模式", "全套"],
+  },
+  // 可视化图表
+  {
+    id: "echarts",
+    name: "ECharts",
+    desc: "百度出品，折线/柱状/地图/大屏 3D 图表全覆盖",
+    url: "https://echarts.apache.org/examples/zh/index.html",
+    category: "chart",
+    tags: ["百度", "大屏", "3D"],
+    embeddable: false,
+  },
+  {
+    id: "antv",
+    name: "AntV 全家桶",
+    desc: "阿里数据可视化解决方案：G2 图表、G6 关系图、L7 地理空间",
+    url: "https://g2.antv.antgroup.com/examples",
+    category: "chart",
+    tags: ["阿里", "关系图", "地理"],
+    embeddable: false,
+  },
+  {
+    id: "chartjs",
+    name: "Chart.js",
+    desc: "轻量原生报表图表，体积小上手快",
+    url: "https://www.chartjs.org/docs/latest/samples/",
+    category: "chart",
+    tags: ["轻量", "原生", "简单"],
+  },
+  // 设计灵感
+  {
+    id: "pixso",
+    name: "Pixso 资源社区",
+    desc: "国内 Figma 替代，免费大厂 UI 套件与插画素材",
+    url: "https://pixso.cn/community",
+    category: "design",
+    tags: ["Figma", "UI套件", "国内"],
+  },
+  {
+    id: "untitled-ui",
+    name: "Untitled UI",
+    desc: "免费 Figma 全套 UI 套件，含暗黑模式与页面模板",
+    url: "https://untitledui.com/",
+    category: "design",
+    tags: ["Figma", "免费", "全套"],
+    embeddable: false,
+  },
+  {
+    id: "colorhunt",
+    name: "Color Hunt",
+    desc: "在线配色方案，直接复制色值",
+    url: "https://colorhunt.co/",
+    category: "design",
+    tags: ["配色", "灵感", "色值"],
+  },
+  // 前端工具
+  {
+    id: "omatsuri",
+    name: "Omatsuri",
+    desc: "全能前端工具箱：渐变生成、色值转换、SVG 优化",
+    url: "https://omatsuri.app/",
+    category: "tool",
+    tags: ["工具箱", "渐变", "SVG"],
+  },
+  {
+    id: "css-gradient",
+    name: "CSS Gradient",
+    desc: "可视化渐变 CSS 生成器",
+    url: "https://cssgradient.io/",
+    category: "tool",
+    tags: ["CSS", "渐变", "生成器"],
+  },
+  {
+    id: "tinypng",
+    name: "TinyPNG",
+    desc: "图片无损压缩工具",
+    url: "https://tinypng.com/",
+    category: "tool",
+    tags: ["压缩", "图片", "无损"],
+    embeddable: false,
+  },
+  // 开源仓库
+  {
+    id: "github-shadcn",
+    name: "shadcn/ui (GitHub)",
+    desc: "无打包组件库源码，高度可定制",
+    url: "https://github.com/shadcn/ui",
+    category: "repo",
+    tags: ["GitHub", "React", "组件"],
+    embeddable: false,
+  },
+  {
+    id: "github-antd",
+    name: "ant-design (GitHub)",
+    desc: "Ant Design 官方开源仓库",
+    url: "https://github.com/ant-design/ant-design",
+    category: "repo",
+    tags: ["GitHub", "React", "设计系统"],
+    embeddable: false,
+  },
+  {
+    id: "gitee-ruoyi",
+    name: "RuoYi-Vue (Gitee)",
+    desc: "国内最火开源后台管理系统",
+    url: "https://gitee.com/y_project/RuoYi-Vue",
+    category: "repo",
+    tags: ["Gitee", "Vue", "后台"],
+    embeddable: false,
+  },
+];
+

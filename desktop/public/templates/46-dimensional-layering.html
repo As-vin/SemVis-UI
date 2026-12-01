@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>46 维度分层 · 风格演示</title>
+<meta name="description" content="维度分层风格演示：四级海拔阴影、z-index 层叠卡片、背景模糊与悬浮元素构建清晰的空间层级。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F5F5; --surface:#FFFFFF; --layer-line:#E0E0E0; --ink:#17181C; --ink-soft:#4A4D57;
+  --accent:#2563EB; --accent-deep:#1D4ED8;
+  --elevation-1:0 1px 3px rgba(0,0,0,.1); --elevation-2:0 4px 6px rgba(0,0,0,.1);
+  --elevation-3:0 10px 20px rgba(0,0,0,.1); --elevation-4:0 20px 40px rgba(0,0,0,.15);
+  --blur-amount:8px; --radius:14px;
+  --font-display:'Space Grotesk',sans-serif; --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden;
+  background-image:radial-gradient(rgba(23,24,28,.06) 1px,transparent 1px);background-size:24px 24px}
+a{color:var(--accent-deep)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.container{max-width:1060px;margin:0 auto;padding:0 20px}
+section{padding:62px 0}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink)}
+h2{font-size:clamp(24px,3.5vw,31px);margin-bottom:8px;position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-6px;width:52px;height:5px;background:var(--accent);border-radius:3px;box-shadow:var(--elevation-2)}
+.sub{color:var(--ink-soft);margin:20px 0 28px;max-width:56ch}
+/* ── 导航（elevation-2 浮层） ── */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.8);backdrop-filter:blur(var(--blur-amount));box-shadow:var(--elevation-1)}
+.nav{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:13px 20px;max-width:1060px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#FFF;display:grid;place-items:center;box-shadow:var(--elevation-2)}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;font-size:15px;font-weight:500}
+.nav-links a{text-decoration:none;color:var(--ink-soft)}
+.nav-links a:hover{color:var(--accent-deep)}
+/* ── 按钮 ── */
+.btn{display:inline-block;font-family:var(--font-body);font-weight:600;font-size:15.5px;padding:12px 24px;border-radius:12px;
+  border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--accent);color:#FFF;box-shadow:0 6px 16px rgba(37,99,235,.35)}
+.btn-primary:hover{background:var(--accent-deep);transform:translateY(-2px);box-shadow:0 12px 26px rgba(37,99,235,.4)}
+.btn-primary:active{transform:translateY(0);box-shadow:0 3px 8px rgba(37,99,235,.35)}
+.btn-secondary{background:var(--surface);border-color:var(--layer-line);color:var(--ink);box-shadow:var(--elevation-1)}
+.btn-secondary:hover{box-shadow:var(--elevation-3);transform:translateY(-2px)}
+.btn-secondary:active{box-shadow:var(--elevation-1);transform:translateY(0)}
+.btn-ghost{color:var(--accent-deep);background:transparent}
+.btn-ghost:hover{background:rgba(37,99,235,.08)}
+.btn-ghost:active{background:rgba(37,99,235,.16)}
+.btn:disabled{background:#E5E5E5;color:#9A9DA6;box-shadow:none;cursor:not-allowed;transform:none}
+/* ── Hero：层叠卡片 ── */
+.hero{padding:76px 0 66px}
+.hero-grid{display:grid;gap:48px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1fr 1fr}}
+.eyebrow{display:inline-block;background:var(--surface);color:var(--accent-deep);font-weight:600;font-size:13.5px;letter-spacing:.06em;
+  padding:7px 14px;border-radius:999px;box-shadow:var(--elevation-1);margin-bottom:18px}
+.hero h1{font-size:clamp(32px,5.2vw,50px);line-height:1.18;margin-bottom:16px}
+.hero h1 .acc{color:var(--accent)}
+.hero p.lead{color:var(--ink-soft);max-width:48ch;margin-bottom:26px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.stack{position:relative;min-height:320px}
+.layer{position:absolute;border-radius:var(--radius);background:var(--surface);padding:16px 18px;font-size:13.5px;font-weight:600;color:var(--ink-soft)}
+.layer b{display:block;font-family:var(--font-display);font-size:15px;color:var(--ink);margin-bottom:4px}
+.layer-1{left:0;bottom:8%;width:58%;height:52%;z-index:1;box-shadow:var(--elevation-1);background:#EDEDED}
+.layer-2{left:14%;bottom:18%;width:58%;height:52%;z-index:2;box-shadow:var(--elevation-2)}
+.layer-3{left:28%;bottom:28%;width:58%;height:52%;z-index:3;box-shadow:var(--elevation-3)}
+.layer-4{left:40%;bottom:38%;width:56%;height:52%;z-index:4;box-shadow:var(--elevation-4);
+  background:rgba(255,255,255,.65);backdrop-filter:blur(var(--blur-amount));border:1px solid rgba(255,255,255,.8);animation:floaty 6s ease-in-out infinite alternate}
+.layer .tag{display:inline-block;background:var(--accent);color:#FFF;border-radius:6px;font-size:12px;padding:2px 8px;margin-bottom:8px}
+.layer-1 .tag,.layer-2 .tag{background:#6B7280}
+.layer-3 .tag{background:#3B82F6}
+@keyframes floaty{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
+/* ── 信息条 ── */
+.strip{padding:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{background:var(--surface);border-radius:999px;padding:9px 18px;font-size:14px;color:var(--ink-soft);box-shadow:var(--elevation-1)}
+.chip b{color:var(--accent-deep);margin-right:6px;font-weight:600}
+/* ── 特性卡片 ── */
+.cards{display:grid;gap:20px}
+@media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--elevation-2);transition:box-shadow .25s,transform .25s;position:relative}
+.card:hover{box-shadow:var(--elevation-4);transform:translateY(-6px)}
+.card .lvl{position:absolute;top:16px;right:16px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#FFF;background:var(--accent);border-radius:6px;padding:3px 8px;box-shadow:var(--elevation-1)}
+.card .icon{width:46px;height:46px;border-radius:12px;background:#EFF6FF;color:var(--accent-deep);display:grid;place-items:center;margin-bottom:14px;box-shadow:var(--elevation-1)}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{font-size:15px;color:var(--ink-soft)}
+/* ── 控件 ── */
+.panel{background:var(--surface);border-radius:var(--radius);box-shadow:var(--elevation-3);padding:28px 24px;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:500;font-size:15px}
+.switch input{position:absolute;opacity:0;width:50px;height:28px;cursor:pointer}
+.slider{width:50px;height:28px;border-radius:999px;background:#D5D5D5;position:relative;transition:background .2s;flex:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.15)}
+.slider::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#FFF;box-shadow:var(--elevation-2);transition:transform .2s}
+.switch input:checked+.slider{background:var(--accent)}
+.switch input:checked+.slider::after{transform:translateX(22px)}
+.switch input:focus-visible+.slider{outline:3px solid var(--accent);outline-offset:2px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:6px 13px;border-radius:999px;background:#EFF6FF;color:#1E40AF;box-shadow:var(--elevation-1)}
+.badge.top{background:var(--ink);color:#FFF}
+.badge .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+/* ── 表单 ── */
+form{display:grid;gap:16px}
+.field{display:grid;gap:7px}
+label{font-weight:600;font-size:14px;color:var(--ink)}
+input[type=text],input[type=email],textarea{background:var(--surface);border:1px solid #D2D2D2;border-radius:12px;color:var(--ink);
+  font-family:var(--font-body);font-size:16px;padding:12px 14px;width:100%;box-shadow:inset 0 1px 2px rgba(0,0,0,.05);transition:border-color .2s,box-shadow .2s}
+input::placeholder,textarea::placeholder{color:#9A9DA6}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.25),var(--elevation-1)}
+textarea{min-height:106px;resize:vertical}
+@media(min-width:760px){.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
+/* ── 配色板 ── */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.swatch{background:var(--surface);border-radius:12px;box-shadow:var(--elevation-2);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.swatch:hover{box-shadow:var(--elevation-4);transform:translateY(-4px)}
+.sw{height:80px}
+.swatch figcaption{padding:11px 13px;font-size:13.5px;color:var(--ink-soft)}
+.swatch figcaption b{display:block;color:var(--ink);font-weight:600}
+/* ── 字体级阶 ── */
+.type-row{border-top:1px solid var(--layer-line);padding:20px 0;display:grid;gap:6px}
+.type-meta{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--accent-deep);text-transform:uppercase}
+.t-display{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,5.5vw,50px);line-height:1.15}
+.t-h{font-family:var(--font-display);font-weight:700;font-size:25px}
+.t-body{font-size:16px;max-width:60ch}
+.t-label{font-size:13.5px;font-weight:600;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase}
+/* ── 页脚 ── */
+footer{background:var(--surface);box-shadow:0 -1px 3px rgba(0,0,0,.06);padding:36px 0;margin-top:18px}
+.foot{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.foot-links a{color:var(--ink-soft);text-decoration:none}
+.foot-links a:hover{color:var(--accent-deep)}
+.foot small{display:block;width:100%;color:#6B7280;font-size:13px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="#top" aria-label="维度分层首页">
+      <span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+      维度分层
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#features">层级</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </nav>
+    <a class="btn btn-primary" href="#form">开始堆叠</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Elevation System · 四级海拔</span>
+        <h1>给平面一个<br><span class="acc">Z 轴</span>的理由</h1>
+        <p class="lead">从 1px 的贴地阴影到 40px 的悬空投影，四级海拔让卡片、弹层与导航各就各位；顶层再加一片背景模糊，空间秩序一目了然。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#form">体验分层</a>
+          <a class="btn btn-secondary" href="#features">查看层级</a>
+        </div>
+      </div>
+      <div class="stack" role="img" aria-label="四张层叠卡片示意：阴影逐级加深，最上层为磨砂玻璃卡片">
+        <div class="layer layer-1"><span class="tag">z-1</span><b>基础层</b>贴地内容 · elevation-1</div>
+        <div class="layer layer-2"><span class="tag">z-2</span><b>卡片层</b>常规卡片 · elevation-2</div>
+        <div class="layer layer-3"><span class="tag">z-3</span><b>浮起层</b>悬停状态 · elevation-3</div>
+        <div class="layer layer-4"><span class="tag">z-4</span><b>顶层浮窗</b>模糊玻璃 · elevation-4</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>通用 UI</span>
+      <span class="chip"><b>年代</b>2020s 现代</span>
+      <span class="chip"><b>复杂度</b>中等</span>
+      <span class="chip"><b>最适合</b>仪表盘 · 弹层 · SaaS 产品展示</span>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="container">
+      <h2>核心视觉指纹</h2>
+      <p class="sub">层级不是装饰，而是信息优先级的物理表达。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="lvl">LV.2</span>
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></span>
+          <h3>四级海拔阴影</h3>
+          <p>sm / md / lg / xl 四档 box-shadow 构成海拔标尺，元素越重要，离纸面越远。</p>
+        </article>
+        <article class="card">
+          <span class="lvl">LV.3</span>
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="13" height="13" rx="3"/><rect x="8" y="8" width="13" height="13" rx="3"/></svg></span>
+          <h3>刻意的重叠</h3>
+          <p>z-index 1–4 分区管理，卡片彼此压叠出前后关系，视线自然聚焦顶层。</p>
+        </article>
+        <article class="card">
+          <span class="lvl">LV.4</span>
+          <span class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M5 15c2-2 4-3 7-3s5 1 7 3"/><path d="M7 8h.01M12 6h.01M17 8h.01"/></svg></span>
+          <h3>背景模糊玻璃</h3>
+          <p>顶层浮窗以 backdrop-filter: blur(8px) 与半透明底色悬浮，既分层又不遮断上下文。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="controls">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sub">悬停即升空：交互状态就是海拔的变化。</p>
+      <div class="panel">
+        <div class="row">
+          <button class="btn btn-primary" type="button">主操作</button>
+          <button class="btn btn-secondary" type="button">次操作</button>
+          <button class="btn btn-ghost" type="button">幽灵操作</button>
+          <button class="btn" type="button" disabled>已停用</button>
+        </div>
+        <div class="row">
+          <label class="switch" for="sw-depth">
+            <input type="checkbox" id="sw-depth" role="switch" checked>
+            <span class="slider" aria-hidden="true"></span>
+            启用视差深度
+          </label>
+          <span class="badge"><span class="dot" aria-hidden="true"></span>elevation-2</span>
+          <span class="badge top"><span class="dot" aria-hidden="true"></span>置顶浮层</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="form">
+    <div class="container">
+      <h2>预约产品演示</h2>
+      <p class="sub">告诉我们你的场景，看看分层系统如何整理你的界面。</p>
+      <form class="panel" action="#" method="post">
+        <div class="form-grid">
+          <div class="field">
+            <label for="f-name">姓名</label>
+            <input type="text" id="f-name" name="name" placeholder="如：宋层云" autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="f-mail">工作邮箱</label>
+            <input type="email" id="f-mail" name="email" placeholder="you@saas.com" autocomplete="email">
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-scene">你的界面场景</label>
+          <textarea id="f-scene" name="scene" placeholder="例如：数据看板上有太多同权重的卡片，用户抓不住重点……"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">提交预约</button>
+          <button class="btn btn-ghost" type="reset">清空</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <div class="swatches">
+        <figure class="swatch"><div class="sw" style="background:#FFFFFF;border-bottom:1px solid #E0E0E0"></div><figcaption><b>表面白</b>#FFFFFF</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#F5F5F5;border-bottom:1px solid #E0E0E0"></div><figcaption><b>底板灰</b>#F5F5F5</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#E0E0E0"></div><figcaption><b>分界灰</b>#E0E0E0</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#2563EB"></div><figcaption><b>海拔蓝</b>#2563EB</figcaption></figure>
+        <figure class="swatch"><div class="sw" style="background:#17181C"></div><figcaption><b>顶层墨</b>#17181C</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <div class="type-row"><span class="type-meta">显示级 · Space Grotesk 700 · clamp(34–50px)</span><p class="t-display">层级即秩序</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Space Grotesk 700 · 25px</span><p class="t-h">四级海拔，一目了然</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">当每一张卡片都知道自己该待在哪一层，用户的视线就不再需要漫游：阴影的深浅替界面回答了「先看什么」这个问题。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Inter 600 · 13.5px</span><p class="t-label">Elevation / Level 4</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <span class="mark" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+      维度分层
+    </a>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">层级</a><a href="#palette">配色</a><a href="#type">字体</a><a href="#top">返回顶部</a>
+    </nav>
+    <small>© 2026 海拔设计所 · 各就各层 —— 由 UI/UX Pro Max 风格库 · 编号 46 生成</small>
+  </div>
+</footer>
+</body>
+</html>

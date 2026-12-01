@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60 触感数字/可形变 UI · 风格演示</title>
+<meta name="description" content="触感数字/可形变 UI 风格演示：果冻挤压、弹簧回弹、铬金属与黏土材质的可按压界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chrome:#C0C0C0; --jelly-pink:#FF9ECD; --soft-blue:#87CEEB; --clay:#FFD9C7;
+  --violet:#6D28D9; --violet-deep:#4C1D95; --ink:#2A2140; --ink-soft:#5B5175;
+  --bg1:#EAF4FB; --bg2:#FDEFF7;
+  --press-scale:.95; --bounce-duration:400ms; --spring:cubic-bezier(.34,1.56,.64,1);
+  --material-glossy:linear-gradient(135deg,rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 60%);
+  --depth-shadow:0 10px 30px rgba(42,33,64,.2); --radius:26px;
+  --font-display:"Baloo 2","Nunito",sans-serif; --font-body:"Nunito",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:linear-gradient(160deg,var(--bg1),var(--bg2) 70%);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--font-display);line-height:1.22;color:var(--ink)}
+h2{font-size:1.65rem;margin-bottom:.5rem}
+.sec{padding:3rem 0}
+.sec-sub{color:var(--ink-soft);max-width:48ch;margin-bottom:1.8rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes squish{0%,100%{transform:scale(1,1)}30%{transform:scale(1.05,.93)}60%{transform:scale(.97,1.04)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+/* 顶部导航 */
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.72);backdrop-filter:blur(10px);border-bottom:1px solid rgba(109,40,217,.12)}
+.nav{max-width:1100px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:800;font-size:1.12rem;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--violet)}
+.nav ul{display:flex;gap:.3rem;list-style:none;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a.link{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:600;padding:.35rem .7rem;border-radius:999px;display:inline-block;transition:transform var(--bounce-duration) var(--spring),background .2s,color .2s}
+.nav a.link:hover{color:var(--violet-deep);background:rgba(109,40,217,.1);transform:scale(1.08)}
+.nav a.link:active{transform:scale(.92)}
+/* 按钮：三种材质，按压挤压 + 弹簧回弹 */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:none;border-radius:999px;padding:.85rem 1.8rem;font-family:var(--font-display);font-weight:700;font-size:1.02rem;cursor:pointer;text-decoration:none;box-shadow:var(--depth-shadow);transition:transform var(--bounce-duration) var(--spring),box-shadow var(--bounce-duration) var(--spring),filter .2s}
+.btn::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--material-glossy);pointer-events:none}
+.btn:hover{transform:scale(1.06) translateY(-2px)}
+.btn:active{transform:scale(var(--press-scale),.88);box-shadow:0 4px 12px rgba(42,33,64,.18),inset 0 4px 10px rgba(42,33,64,.28);filter:brightness(.96)}
+.btn-primary{background:linear-gradient(160deg,#8B5CF6,var(--violet) 60%);color:#fff}
+.btn-jelly{background:linear-gradient(160deg,#FFC1E0,var(--jelly-pink) 55%,#F172B4);color:#4A1030}
+.btn-chrome{background:linear-gradient(160deg,#F8F9FB,#C6CAD2 38%,#EEF0F4 52%,#ADB2BD 70%,#E7E9EF);color:#23262D}
+.btn-ghost{background:rgba(255,255,255,.5);border:2px solid var(--violet);color:var(--violet-deep);box-shadow:none}
+.btn-ghost:hover{background:rgba(255,255,255,.9)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none;filter:grayscale(.4)}
+.btn-sm{padding:.5rem 1.2rem;font-size:.92rem}
+/* Hero */
+.hero{display:grid;gap:2.4rem;align-items:center;padding:3.4rem 0 2.2rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;letter-spacing:.1em;color:var(--violet-deep);background:rgba(255,255,255,.7);border-radius:999px;padding:.35rem 1rem;box-shadow:0 4px 14px rgba(42,33,64,.12)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.6rem);margin:.9rem 0 .8rem}
+.hero h1 em{font-style:normal;color:var(--violet)}
+.hero p{color:var(--ink-soft);max-width:44ch;margin-bottom:1.6rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.stage{position:relative;min-height:300px;display:grid;place-items:center}
+.jelly-ball{width:min(230px,58vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,0) 42%),radial-gradient(circle at 55% 60%,#FFB7DB,var(--jelly-pink) 55%,#E8639F);box-shadow:var(--depth-shadow),inset 0 -14px 26px rgba(180,40,110,.35);animation:squish 3.2s var(--spring) infinite;transform-origin:50% 100%}
+.chrome-pill{position:absolute;left:6%;top:8%;width:110px;height:52px;border-radius:999px;background:linear-gradient(160deg,#F8F9FB,#C0C4CC 40%,#EDEFF3 55%,#A9AEB9 72%,#E4E7ED);box-shadow:var(--depth-shadow);animation:floaty 5s ease-in-out infinite}
+.clay-cube{position:absolute;right:5%;bottom:6%;width:84px;height:84px;border-radius:30px;background:linear-gradient(150deg,#FFE7DB,var(--clay));box-shadow:0 12px 26px rgba(198,107,90,.35),inset -6px -8px 14px rgba(198,107,90,.35),inset 6px 8px 12px rgba(255,255,255,.8);animation:floaty 4.2s ease-in-out infinite reverse}
+/* 信息条 */
+.chips{display:flex;flex-wrap:wrap;gap:.7rem}
+.chip{background:rgba(255,255,255,.75);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;box-shadow:0 4px 12px rgba(42,33,64,.1);transition:transform var(--bounce-duration) var(--spring)}
+.chip:hover{transform:scale(1.06)}
+.chip b{color:var(--violet-deep);font-weight:700;margin-right:.35rem}
+/* 特性卡片：果冻 / 铬 / 黏土三材质 */
+.cards{display:grid;gap:1.3rem}
+.card{position:relative;overflow:hidden;border-radius:var(--radius);padding:1.7rem 1.5rem;box-shadow:var(--depth-shadow);transition:transform var(--bounce-duration) var(--spring),box-shadow var(--bounce-duration) var(--spring);cursor:pointer}
+.card::before{content:"";position:absolute;inset:0;background:var(--material-glossy);pointer-events:none}
+.card:hover{transform:scale(1.03) translateY(-4px)}
+.card:active{transform:scale(.96,.92);box-shadow:0 4px 12px rgba(42,33,64,.16),inset 0 4px 12px rgba(42,33,64,.22)}
+.card-jelly{background:linear-gradient(165deg,#FFD3E8,#FFB0D6)}
+.card-chrome{background:linear-gradient(165deg,#F5F6F8,#CDD1D8 45%,#EDEFF2 60%,#BFC4CD)}
+.card-clay{background:linear-gradient(165deg,#FFEBE0,var(--clay));box-shadow:0 12px 28px rgba(198,107,90,.28),inset -6px -8px 16px rgba(198,107,90,.28),inset 6px 8px 14px rgba(255,255,255,.85)}
+.card .ico{width:54px;height:54px;display:grid;place-items:center;border-radius:18px;background:rgba(255,255,255,.65);color:var(--violet-deep);box-shadow:0 6px 14px rgba(42,33,64,.15);margin-bottom:1rem}
+.card h3{font-size:1.18rem;margin-bottom:.45rem}
+.card p{color:#4A3F63;font-size:.95rem;position:relative}
+.card small{display:inline-block;margin-top:.7rem;font-weight:700;color:var(--violet-deep);font-size:.8rem;letter-spacing:.08em}
+/* 控件演示 */
+.demo{background:rgba(255,255,255,.65);border-radius:32px;box-shadow:var(--depth-shadow);padding:1.8rem 1.5rem;display:grid;gap:1.5rem}
+.demo-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.demo-label{width:100%;font-size:.85rem;font-weight:700;color:var(--ink-soft);letter-spacing:.06em}
+.switch{appearance:none;-webkit-appearance:none;width:62px;height:34px;border-radius:999px;background:#D8D2E8;position:relative;cursor:pointer;box-shadow:inset 0 3px 8px rgba(42,33,64,.25);transition:background .3s}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff 0 18%,#F2EFF9 60%,#D9D4E8);box-shadow:0 4px 10px rgba(42,33,64,.3);transition:transform var(--bounce-duration) var(--spring)}
+.switch:checked{background:linear-gradient(160deg,#8B5CF6,var(--violet))}
+.switch:checked::after{transform:translateX(26px)}
+.switch:active::after{transform:scale(1.15,.85)}
+.switch:checked:active::after{transform:translateX(26px) scale(1.15,.85)}
+.switch-line{display:inline-flex;align-items:center;gap:.7rem}
+.switch-line label{cursor:pointer;font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:800;font-family:var(--font-display);color:#4A1030;background:linear-gradient(160deg,#FFC7E2,var(--jelly-pink));border-radius:999px;padding:.35rem .95rem;box-shadow:0 6px 14px rgba(232,99,159,.4)}
+/* 表单 */
+form{background:rgba(255,255,255,.72);border-radius:32px;box-shadow:var(--depth-shadow);padding:1.9rem 1.5rem;display:grid;gap:1.2rem}
+.field{display:grid;gap:.45rem}
+label{font-weight:700;font-size:.95rem}
+input[type="text"],input[type="email"],textarea{font:inherit;color:var(--ink);background:#fff;border:2px solid #DCD3EE;border-radius:18px;padding:.78rem 1rem;width:100%;box-shadow:inset 0 2px 6px rgba(42,33,64,.08);transition:transform var(--bounce-duration) var(--spring),border-color .2s}
+input::placeholder,textarea::placeholder{color:#8F86A8}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-color:var(--violet);transform:scale(1.01)}
+textarea{min-height:110px;resize:vertical}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1.1rem}
+.sw{background:rgba(255,255,255,.75);border-radius:22px;overflow:hidden;box-shadow:0 8px 20px rgba(42,33,64,.14);transition:transform var(--bounce-duration) var(--spring)}
+.sw:hover{transform:scale(1.05)}
+.sw i{display:block;height:84px}
+.sw figcaption{padding:.55rem .9rem;font-size:.85rem;color:var(--ink-soft)}
+.sw code{display:block;color:var(--ink);font-weight:700}
+/* 字体级阶 */
+.type-list{display:grid;gap:1.2rem}
+.type-item{background:rgba(255,255,255,.55);border-radius:22px;padding:1.1rem 1.3rem;box-shadow:0 6px 16px rgba(42,33,64,.1)}
+.type-meta{font-size:.8rem;font-weight:700;color:var(--ink-soft);letter-spacing:.08em;display:block;margin-bottom:.3rem}
+.t-display{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,5vw,3rem);color:var(--violet)}
+.t-title{font-family:var(--font-display);font-weight:700;font-size:1.75rem}
+.t-body{font-size:1rem}
+.t-label{font-size:.82rem;font-weight:800;letter-spacing:.14em;color:var(--violet-deep);text-transform:uppercase}
+/* 页脚 */
+footer{margin-top:2.4rem;background:rgba(255,255,255,.6);border-top:1px solid rgba(109,40,217,.14)}
+.foot{max-width:1100px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1rem}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot a{color:var(--ink-soft);text-decoration:none;font-weight:600}
+.foot a:hover{color:var(--violet-deep)}
+.foot small{color:var(--ink-soft);display:block}
+@media (min-width:760px){
+  .hero{grid-template-columns:1.05fr .95fr;padding-top:4.4rem}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .demo{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr auto;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c4.5 0 8 3 8 7.2 0 4.6-3.8 7-8 7-1 0-2-.15-2.9-.45L5 19.5l1-3.4c-1.3-1.3-2-3-2-5C4 6.5 7.5 3.5 12 3.5Z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+      果冻实验室
+    </a>
+    <ul>
+      <li><a class="link" href="#features">材质</a></li>
+      <li><a class="link" href="#controls">控件</a></li>
+      <li><a class="link" href="#palette">配色</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#form">捏一下</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">TACTILE · 2025+ 触感时代</span>
+      <h1 id="hero-title">按下去会<em>回弹</em>的界面</h1>
+      <p>每个组件都有物理属性：果冻会挤压 (scale 0.95)，铬金属反射高光，黏土留下指印。按压 → 形变 → 弹簧回弹，一气呵成 400ms。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#form">试试弹性</a>
+        <a class="btn btn-chrome" href="#features">看看材质</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="chrome-pill"></div>
+      <div class="jelly-ball"></div>
+      <div class="clay-cube"></div>
+    </div>
+  </section>
+  <section class="sec wrap" aria-label="风格信息">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="chips">
+      <span class="chip"><b>类别</b>通用 General</span>
+      <span class="chip"><b>年代</b>2025+ 触感时代</span>
+      <span class="chip"><b>复杂度</b>中</span>
+      <span class="chip"><b>最适合</b>移动应用 · 娱乐游戏 · 消费产品 · 互动演示</span>
+    </div>
+  </section>
+  <section id="features" class="sec wrap">
+    <h2>三种可形变材质</h2>
+    <p class="sec-sub">点按下方卡片，感受不同材质的按压响应与回弹曲线 cubic-bezier(0.34, 1.56, 0.64, 1)。</p>
+    <div class="cards">
+      <article class="card card-jelly" tabindex="0">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3.5c3 3.6 6 6.6 6 10a6 6 0 0 1-12 0c0-3.4 3-6.4 6-10Z"/><path d="M9.5 13.5a2.6 2.6 0 0 0 2.5 2.5"/></svg></span>
+        <h3>果冻 Jelly</h3>
+        <p>半透明弹性体，按压时横向鼓起、纵向压扁，松手后过冲回弹两次才归位。</p>
+        <small>弹性 ★★★★★</small>
+      </article>
+      <article class="card card-chrome" tabindex="0">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6.5 9.5c2-2.5 6-3 8.5-1.5"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+        <h3>铬金属 Chrome</h3>
+        <p>液态金属渐变模拟环境反射，高光随悬停位移，硬质但仍保留轻微弹性。</p>
+        <small>光泽 ★★★★★</small>
+      </article>
+      <article class="card card-clay" tabindex="0">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16.5c0-2 1.5-3.5 3.5-3.5h7c2 0 3.5 1.5 3.5 3.5S17.5 20 15.5 20h-7C6.5 20 5 18.5 5 16.5Z"/><path d="M8 13c-.5-4 1.5-8.5 4-9 2.5.5 4.5 5 4 9"/></svg></span>
+        <h3>黏土 Clay</h3>
+        <p>厚实哑光体，内外双阴影塑造揉捏感，按压后缓慢恢复，像真实橡皮泥。</p>
+        <small>触感 ★★★★★</small>
+      </article>
+    </div>
+  </section>
+  <section id="controls" class="sec wrap">
+    <h2>按钮与控件</h2>
+    <p class="sec-sub">hover 放大 1.06 悬浮，active 挤压变扁并出现内凹阴影，disabled 失去弹性。</p>
+    <div class="demo">
+      <div class="demo-row">
+        <span class="demo-label">按钮状态</span>
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-jelly" type="button">果冻按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn btn-chrome" type="button" disabled>禁用态</button>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">开关与徽标（按住开关看旋钮被压扁）</span>
+        <span class="switch-line">
+          <input class="switch" type="checkbox" id="haptic" checked>
+          <label for="haptic">模拟触觉反馈</label>
+        </span>
+        <span class="badge">Q 弹认证</span>
+      </div>
+    </div>
+  </section>
+  <section id="form" class="sec wrap">
+    <h2>预约触感体验</h2>
+    <p class="sec-sub">输入框聚焦时会轻轻鼓起 1%，这是它在回应你。</p>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">体验者昵称</label>
+        <input type="text" id="name" name="name" placeholder="例如：捏捏" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">联系邮箱</label>
+        <input type="email" id="email" name="email" placeholder="you@squishy.app" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="wish">想捏的组件</label>
+        <textarea id="wish" name="wish" placeholder="按钮？开关？还是整个导航栏……"></textarea>
+      </div>
+      <div><button class="btn btn-primary" type="submit">提交预约</button></div>
+    </form>
+  </section>
+  <section id="palette" class="sec wrap">
+    <h2>配色板</h2>
+    <p class="sec-sub">金属灰阶 + 果冻粉蓝 + 黏土暖橘，一套能捏的调色盘。</p>
+    <div class="swatches">
+      <figure class="sw"><i style="background:linear-gradient(160deg,#F2F3F5,#C0C0C0)"></i><figcaption>铬银<code>#C0C0C0</code></figcaption></figure>
+      <figure class="sw"><i style="background:#FF9ECD"></i><figcaption>果冻粉<code>#FF9ECD</code></figcaption></figure>
+      <figure class="sw"><i style="background:#87CEEB"></i><figcaption>软糖蓝<code>#87CEEB</code></figcaption></figure>
+      <figure class="sw"><i style="background:#FFD9C7"></i><figcaption>黏土橘<code>#FFD9C7</code></figcaption></figure>
+      <figure class="sw"><i style="background:#6D28D9"></i><figcaption>弹簧紫<code>#6D28D9</code></figcaption></figure>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <h2>字体级阶</h2>
+    <div class="type-list">
+      <div class="type-item"><span class="type-meta">显示级 · Baloo 2 800 · 48px</span><p class="t-display">软软的标题</p></div>
+      <div class="type-item"><span class="type-meta">标题 · Baloo 2 700 · 28px</span><p class="t-title">圆润饱满有弹性</p></div>
+      <div class="type-item"><span class="type-meta">正文 · Nunito 400 · 16px</span><p class="t-body">可形变界面把物理世界的材质记忆带回屏幕：挤压、回弹、光泽与指印，让每次点击都有确定的手感。</p></div>
+      <div class="type-item"><span class="type-meta">标签 · Nunito 800 · 13px</span><p class="t-label">SQUISHY · NO.60</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <p style="font-family:var(--font-display);font-weight:800">果冻实验室</p>
+      <small>本站按钮均经 10,000 次按压疲劳测试。</small>
+    </div>
+    <div class="foot-links">
+      <a href="#features">材质</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#top">回到顶部</a>
+    </div>
+    <small>© 2026 Tactile Lab · 弹性十足</small>
+    <small>由 UI/UX Pro Max 风格库 · 编号 60 生成</small>
+  </div>
+</footer>
+</body>
+</html>

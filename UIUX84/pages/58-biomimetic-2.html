@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>58 仿生/有机 2.0 · 风格演示</title>
+<meta name="description" content="仿生/有机 2.0 风格演示：细胞流体形态、呼吸缩放动画、生物荧光配色与流动渐变的生成式界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cellular-pink:#FF9999; --chlorophyll:#00FF41; --bioluminescent:#00FFFF;
+  --deep-ocean:#001E3C; --abyss:#001228; --coral:#FF7F50;
+  --ink:#E9F7F0; --ink-dim:#AFCCC3; --btn-ink:#00250F;
+  --breathing-duration:4s; --morph-ease:cubic-bezier(.4,0,.2,1); --organic-blur:20px;
+  --radius-cell:38% 62% 55% 45%/48% 40% 60% 52%;
+  --font-display:"Quicksand","Inter",sans-serif; --font-body:"Inter",system-ui,-apple-system,"Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--deep-ocean);color:var(--ink);font-size:16px;line-height:1.65;overflow-x:hidden}
+:focus-visible{outline:3px solid var(--bioluminescent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+h1,h2,h3{font-family:var(--font-display);line-height:1.25}
+h2{font-size:1.6rem;margin-bottom:.5rem;color:var(--ink)}
+.sec{padding:3rem 0}
+.sec-sub{color:var(--ink-dim);max-width:46ch;margin-bottom:1.8rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* 流动生物荧光背景 */
+.bio-bg{position:fixed;inset:-12%;z-index:-1;pointer-events:none;filter:blur(var(--organic-blur))}
+.bio-bg span{position:absolute;border-radius:var(--radius-cell);animation:drift 14s var(--morph-ease) infinite alternate,morph 11s var(--morph-ease) infinite alternate}
+.bio-bg .b1{width:46vmax;height:40vmax;left:-14vmax;top:-10vmax;background:radial-gradient(circle at 35% 35%,rgba(0,255,255,.30),transparent 66%)}
+.bio-bg .b2{width:40vmax;height:36vmax;right:-12vmax;bottom:-8vmax;background:radial-gradient(circle at 60% 60%,rgba(255,153,153,.24),transparent 65%);animation-delay:-4s}
+.bio-bg .b3{width:26vmax;height:24vmax;left:38%;top:44%;background:radial-gradient(circle,rgba(0,255,65,.16),transparent 70%);animation-delay:-8s}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+@keyframes morph{to{border-radius:60% 40% 45% 55%/42% 58% 46% 54%}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+/* 顶部导航 */
+header{position:sticky;top:0;z-index:10;background:rgba(0,18,40,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(0,255,255,.18)}
+.nav{max-width:1100px;margin:0 auto;padding:.75rem 1.25rem;display:flex;align-items:center;gap:.9rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--chlorophyll);animation:breathe var(--breathing-duration) ease-in-out infinite}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin-left:auto;flex-wrap:wrap;align-items:center}
+.nav a.link{color:var(--ink-dim);text-decoration:none;font-size:.94rem;padding:.3rem .65rem;border-radius:999px}
+.nav a.link:hover{color:var(--bioluminescent);background:rgba(0,255,255,.08)}
+/* 按钮体系 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-family:var(--font-display);font-weight:700;font-size:1rem;padding:.78rem 1.6rem;border:1px solid transparent;cursor:pointer;text-decoration:none;border-radius:48% 52% 46% 54%/56% 44% 58% 42%;transition:transform .45s var(--morph-ease),box-shadow .45s var(--morph-ease),border-radius .45s var(--morph-ease),background-color .3s}
+.btn-primary{background:linear-gradient(135deg,var(--chlorophyll),#7CFFB0);color:var(--btn-ink);box-shadow:0 0 24px rgba(0,255,65,.32)}
+.btn-primary:hover{transform:scale(1.05);border-radius:52% 48% 58% 42%/44% 56% 42% 58%;box-shadow:0 0 40px rgba(0,255,65,.55)}
+.btn-secondary{background:rgba(0,255,255,.10);color:var(--bioluminescent);border-color:rgba(0,255,255,.5)}
+.btn-secondary:hover{background:rgba(0,255,255,.2);transform:scale(1.04)}
+.btn-ghost{background:transparent;color:var(--cellular-pink);border-color:rgba(255,153,153,.55)}
+.btn-ghost:hover{background:rgba(255,153,153,.12);transform:scale(1.04)}
+.btn:active{transform:scale(.96)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;transform:none}
+.btn-sm{padding:.5rem 1.1rem;font-size:.9rem}
+/* Hero */
+.hero{display:grid;gap:2.4rem;align-items:center;padding:3.6rem 0 2.4rem}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;letter-spacing:.12em;color:var(--bioluminescent);border:1px solid rgba(0,255,255,.4);border-radius:999px;padding:.3rem .9rem;background:rgba(0,255,255,.06)}
+.hero h1{font-size:clamp(2.1rem,6vw,3.5rem);margin:.9rem 0 .8rem;background:linear-gradient(100deg,var(--bioluminescent),var(--chlorophyll) 45%,var(--cellular-pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--ink-dim);max-width:44ch;margin-bottom:1.6rem}
+.hero-cta{display:flex;gap:.9rem;flex-wrap:wrap}
+.cell-stage{display:grid;place-items:center;padding:1rem 0}
+.cell{width:min(300px,74vw);aspect-ratio:1;border-radius:var(--radius-cell);background:radial-gradient(circle at 30% 28%,rgba(0,255,255,.35),rgba(0,30,60,.15) 62%),linear-gradient(135deg,rgba(255,153,153,.22),rgba(0,255,65,.16));border:1px solid rgba(0,255,255,.4);box-shadow:0 0 60px rgba(0,255,255,.22),inset 0 0 42px rgba(0,255,255,.14);display:grid;place-items:center;animation:morph 9s var(--morph-ease) infinite alternate,breathe var(--breathing-duration) ease-in-out infinite}
+.nucleus{width:38%;aspect-ratio:1;border-radius:55% 45% 60% 40%/45% 55% 42% 58%;background:radial-gradient(circle at 35% 30%,var(--cellular-pink),#C85E5E);box-shadow:0 0 30px rgba(255,153,153,.55);animation:morph 7s var(--morph-ease) infinite alternate-reverse}
+/* 信息条 */
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{border:1px solid rgba(0,255,255,.32);border-radius:999px;padding:.4rem .95rem;font-size:.88rem;color:var(--ink);background:rgba(0,255,255,.06)}
+.chip b{color:var(--bioluminescent);font-weight:600;margin-right:.35rem}
+/* 特性卡片 */
+.cards{display:grid;gap:1.2rem}
+.card{position:relative;padding:1.6rem 1.5rem;border:1px solid rgba(0,255,255,.24);border-radius:30px 46px 34px 50px/44px 30px 50px 36px;background:linear-gradient(160deg,rgba(0,255,255,.08),rgba(255,153,153,.05) 70%);backdrop-filter:blur(6px);transition:transform .5s var(--morph-ease),box-shadow .5s var(--morph-ease)}
+.card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 14px 44px rgba(0,255,255,.18)}
+.card .ico{width:52px;height:52px;display:grid;place-items:center;border-radius:46% 54% 50% 50%/54% 46% 52% 48%;background:rgba(0,255,65,.12);border:1px solid rgba(0,255,65,.4);color:var(--chlorophyll);margin-bottom:1rem;animation:breathe var(--breathing-duration) ease-in-out infinite}
+.card h3{font-size:1.15rem;margin-bottom:.45rem}
+.card p{color:var(--ink-dim);font-size:.95rem}
+/* 控件演示 */
+.demo{display:grid;gap:1.5rem;border:1px solid rgba(0,255,255,.2);border-radius:34px 48px 38px 52px/48px 34px 52px 40px;padding:1.8rem 1.5rem;background:rgba(0,18,40,.45)}
+.demo-row{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center}
+.demo-label{font-size:.85rem;color:var(--ink-dim);letter-spacing:.08em;width:100%}
+.switch{appearance:none;-webkit-appearance:none;width:58px;height:32px;border-radius:999px;background:rgba(175,204,195,.25);border:1px solid rgba(0,255,255,.35);position:relative;cursor:pointer;transition:background .35s var(--morph-ease)}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:24px;height:24px;border-radius:52% 48% 55% 45%/48% 52% 45% 55%;background:var(--ink-dim);transition:transform .4s var(--morph-ease),background .35s}
+.switch:checked{background:rgba(0,255,65,.3)}
+.switch:checked::after{transform:translateX(25px);background:var(--chlorophyll);box-shadow:0 0 14px rgba(0,255,65,.7)}
+.switch-line{display:inline-flex;align-items:center;gap:.7rem}
+.switch-line label{cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:var(--coral);border:1px solid rgba(255,127,80,.55);background:rgba(255,127,80,.12);border-radius:999px;padding:.3rem .8rem}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--coral);animation:breathe 2.4s ease-in-out infinite}
+/* 表单 */
+form{display:grid;gap:1.1rem;border:1px solid rgba(0,255,255,.22);border-radius:36px 50px 40px 54px/50px 36px 54px 42px;padding:1.8rem 1.5rem;background:linear-gradient(150deg,rgba(0,255,255,.06),rgba(0,18,40,.5))}
+.field{display:grid;gap:.45rem}
+label{font-size:.92rem;font-weight:600;color:var(--ink)}
+input[type="text"],input[type="email"],textarea{font:inherit;color:var(--ink);background:rgba(0,30,60,.55);border:1px solid rgba(0,255,255,.3);border-radius:18px 26px 20px 28px;padding:.75rem 1rem;width:100%}
+input::placeholder,textarea::placeholder{color:#7FA098}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--chlorophyll);outline-offset:2px;border-color:var(--chlorophyll)}
+textarea{min-height:110px;resize:vertical}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+.sw{border:1px solid rgba(255,255,255,.16);border-radius:24px 36px 28px 40px;overflow:hidden;background:rgba(0,18,40,.4)}
+.sw i{display:block;height:84px}
+.sw figcaption{padding:.6rem .9rem;font-size:.85rem;color:var(--ink-dim)}
+.sw code{display:block;color:var(--ink);font-size:.85rem}
+/* 字体级阶 */
+.type-list{display:grid;gap:1.2rem}
+.type-item{border-bottom:1px dashed rgba(0,255,255,.25);padding-bottom:1.1rem}
+.type-meta{font-size:.8rem;color:var(--ink-dim);letter-spacing:.08em;display:block;margin-bottom:.3rem}
+.t-display{font-family:var(--font-display);font-weight:700;font-size:clamp(2rem,5vw,3rem);color:var(--bioluminescent)}
+.t-title{font-family:var(--font-display);font-weight:600;font-size:1.75rem}
+.t-body{font-size:1rem;color:var(--ink)}
+.t-label{font-size:.82rem;letter-spacing:.14em;color:var(--chlorophyll);text-transform:uppercase}
+/* 页脚 */
+footer{border-top:1px solid rgba(0,255,255,.18);margin-top:2rem;background:rgba(0,12,26,.6)}
+.foot{max-width:1100px;margin:0 auto;padding:2rem 1.25rem;display:grid;gap:1rem}
+.foot-links{display:flex;gap:1.2rem;flex-wrap:wrap}
+.foot a{color:var(--ink-dim);text-decoration:none}
+.foot a:hover{color:var(--bioluminescent)}
+.foot small{color:#7E9A91;display:block}
+@media (min-width:760px){
+  .hero{grid-template-columns:1.1fr .9fr;padding-top:4.5rem}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .demo{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr auto;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bio-bg" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span></div>
+<header>
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3c4.8 0 8 3.4 8 8.4 0 5.4-3.6 9.6-8.4 9.6C7 21 4 17.8 4 13.4 4 7.8 7.6 3 12 3Z"/><circle cx="11" cy="12" r="3.2"/><circle cx="16.5" cy="8.5" r="1"/><circle cx="8" cy="17" r="1"/></svg>
+      仿生·有机 2.0
+    </a>
+    <ul>
+      <li><a class="link" href="#features">特性</a></li>
+      <li><a class="link" href="#controls">控件</a></li>
+      <li><a class="link" href="#palette">配色</a></li>
+      <li><a class="btn btn-primary btn-sm" href="#form">开始培育</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div>
+      <span class="eyebrow">BIOMIMETIC · 生成式 2024+</span>
+      <h1 id="hero-title">让界面像细胞一样呼吸生长</h1>
+      <p>以自然算法为骨架：细胞与流体形状、4 秒一次的呼吸缩放、生物荧光的光合配色，让每一次交互都像有机体的律动。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#form">进入共生实验</a>
+        <a class="btn btn-secondary" href="#features">观察形态</a>
+      </div>
+    </div>
+    <div class="cell-stage" aria-hidden="true">
+      <div class="cell"><div class="nucleus"></div></div>
+    </div>
+  </section>
+  <section class="sec wrap" aria-label="风格信息">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="chips">
+      <span class="chip"><b>类别</b>通用 General</span>
+      <span class="chip"><b>年代</b>2024+ 生成式时代</span>
+      <span class="chip"><b>复杂度</b>高</span>
+      <span class="chip"><b>最适合</b>生物科技 · 可持续 · 冥想 · 生成艺术</span>
+    </div>
+  </section>
+  <section id="features" class="sec wrap">
+    <h2>核心特性</h2>
+    <p class="sec-sub">三种生命体征，构成仿生界面的最小可用生态。</p>
+    <div class="cards">
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 4c4.4 0 7.5 3 7.5 7.6S16 20 11.6 20 4.5 16.8 4.5 12.6 7.6 4 12 4Z"/><circle cx="10.5" cy="11.5" r="2.6"/><circle cx="15.8" cy="8.4" r=".9"/></svg></span>
+        <h3>细胞形态</h3>
+        <p>不规则圆角与 clip 流体轮廓取代方盒子，每个组件都像显微镜下的活体切片。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5M12 18.5A6.5 6.5 0 0 1 5.5 12"/><path d="M12 2.5A9.5 9.5 0 0 1 21.5 12M12 21.5A9.5 9.5 0 0 1 2.5 12"/></svg></span>
+        <h3>呼吸律动</h3>
+        <p>4s 缩放脉冲配合形态渐变，界面保持温和的「活着」的节奏，而非静止的像素。</p>
+      </article>
+      <article class="card">
+        <span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c0-3 2.5-5 5.5-5 0 3-2.5 5-5.5 5ZM12 17c0-3-2.5-5-5.5-5 0 3 2.5 5 5.5 5Z"/><path d="M12 9c0-2.4 1.6-4.5 4-5-1 2.6-2 4.4-4 5Z"/></svg></span>
+        <h3>生成生长</h3>
+        <p>渐变与光晕按算法层层堆叠，如藻类的荧光在深海底色上自发蔓延。</p>
+      </article>
+    </div>
+  </section>
+  <section id="controls" class="sec wrap">
+    <h2>按钮与控件</h2>
+    <p class="sec-sub">悬停时形态微变并发光，按压收缩 0.96，禁用态褪去荧光。</p>
+    <div class="demo">
+      <div class="demo-row">
+        <span class="demo-label">按钮状态</span>
+        <button class="btn btn-primary" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn btn-primary" type="button" disabled>禁用态</button>
+      </div>
+      <div class="demo-row">
+        <span class="demo-label">开关与徽标</span>
+        <span class="switch-line">
+          <input class="switch" type="checkbox" id="glow" checked>
+          <label for="glow">生物荧光模式</label>
+        </span>
+        <span class="badge">共生实验 β</span>
+      </div>
+    </div>
+  </section>
+  <section id="form" class="sec wrap">
+    <h2>加入培育计划</h2>
+    <p class="sec-sub">留下你的联系方式，我们将寄送一份可呼吸的界面培养皿。</p>
+    <form action="#" method="post">
+      <div class="field">
+        <label for="name">研究者姓名</label>
+        <input type="text" id="name" name="name" placeholder="例如：林深" autocomplete="name">
+      </div>
+      <div class="field">
+        <label for="email">联系邮箱</label>
+        <input type="email" id="email" name="email" placeholder="you@bio.lab" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="msg">共生愿景</label>
+        <textarea id="msg" name="msg" placeholder="描述你想培育的界面生命体……"></textarea>
+      </div>
+      <div><button class="btn btn-primary" type="submit">提交培养申请</button></div>
+    </form>
+  </section>
+  <section id="palette" class="sec wrap">
+    <h2>配色板</h2>
+    <p class="sec-sub">生物荧光三原色，沉入深海底色，辅以珊瑚暖光。</p>
+    <div class="swatches">
+      <figure class="sw"><i style="background:#FF9999"></i><figcaption>细胞粉<code>#FF9999</code></figcaption></figure>
+      <figure class="sw"><i style="background:#00FF41"></i><figcaption>叶绿素绿<code>#00FF41</code></figcaption></figure>
+      <figure class="sw"><i style="background:#00FFFF"></i><figcaption>生物荧光蓝<code>#00FFFF</code></figcaption></figure>
+      <figure class="sw"><i style="background:#001E3C"></i><figcaption>深海蓝<code>#001E3C</code></figcaption></figure>
+      <figure class="sw"><i style="background:#FF7F50"></i><figcaption>珊瑚橙<code>#FF7F50</code></figcaption></figure>
+    </div>
+  </section>
+  <section class="sec wrap">
+    <h2>字体级阶</h2>
+    <div class="type-list">
+      <div class="type-item"><span class="type-meta">显示级 · Quicksand 700 · 48px</span><p class="t-display">深海荧光体</p></div>
+      <div class="type-item"><span class="type-meta">标题 · Quicksand 600 · 28px</span><p class="t-title">细胞在渐变中分裂</p></div>
+      <div class="type-item"><span class="type-meta">正文 · Inter 400 · 16px</span><p class="t-body">有机界面不追求锋利的边缘，它以流体的轮廓、缓慢的呼吸与荧光的层次，模拟生命系统的自组织之美。</p></div>
+      <div class="type-item"><span class="type-meta">标签 · Inter 500 · 13px</span><p class="t-label">ORGANIC · 培养皿 NO.58</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="foot">
+    <div>
+      <p style="font-family:var(--font-display);font-weight:700">仿生·有机 2.0</p>
+      <small>让像素拥有细胞膜、叶绿体与心跳。</small>
+    </div>
+    <div class="foot-links">
+      <a href="#features">特性</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#top">回到顶部</a>
+    </div>
+    <small>© 2026 Biomimetic Lab · 保留所有呼吸</small>
+    <small>由 UI/UX Pro Max 风格库 · 编号 58 生成</small>
+  </div>
+</footer>
+</body>
+</html>

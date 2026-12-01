@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 扁平化设计 · 风格演示</title>
+<meta name="description" content="扁平化设计（Flat Design）风格演示：零阴影零渐变、4-6 色纯色块、简化 SVG 图标与 150-200ms 轻快微交互。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#2471A3; --blue-dark:#1D5D88; --blue-darker:#174A6D;
+  --red:#C0392B; --green:#1E8449; --orange:#E67E22;
+  --ink:#22313F; --ink-soft:#5D6D7E; --bg:#FFFFFF; --grey:#ECF0F1;
+  --shadow:none; --gradient:none; --radius:4px; --dur:180ms; --ease:ease;
+  --font:'Rubik','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 var(--font)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:2px}
+h1,h2,h3{line-height:1.25;font-weight:800}
+section{padding:56px 0}
+.section-sub{color:var(--ink-soft);max-width:600px;margin:10px 0 30px}
+/* 顶部导航 */
+.site-head{position:sticky;top:0;z-index:50;background:var(--blue)}
+.site-head .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none;font-size:19px;font-weight:800}
+.nav-links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:#FFFFFF;text-decoration:none;font-weight:500;font-size:15px;border-radius:var(--radius);transition:background var(--dur) var(--ease)}
+.nav-links a:hover{background:var(--blue-dark)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border:2px solid transparent;border-radius:var(--radius);font:700 16px var(--font);cursor:pointer;text-decoration:none;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),border-color var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+.btn-primary{background:var(--blue);color:#FFFFFF}
+.btn-primary:hover{background:var(--blue-dark)}
+.btn-primary:active{background:var(--blue-darker)}
+.btn-primary:disabled{background:#D6DDE3;color:#4A5866;cursor:not-allowed}
+.btn-secondary{background:var(--bg);color:var(--blue);border-color:var(--blue)}
+.btn-secondary:hover{background:#EAF3F9}
+.btn-secondary:active{background:#D3E5F1}
+.btn-ghost{background:transparent;color:var(--blue)}
+.btn-ghost:hover{background:#F2F6F9;text-decoration:underline;text-underline-offset:3px}
+.btn-ghost:active{background:#E4ECF2}
+.btn-invert{background:#FFFFFF;color:var(--blue)}
+.btn-invert:hover{opacity:.88}
+.btn-invert:active{opacity:.76}
+.btn-outline-w{background:transparent;color:#FFFFFF;border-color:#FFFFFF}
+.btn-outline-w:hover{background:rgba(255,255,255,.16)}
+.btn-outline-w:active{background:rgba(255,255,255,.28)}
+/* Hero */
+.hero{background:var(--blue);color:#FFFFFF;padding:64px 0 72px}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.eyebrow{display:inline-block;background:#FFFFFF;color:var(--blue-darker);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:var(--radius)}
+.hero h1{font-size:clamp(34px,6.2vw,54px);margin:20px 0 16px;color:#FFFFFF}
+.hero .lead{color:#EAF4FB;font-size:18px;max-width:540px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.hero-art{position:relative;height:230px;width:min(100%,380px);margin:0 auto}
+.shape{position:absolute}
+.sh-circle{width:120px;height:120px;border-radius:50%;background:var(--green);left:8%;top:10%}
+.sh-square{width:96px;height:96px;background:var(--orange);right:14%;top:0;transform:rotate(12deg)}
+.sh-tri{width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:104px solid var(--red);left:34%;bottom:0}
+.sh-ring{width:74px;height:74px;border-radius:50%;border:12px solid #FFFFFF;right:6%;bottom:12%}
+/* 风格信息条 */
+.info-strip{background:var(--grey);padding:22px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--radius);background:#FFFFFF;font-size:14.5px;color:var(--ink-soft)}
+.chip b{color:var(--ink);font-weight:700}
+/* 特性卡片 */
+.cards{display:grid;gap:18px}
+.card{background:var(--grey);border-radius:var(--radius);padding:26px;border-top:6px solid var(--blue);transition:background var(--dur) var(--ease)}
+.card:nth-child(2){border-top-color:var(--green)}
+.card:nth-child(3){border-top-color:var(--orange)}
+.card:hover{background:#E2E8EA}
+.card-icon{width:52px;height:52px;border-radius:var(--radius);display:grid;place-items:center;color:#FFFFFF;margin-bottom:16px}
+.card-icon.t-red{background:var(--red)} .card-icon.t-blue{background:var(--blue)} .card-icon.t-green{background:var(--green)}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{color:var(--ink-soft);font-size:15.5px}
+/* 控件板 */
+.board{background:var(--grey);border-radius:var(--radius);padding:26px;display:grid;gap:22px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:12px;font-size:15px;font-weight:500}
+.switch input{appearance:none;-webkit-appearance:none;width:54px;height:30px;border-radius:999px;background:#BDC7CF;position:relative;cursor:pointer;transition:background var(--dur) var(--ease)}
+.switch input::before{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#FFFFFF;transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:var(--green)}
+.switch input:checked::before{transform:translateX(24px)}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius);font-size:14px;font-weight:700}
+.badge-orange{background:var(--orange);color:#1A252F}
+.badge-outline{background:#FFFFFF;color:var(--blue);border:2px solid var(--blue)}
+.hint{color:var(--ink-soft);font-size:14.5px}
+/* 表单 */
+form.board{max-width:560px;background:var(--bg);border:2px solid var(--grey)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:15px;font-weight:700}
+input[type=text],input[type=email],textarea{background:var(--grey);border:2px solid var(--grey);border-radius:var(--radius);padding:12px 14px;color:var(--ink);font:16px/1.5 var(--font);min-height:44px;width:100%;transition:border-color var(--dur) var(--ease),background var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#5D6D7E}
+input:hover,textarea:hover{border-color:#BDC7CF}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--blue);background:#FFFFFF}
+.form-note{font-size:14px;color:var(--ink-soft)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.swatch{background:var(--grey);border-radius:var(--radius);padding:10px}
+.swatch-c{height:72px;border-radius:2px}
+.swatch .hex{display:block;font-weight:700;font-size:14.5px;margin:10px 0 2px}
+.swatch .name{font-size:13.5px;color:var(--ink-soft)}
+/* 字体级阶 */
+.type-list{border:2px solid var(--grey);border-radius:var(--radius);overflow:hidden}
+.type-row{display:grid;gap:6px;padding:22px 26px;border-bottom:2px solid var(--grey)}
+.type-row:last-child{border-bottom:0}
+.type-meta{font-size:13px;color:var(--ink-soft);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.t-display{font-size:clamp(32px,5.4vw,46px);font-weight:800;line-height:1.15}
+.t-display em{font-style:normal;color:var(--blue)}
+.t-heading{font-size:26px;font-weight:700}
+.t-body{font-size:16px;line-height:1.7;color:var(--ink-soft);max-width:640px}
+.t-label{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--green)}
+/* 页脚 */
+footer{background:var(--ink);color:#E8EDF1;padding:40px 0 32px}
+.foot-grid{display:grid;gap:18px}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none;font-size:18px;font-weight:800}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;font-size:15px;min-height:44px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--radius);transition:background var(--dur) var(--ease)}
+.foot-links a:hover{background:#31445A}
+.copy,.gen{color:#B9C4CD;font-size:13.5px}
+@media (min-width:760px){
+  .hero-grid{grid-template-columns:1.1fr .9fr}
+  .cards{grid-template-columns:repeat(3,1fr)}
+  .foot-grid{grid-template-columns:1fr auto;align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <nav class="wrap" aria-label="主导航">
+    <a class="brand" href="#top">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
+      方彩 UI
+    </a>
+    <div class="nav-links">
+      <a href="#features">特性</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </div>
+    <a class="btn btn-invert" href="#form">免费开始</a>
+  </nav>
+</header>
+<main id="top">
+  <section class="hero" aria-label="风格主视觉">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">编号 12 · Flat Design</span>
+        <h1>简单直接，一目了然</h1>
+        <p class="lead">零阴影、零渐变、纯色块与图标化语言——扁平化删掉一切装饰，把速度与注意力都还给内容本身。</p>
+        <div class="hero-actions">
+          <a class="btn btn-invert" href="#form">免费开始</a>
+          <a class="btn btn-outline-w" href="#features">了解理念</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="shape sh-circle"></span>
+        <span class="shape sh-square"></span>
+        <span class="shape sh-tri"></span>
+        <span class="shape sh-ring"></span>
+      </div>
+    </div>
+  </section>
+  <section class="info-strip" aria-label="风格信息">
+    <div class="wrap">
+      <ul class="chips">
+        <li class="chip">类别 <b>通用风格</b></li>
+        <li class="chip">年代 <b>2010s 现代</b></li>
+        <li class="chip">复杂度 <b>低</b></li>
+        <li class="chip">最适合 <b>Web 应用 · 移动端 · SaaS · MVP</b></li>
+        <li class="chip">性能 <b>极快加载</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <h2>扁平三原则</h2>
+      <p class="section-sub">用颜色与留白区分层级，用图标与粗体构成动线，用毫秒级交互保持轻快。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon t-red"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><line x1="5.5" y1="5.5" x2="18.5" y2="18.5"/></svg></span>
+          <h3>零阴影零渐变</h3>
+          <p>box-shadow: none。层级由纯色与留白决定，而非光影——界面因此干净且加载极快。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon t-blue"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>
+          <h3>图标先行</h3>
+          <p>简化 SVG 图标一眼即懂，配合 800 字重标题构成快速扫读的视觉动线。</p>
+        </article>
+        <article class="card">
+          <span class="card-icon t-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg></span>
+          <h3>轻快响应</h3>
+          <p>交互只做 150–200ms 的颜色与透明度偏移，无重绘负担，体验快如静态页。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <h2>按钮与控件</h2>
+      <p class="section-sub">状态变化只用颜色表达：悬停加深一档，按下再深一档，禁用转灰。</p>
+      <div class="board">
+        <div class="row">
+          <button class="btn btn-primary" type="button">主按钮</button>
+          <button class="btn btn-secondary" type="button">次按钮</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮</button>
+          <button class="btn btn-primary" type="button" disabled>已禁用</button>
+        </div>
+        <div class="row">
+          <label class="switch"><input type="checkbox" checked><span>自动保存</span></label>
+          <span class="badge badge-orange"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z"/></svg>限时特惠</span>
+          <span class="badge badge-outline">v2.0</span>
+        </div>
+        <p class="hint">全部控件不小于 44px 触控高度；焦点环为 3px 活力橙，键盘可达。</p>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <h2>开始 14 天试用</h2>
+      <p class="section-sub">三个字段，一分钟完成。无需信用卡，随时取消。</p>
+      <form class="board" action="#" method="post">
+        <div class="field">
+          <label for="name">姓名</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="你的称呼" required>
+        </div>
+        <div class="field">
+          <label for="email">工作邮箱</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="name@company.com" required>
+        </div>
+        <div class="field">
+          <label for="msg">团队规模或需求</label>
+          <textarea id="msg" name="msg" rows="4" placeholder="例如：8 人产品团队，需要看板与自动化……"></textarea>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" type="submit">创建账号</button>
+          <p class="form-note">提交即同意服务条款与隐私政策。</p>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <h2>配色板</h2>
+      <p class="section-sub">六色封顶：四个高饱和功能色，加一深一浅两个中性色。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="swatch-c" style="background:#2471A3"></div><span class="hex">#2471A3</span><span class="name">主蓝 · 操作</span></div>
+        <div class="swatch"><div class="swatch-c" style="background:#C0392B"></div><span class="hex">#C0392B</span><span class="name">警示红 · 危险</span></div>
+        <div class="swatch"><div class="swatch-c" style="background:#1E8449"></div><span class="hex">#1E8449</span><span class="name">成功绿 · 通过</span></div>
+        <div class="swatch"><div class="swatch-c" style="background:#E67E22"></div><span class="hex">#E67E22</span><span class="name">活力橙 · 强调</span></div>
+        <div class="swatch"><div class="swatch-c" style="background:#22313F"></div><span class="hex">#22313F</span><span class="name">墨青 · 文本</span></div>
+        <div class="swatch"><div class="swatch-c" style="background:#ECF0F1;border:1px solid #D6DDE3"></div><span class="hex">#ECF0F1</span><span class="name">云灰 · 面板</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <h2>字体级阶</h2>
+      <p class="section-sub">Rubik 的几何骨架与圆润端点，正好落在「友好」与「利落」的中间。</p>
+      <div class="type-list">
+        <div class="type-row"><span class="type-meta">显示级 · Rubik · 46px</span><p class="t-display">扁平 <em>Flat</em></p></div>
+        <div class="type-row"><span class="type-meta">标题 · Rubik · 26px</span><p class="t-heading">内容优先，装饰归零</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Rubik · 16px</span><p class="t-body">扁平化在 2010 年代重塑了整个互联网：当阴影与纹理退场，颜色、字重与间距成为仅有的三种语气。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Rubik · 13px</span><p class="t-label">Flat · No Shadow</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h18M12 3v18"/></svg>
+        方彩 UI
+      </a>
+      <p class="copy">© 2026 方彩 UI · 少即是快</p>
+      <p class="gen">由 UI/UX Pro Max 风格库 · 编号 12 生成</p>
+    </div>
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="#features">设计原则</a><a href="#controls">组件库</a><a href="#form">帮助中心</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

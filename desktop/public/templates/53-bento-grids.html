@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>53 便当网格 · 风格演示</title>
+<meta name="description" content="便当网格（Bento Grids）风格演示：Apple 式模块化卡片、大小穿插的栅格与柔和阴影。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grid-gap:20px;
+  --card-radius:24px;
+  --card-bg:#FFFFFF;
+  --page-bg:#F5F5F7;
+  --text:#1D1D1F;
+  --text-soft:#55555C;
+  --accent:#0066CC;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -12px rgba(0,0,0,.10);
+  --shadow-hover:0 2px 4px rgba(0,0,0,.05),0 22px 44px -14px rgba(0,0,0,.16);
+  --border:1px solid rgba(0,0,0,.05);
+  --font:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --ease:cubic-bezier(.32,.72,.28,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);font-size:16px;line-height:1.65;color:var(--text);background:var(--page-bg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+/* ── 顶部导航 ── */
+header{position:sticky;top:0;z-index:40;background:rgba(245,245,247,.82);backdrop-filter:blur(14px);border-bottom:var(--border)}
+.nav{display:flex;align-items:center;gap:20px;height:60px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand svg{color:var(--accent)}
+.nav a.lnk{display:none;font-size:14.5px;font-weight:500;color:var(--text-soft);text-decoration:none}
+.nav a.lnk:hover{color:var(--text)}
+@media(min-width:720px){.nav a.lnk{display:inline}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--font);padding:12px 22px;border-radius:999px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#0055aa;transform:scale(1.02);box-shadow:0 10px 24px -8px rgba(0,102,204,.5)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:var(--card-bg);color:var(--text);border-color:rgba(0,0,0,.12);box-shadow:var(--shadow)}
+.btn-secondary:hover{transform:scale(1.02);box-shadow:var(--shadow-hover)}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-ghost:hover{background:rgba(0,102,204,.08)}
+.btn:disabled{background:#E4E4E9;color:#8E8E93;cursor:not-allowed;transform:none;box-shadow:none}
+/* 便当卡片基元 */
+.tile{background:var(--card-bg);border-radius:var(--card-radius);border:var(--border);box-shadow:var(--shadow);padding:26px;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.tile:hover{transform:scale(1.02);box-shadow:var(--shadow-hover)}
+/* ── 区块1 Hero：文字 + 便当拼盘 ── */
+.hero{padding:72px 0 30px;text-align:center}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--accent);background:rgba(0,102,204,.10);padding:7px 14px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,6vw,58px);font-weight:800;letter-spacing:-.03em;line-height:1.12;text-wrap:balance}
+.hero .lead{margin:18px auto 30px;max-width:560px;font-size:18px;color:var(--text-soft)}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:52px}
+/* 便当拼盘：不等大网格 */
+.bento{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(2,1fr);text-align:left}
+@media(min-width:860px){.bento{grid-template-columns:repeat(4,1fr);grid-auto-rows:132px}}
+.b-big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(140deg,#0A84FF,#5E5CE6 55%,#BF5AF2);color:#fff;border:none;min-height:220px}
+.b-big h3{font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.b-big p{opacity:.92;margin-top:6px;font-size:15px}
+.b-stat{grid-column:span 2;display:flex;align-items:center;gap:16px}
+@media(min-width:860px){.b-stat{grid-column:span 2;grid-row:span 1}}
+.b-stat .num{font-size:34px;font-weight:800;letter-spacing:-.03em}
+.b-stat .num small{display:block;font-size:13px;font-weight:500;color:var(--text-soft);letter-spacing:0}
+.b-mini{display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:120px}
+.b-mini h3{font-size:15.5px;font-weight:700}
+.b-mini p{font-size:13.5px;color:var(--text-soft)}
+.tile .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--page-bg);color:var(--accent);flex:none}
+.spark{display:flex;align-items:flex-end;gap:6px;height:52px;flex:1}
+.spark i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#0A84FF,#5E5CE6)}
+/* ── 区块2 风格信息条 ── */
+.info{padding:26px 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--card-bg);border:var(--border);box-shadow:var(--shadow);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--text-soft)}
+.chip b{color:var(--text);font-weight:600}
+/* ── 通用小节 ── */
+section.pad{padding:64px 0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--accent);margin-bottom:8px}
+h2{font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--text-soft);max-width:600px;margin-bottom:34px}
+/* ── 区块3 特性卡片（便当跨度） ── */
+.cards{display:grid;gap:var(--grid-gap);grid-template-columns:1fr}
+@media(min-width:860px){.cards{grid-template-columns:repeat(4,1fr)}.cards .c1{grid-column:span 2}.cards .c2,.cards .c3{grid-column:span 1}}
+.card h3{font-size:18px;font-weight:700;margin:14px 0 6px}
+.card p{font-size:15px;color:var(--text-soft)}
+/* ── 区块4 控件 ── */
+.controls-demo{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
+.toggle-field{display:flex;align-items:center;gap:12px}
+.toggle-input{position:absolute;opacity:0;width:52px;height:32px}
+.toggle{width:52px;height:32px;border-radius:999px;background:#D6D6DB;position:relative;transition:background .3s var(--ease);flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s var(--ease)}
+.toggle-input:checked+.toggle{background:#34C759}
+.toggle-input:checked+.toggle::after{transform:translateX(20px)}
+.toggle-input:focus-visible+.toggle{outline:3px solid var(--accent);outline-offset:3px}
+.toggle-field label{margin:0;font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(52,199,89,.14);color:#1B7A3D;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#34C759}
+/* ── 区块5 表单 ── */
+form{display:grid;gap:18px;max-width:620px;padding:32px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+input,textarea{width:100%;font:400 16px/1.5 var(--font);color:var(--text);background:var(--page-bg);border:1px solid rgba(0,0,0,.08);border-radius:14px;padding:13px 16px;transition:border-color .2s,box-shadow .2s,background .2s}
+input:hover,textarea:hover{background:#EFEFF2}
+input:focus-visible,textarea:focus-visible{outline:none;background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,102,204,.18)}
+textarea{min-height:116px;resize:vertical}
+/* ── 区块6 配色板 ── */
+.swatches{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.swatches{grid-template-columns:repeat(4,1fr)}}
+.swatch{padding:0;overflow:hidden}
+.swatch .c{height:84px}
+.swatch figcaption{padding:12px 16px;font-size:13.5px;line-height:1.5}
+.swatch code{display:block;color:var(--text-soft);font-size:12.5px}
+/* ── 区块7 字体级阶 ── */
+.type-list{padding:10px 26px}
+.type-row{padding:22px 0;border-bottom:1px solid rgba(0,0,0,.06);display:grid;gap:6px}
+.type-row:last-child{border-bottom:none}
+.type-meta{font-size:13px;color:var(--text-soft)}
+.t-display{font-size:clamp(32px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.t-h{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.t-body{font-size:16px;max-width:560px}
+.t-label{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--accent)}
+/* ── 页脚 ── */
+footer{padding:40px 0 48px}
+.f-tile{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{font-size:14px;color:var(--text-soft);text-decoration:none}
+footer a:hover{color:var(--text)}
+.f-meta{margin-top:20px;padding-top:18px;border-top:1px solid rgba(0,0,0,.07);font-size:13px;color:var(--text-soft);display:grid;gap:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.tile:hover,.btn-primary:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="11" height="7" rx="2.5"/><rect x="16.5" y="3" width="4.5" height="7" rx="2"/><rect x="3" y="12.5" width="6" height="8.5" rx="2.5"/><rect x="11.5" y="12.5" width="9.5" height="8.5" rx="2.5"/></svg>
+      便当格子
+    </a>
+    <a class="lnk" href="#features">模块</a>
+    <a class="lnk" href="#controls">控件</a>
+    <a class="lnk" href="#form">订阅</a>
+    <a class="btn btn-primary" href="#form">开始拼装</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 区块1 Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">BENTO GRIDS · 模块化布局</span>
+      <h1>像便当一样，<br>把内容装进格子里</h1>
+      <p class="lead">1×1、2×1、2×2——大小穿插的圆角卡片各司其职，一眼看清全部重点，Apple 发布会同款版式。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#features">浏览格子</a>
+        <a class="btn btn-secondary" href="#palette">查看色板</a>
+      </div>
+      <div class="bento">
+        <div class="tile b-big">
+          <h3>2×2 主格</h3>
+          <p>最大的格子放最重要的信息，渐变只出现在这一处。</p>
+        </div>
+        <div class="tile b-stat">
+          <span class="num">98.5%<small>布局满意度</small></span>
+          <div class="spark" aria-hidden="true"><i style="height:34%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:88%"></i></div>
+        </div>
+        <div class="tile b-mini">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M4 12h16M12 4v16"/></svg></div>
+          <div><h3>1×1 小格</h3><p>一个格子只说一件事。</p></div>
+        </div>
+        <div class="tile b-mini">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg></div>
+          <div><h3>自动重排</h3><p>窄屏时格子优雅换行。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块2 风格信息条 -->
+  <section class="info">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="wrap chips">
+      <span class="chip"><b>类别</b> · 通用风格</span>
+      <span class="chip"><b>年代</b> · 2020s Apple / Linear</span>
+      <span class="chip"><b>复杂度</b> · 低</span>
+      <span class="chip"><b>最适合</b> · 产品特性页 · 仪表盘 · 个人主页 · 营销摘要</span>
+    </div>
+  </section>
+
+  <!-- 区块3 特性卡片 -->
+  <section class="pad" id="features">
+    <div class="wrap">
+      <p class="kicker">FEATURES</p>
+      <h2>为什么用便当网格</h2>
+      <p class="sub">格子有大小，信息有主次。柔和的 #F5F5F7 底色上，白色卡片以 20px 间距整齐排列。</p>
+      <div class="cards">
+        <article class="tile card c1">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="18" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/></svg></div>
+          <h3>不等大栅格</h3>
+          <p>CSS Grid 的 span 让重点内容占 2×2、次要信息占 1×1，层级由面积直接表达，无需更多装饰。</p>
+        </article>
+        <article class="tile card c2">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="6"/><path d="M9 12.5l2 2 4-5"/></svg></div>
+          <h3>圆角与柔影</h3>
+          <p>24px 圆角加两层极轻阴影，卡片像悬浮在纸面上 2mm。</p>
+        </article>
+        <article class="tile card c3">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v3M12 17v3M4 12h3M17 12h3M6.3 6.3l2.1 2.1M15.6 15.6l2.1 2.1M17.7 6.3l-2.1 2.1M8.4 15.6l-2.1 2.1"/></svg></div>
+          <h3>悬停微缩放</h3>
+          <p>hover 时 scale(1.02) 且阴影舒展，反馈轻到几乎察觉不到。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块4 按钮与控件 -->
+  <section class="pad" id="controls" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">CONTROLS</p>
+      <h2>按钮与控件</h2>
+      <p class="sub">胶囊按钮、iOS 式开关与浅色徽标，全部走 300ms 平滑缓动。</p>
+      <div class="tile">
+        <div class="controls-demo">
+          <button class="btn btn-primary" type="button">主按钮 · 继续</button>
+          <button class="btn btn-secondary" type="button">次按钮 · 了解更多</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮</button>
+          <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+          <div class="toggle-field">
+            <input class="toggle-input" type="checkbox" id="sync" checked>
+            <span class="toggle" aria-hidden="true"></span>
+            <label for="sync">自动整理格子</label>
+          </div>
+          <span class="badge"><i aria-hidden="true"></i>已同步</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块5 表单 -->
+  <section class="pad" id="form" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">SUBSCRIBE</p>
+      <h2>订阅版式周报</h2>
+      <p class="sub">每周一份便当：三个布局灵感、两个组件拆解、一个可复制的栅格配方。</p>
+      <form class="tile" action="#" method="post">
+        <div>
+          <label for="name">称呼</label>
+          <input id="name" name="name" type="text" placeholder="怎么称呼你" autocomplete="name">
+        </div>
+        <div>
+          <label for="email">邮箱地址</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email">
+        </div>
+        <div>
+          <label for="want">想看的内容</label>
+          <textarea id="want" name="want" placeholder="例如：想看仪表盘怎么用便当网格排统计卡片……"></textarea>
+        </div>
+        <div><button class="btn btn-primary" type="submit">订阅周报</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- 区块6 配色板 -->
+  <section class="pad" id="palette" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">PALETTE</p>
+      <h2>配色板</h2>
+      <p class="sub">低饱和的中性底色承托内容，强调色只在按钮与链接上出现。</p>
+      <div class="swatches">
+        <figure class="tile swatch"><div class="c" style="background:#F5F5F7"></div><figcaption>米灰底<code>#F5F5F7</code></figcaption></figure>
+        <figure class="tile swatch"><div class="c" style="background:#FFFFFF;border-bottom:1px solid #eee"></div><figcaption>卡片白<code>#FFFFFF</code></figcaption></figure>
+        <figure class="tile swatch"><div class="c" style="background:#1D1D1F"></div><figcaption>墨石黑<code>#1D1D1F</code></figcaption></figure>
+        <figure class="tile swatch"><div class="c" style="background:linear-gradient(140deg,#0A84FF,#5E5CE6,#BF5AF2)"></div><figcaption>点缀渐变<code>#0A84FF → #BF5AF2</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块7 字体级阶 -->
+  <section class="pad" style="padding-top:0">
+    <div class="wrap">
+      <p class="kicker">TYPOGRAPHY</p>
+      <h2>字体级阶</h2>
+      <div class="tile type-list">
+        <div class="type-row"><span class="type-meta">显示级 · Inter ExtraBold 800 · 52px · -3%</span><p class="t-display">格子的艺术</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Inter Bold 700 · 26px</span><p class="t-h">一格一事，主次分明</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Inter Regular 400 · 16px / 1.65</span><p class="t-body">正文保持系统级的克制：深灰文字、适中行高，与圆角卡片一起构成安静的阅读节奏。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Inter SemiBold 600 · 13px · 字距 0.14em</span><p class="t-label">BENTO GRID SYSTEM</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="tile" style="padding:28px">
+      <div class="f-tile">
+        <a class="brand" href="#top">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="11" height="7" rx="2.5"/><rect x="16.5" y="3" width="4.5" height="7" rx="2"/><rect x="3" y="12.5" width="6" height="8.5" rx="2.5"/><rect x="11.5" y="12.5" width="9.5" height="8.5" rx="2.5"/></svg>
+          便当格子
+        </a>
+        <nav aria-label="页脚导航">
+          <a href="#features">模块</a>
+          <a href="#controls">控件</a>
+          <a href="#palette">色板</a>
+          <a href="#top">返回顶部</a>
+        </nav>
+      </div>
+      <div class="f-meta">
+        <span>© 2026 Bento Grids Demo · 装好每一格</span>
+        <span>由 UI/UX Pro Max 风格库 · 编号 53 生成</span>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

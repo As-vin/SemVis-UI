@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40 Y2K 千禧美学 · 风格演示</title>
+<meta name="description" content="Y2K 千禧美学风格演示：霓虹粉与赛博青、镀铬金属渐变、泡泡糖光泽按钮、星星闪烁与虹彩描边的 2000 年代复古未来主义。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --neon-pink:#FF69B4; --neon-cyan:#00FFFF; --chrome-silver:#C0C0C0; --y2k-purple:#9400D3;
+  --pink-deep:#C71585; --pink-ink:#A31473; --ink:#2E0A47; --ink-2:#5A2678; --ink-3:#6B4A86;
+  --glossy-gradient:linear-gradient(180deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 52%);
+  --chrome:linear-gradient(180deg,#FFFFFF 0%,#D9D9E3 38%,#9FA0AC 50%,#DDDDE8 64%,#FFFFFF 100%);
+  --iri:linear-gradient(135deg,var(--neon-pink),var(--neon-cyan) 50%,var(--y2k-purple));
+  --glow-blur:10px;
+  --bg:linear-gradient(135deg,#FFD9F3 0%,#EEDFFF 48%,#D6F6FF 100%);
+  --card:rgba(255,255,255,.82); --radius:22px;
+  --font-display:"Orbitron","Nunito",sans-serif; --font-body:"Nunito","Segoe UI",sans-serif;
+  --dur:280ms; --ease:cubic-bezier(.34,1.4,.4,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg) fixed;color:var(--ink);font-size:16px;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--y2k-purple);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;letter-spacing:.01em}
+section{padding:2.5rem 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.25rem,2.6vw,1.65rem);font-weight:700;color:var(--ink)}
+.sec-head h2::after{content:"";display:block;width:72px;height:4px;border-radius:99px;background:var(--iri);margin-top:.4rem}
+.sec-head p{color:var(--ink-2);font-size:.95rem;margin-top:.4rem;font-weight:600}
+/* 导航 */
+header{position:sticky;top:0;z-index:20;background:rgba(255,240,251,.8);backdrop-filter:blur(10px);border-bottom:2px solid transparent;border-image:linear-gradient(90deg,var(--neon-pink),var(--neon-cyan),var(--y2k-purple)) 1}
+.nav{display:flex;align-items:center;gap:1rem;min-height:62px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-display);font-weight:900;font-size:1rem;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff 0%,#FFB7E0 35%,var(--neon-pink) 75%);box-shadow:0 0 var(--glow-blur) rgba(255,105,180,.75);color:var(--ink)}
+.nav ul{display:flex;gap:1rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;font-weight:800;color:var(--ink-2);padding:.25rem .3rem;transition:color var(--dur) var(--ease),text-shadow var(--dur) var(--ease)}
+.nav ul a:hover{color:var(--pink-deep);text-shadow:0 0 var(--glow-blur) rgba(255,105,180,.8)}
+/* 按钮 */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:46px;padding:.6rem 1.4rem;font:inherit;font-size:.95rem;font-weight:800;border-radius:999px;border:2px solid transparent;cursor:pointer;overflow:hidden;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.btn::before{content:"";position:absolute;inset:2px 2px 45% 2px;border-radius:999px;background:var(--glossy-gradient);pointer-events:none}
+.btn-primary{background:linear-gradient(180deg,#FF8AC8,var(--pink-deep));color:#fff;box-shadow:0 4px 14px rgba(199,21,133,.45)}
+.btn-primary:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 var(--glow-blur) rgba(255,105,180,.9),0 8px 20px rgba(199,21,133,.4)}
+.btn-secondary{background:var(--chrome);color:var(--ink);border-color:#8E8FA0}
+.btn-secondary:hover{transform:translateY(-2px);box-shadow:0 0 var(--glow-blur) rgba(0,255,255,.75)}
+.btn-ghost{background:transparent;color:var(--pink-ink);border-color:var(--pink-ink)}
+.btn-ghost::before{display:none}
+.btn-ghost:hover{background:rgba(255,105,180,.14);box-shadow:0 0 var(--glow-blur) rgba(255,105,180,.5)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn:disabled{background:#D9CBE3;color:#8A7699;box-shadow:none;transform:none;cursor:not-allowed}
+.btn:disabled::before{display:none}
+/* Hero */
+.hero{padding:3.2rem 0 2.6rem;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:2rem;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:linear-gradient(90deg,rgba(255,105,180,.3),rgba(0,255,255,.3));border:1px solid rgba(148,0,211,.4);padding:5px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2rem,5.2vw,3.3rem);font-weight:900;margin:1rem 0;color:var(--ink)}
+.hero h1 .grad{background:linear-gradient(90deg,var(--pink-deep),var(--y2k-purple));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 var(--glow-blur) rgba(255,105,180,.5))}
+.hero p.lead{color:var(--ink-2);font-weight:600;max-width:30em;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.9rem;flex-wrap:wrap}
+/* 泡泡视觉 */
+.bubbles{position:relative;min-height:320px}
+.bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0%,rgba(255,183,224,.75) 38%,rgba(255,105,180,.65) 72%,rgba(148,0,211,.5) 100%);box-shadow:inset 0 -8px 18px rgba(148,0,211,.25),0 0 var(--glow-blur) rgba(255,105,180,.55);animation:float 7s ease-in-out infinite}
+.bub.b1{width:200px;height:200px;top:6%;left:12%;display:grid;place-items:center}
+.bub.b1 span{font-family:var(--font-display);font-weight:900;font-size:2.1rem;color:var(--ink);text-shadow:0 1px 0 #fff}
+.bub.b2{width:96px;height:96px;bottom:16%;left:0;background:radial-gradient(circle at 32% 26%,#fff 0%,#C8FBFF 40%,rgba(0,255,255,.55) 75%,rgba(0,160,190,.5) 100%);box-shadow:0 0 var(--glow-blur) rgba(0,255,255,.7);animation-delay:1.2s}
+.bub.b3{width:120px;height:120px;top:0;right:6%;background:var(--chrome);box-shadow:0 8px 18px rgba(46,10,71,.25);animation-delay:2.1s}
+.bub.b4{width:64px;height:64px;bottom:4%;right:20%;animation-delay:3s}
+.disc{position:absolute;bottom:28%;right:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(#FF69B4,#FFD86B,#7CFFCB,#00FFFF,#B28DFF,#FF69B4);opacity:.85;filter:drop-shadow(0 0 var(--glow-blur) rgba(178,141,255,.8));animation:spin 14s linear infinite}
+.disc::after{content:"";position:absolute;inset:38%;border-radius:50%;background:var(--chrome)}
+.spark{position:absolute;color:#fff;filter:drop-shadow(0 0 6px rgba(255,105,180,.95));animation:twinkle 2.4s ease-in-out infinite}
+.spark.s2{animation-delay:.8s;color:#D9FDFF;filter:drop-shadow(0 0 6px rgba(0,255,255,.95))}
+.spark.s3{animation-delay:1.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.7rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--iri);background-origin:border-box;background-clip:padding-box,border-box;border-radius:999px;padding:.45rem 1rem;font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.chip b{color:var(--ink)}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem}
+.card{position:relative;background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--iri);background-origin:border-box;background-clip:padding-box,border-box;border-radius:var(--radius);padding:1.5rem;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 var(--glow-blur) rgba(255,105,180,.55),0 14px 30px rgba(148,0,211,.2)}
+.card .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;margin-bottom:1rem;background:radial-gradient(circle at 32% 26%,#fff,#FFB7E0 45%,var(--neon-pink));color:var(--ink);box-shadow:0 0 8px rgba(255,105,180,.6)}
+.card:nth-child(2) .ico{background:var(--chrome);box-shadow:0 0 8px rgba(160,160,180,.8)}
+.card:nth-child(3) .ico{background:radial-gradient(circle at 32% 26%,#fff,#C8FBFF 45%,#38E8F5);box-shadow:0 0 8px rgba(0,255,255,.6)}
+.card h3{font-size:1.02rem;margin-bottom:.45rem}
+.card p{font-size:.92rem;color:var(--ink-2);font-weight:600}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;background:var(--card);border-radius:var(--radius);padding:1.4rem;box-shadow:0 8px 24px rgba(148,0,211,.14)}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:800;cursor:pointer}
+.switch input{appearance:none;width:52px;height:28px;border-radius:999px;background:#D8C7E6;border:1px solid #B49BCB;position:relative;cursor:pointer;margin:0;transition:background var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0%,#E8E8F0 55%,#B9B9C8 100%);box-shadow:0 1px 4px rgba(46,10,71,.4);transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:linear-gradient(90deg,var(--neon-pink),#7FE9F5)}
+.switch input:checked::after{transform:translateX(24px)}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--font-display);font-size:.7rem;font-weight:700;letter-spacing:.1em;color:var(--ink);background:linear-gradient(90deg,rgba(255,105,180,.35),rgba(0,255,255,.35),rgba(148,0,211,.3));border-radius:999px;padding:5px 12px;text-transform:uppercase}
+.badge.chrome{background:var(--chrome);letter-spacing:.14em}
+/* 表单 */
+.form-card{background:var(--card);border:2px solid transparent;background-image:linear-gradient(var(--card),var(--card)),var(--iri);background-origin:border-box;background-clip:padding-box,border-box;border-radius:var(--radius);padding:1.6rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:800;color:var(--ink)}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;font-weight:600;padding:.65rem .9rem;border:2px solid #C9A8DF;border-radius:14px;background:rgba(255,255,255,.9);color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#9A7BB0}
+input:hover,textarea:hover{border-color:var(--neon-pink)}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--pink-deep);box-shadow:0 0 0 3px rgba(255,105,180,.35),0 0 var(--glow-blur) rgba(255,105,180,.45)}
+textarea{min-height:108px;resize:vertical}
+.hint{font-size:.8rem;color:var(--ink-3);font-weight:600}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1.1rem}
+.swatch{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(148,0,211,.14)}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .8rem;font-size:.8rem;font-weight:700;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{color:var(--ink-3);font-weight:600}
+/* 字体级阶 */
+.type-list{display:grid;gap:1.1rem}
+.type-row{background:var(--card);border-radius:18px;box-shadow:0 6px 18px rgba(148,0,211,.12);padding:1.05rem 1.3rem;display:grid;grid-template-columns:210px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3);font-weight:700}
+.t-display{font-family:var(--font-display);font-size:clamp(1.9rem,4.4vw,2.7rem);font-weight:900;background:linear-gradient(180deg,#6B7080 0%,#2E0A47 40%,#8E8FA0 52%,#3D1152 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-heading{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--pink-deep);text-shadow:0 0 12px rgba(255,105,180,.4)}
+.t-body{font-size:1rem;color:var(--ink-2);font-weight:600}
+.t-label{font-family:var(--font-display);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--y2k-purple)}
+/* 页脚 */
+footer{background:#2E0A47;color:#E9D5FF;margin-top:2.5rem;padding:2rem 0;border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--neon-pink),var(--neon-cyan),var(--y2k-purple)) 1}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:900;color:#fff}
+footer .f-brand svg{color:#FFB7E0}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem;font-weight:700}
+footer a:hover{color:#8FF7FF;text-shadow:0 0 8px rgba(0,255,255,.8)}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#B79BD6}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.25rem}.bubbles{min-height:260px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span>Y2K 千禧美学</a>
+    <ul>
+      <li><a href="#features">特性</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button" style="min-height:42px">进入未来</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">General · No.40 · Y2K Aesthetic</span>
+        <h1>回到 2000 年，<br>那个<span class="grad">闪闪发光</span>的未来</h1>
+        <p class="lead">霓虹粉与赛博青相撞，镀铬高光在泡泡糖渐变上流动：拨号上网时代对未来的乐观想象，正在你的屏幕上重新登录。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">立即闪耀</button>
+          <button class="btn btn-secondary" type="button">镀铬画廊</button>
+        </div>
+      </div>
+      <div class="bubbles" aria-hidden="true">
+        <div class="bub b1"><span>Y2K</span></div>
+        <div class="bub b2"></div>
+        <div class="bub b3"></div>
+        <div class="bub b4"></div>
+        <div class="disc"></div>
+        <svg class="spark" style="top:8%;left:2%" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
+        <svg class="spark s2" style="bottom:6%;left:38%" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
+        <svg class="spark s3" style="top:40%;right:38%" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></svg>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip">类别 <b>General</b></li>
+        <li class="chip">年代 <b>Y2K · 2000s</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">最适合 <b>潮流品牌 · 音乐平台 · 怀旧营销</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>千禧美学三件套：镀铬、泡泡、星光。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5 9c2.5-1.5 5-2 8-1.5"/></svg></span>
+          <h3>镀铬金属</h3><p>银色多段线性渐变模拟铬面反光，按钮与圆盘像刚从 2001 年的 CD 包装上抠下来。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><circle cx="17.5" cy="16.5" r="3.5"/><path d="M7.5 7.5c.6-.8 1.6-1.3 2.5-1.3"/></svg></span>
+          <h3>泡泡形态</h3><p>border-radius: 50% 的果冻泡泡带高光与内阴影，漂浮动画让界面像汽水一样冒泡。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8z"/></svg></span>
+          <h3>星光辉光</h3><p>四角星贴纸周期闪烁，霓虹 drop-shadow 辉光包裹交互元素——乐观到发光的科技味。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>顶部 50% 白色高光叠层 = 标志性的玻璃糖果按钮。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">主要动作</button>
+        <button class="btn btn-secondary" type="button">镀铬按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn btn-primary" type="button" disabled>加载中…</button>
+        <label class="switch"><input type="checkbox" checked>闪光模式</label>
+        <span class="badge">Holo 徽章</span>
+        <span class="badge chrome">CHROME</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>加入千禧俱乐部</h2><p>输入框聚焦时会泛起粉色霓虹光晕。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="yk-nick">昵称</label><input type="text" id="yk-nick" name="nick" placeholder="例：cyber_桃子_2000"></div>
+          <div class="field"><label for="yk-mail">电子邮箱</label><input type="email" id="yk-mail" name="mail" placeholder="you@millennium.net"></div>
+          <div class="field full"><label for="yk-wish">你的千禧愿望</label><textarea id="yk-wish" name="wish" placeholder="写下你想带回 2000 年的东西：翻盖手机壁纸、水晶挂饰、还是会发光的鼠标垫……"></textarea></div>
+          <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:1rem">
+            <button class="btn btn-primary" type="submit">发送愿望</button>
+            <span class="hint">提交后将获得一枚虹彩会员徽章</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>霓虹双色 + 铬银紫罗兰，甜度拉满。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#FF69B4"></div><div class="t"><span>霓虹粉</span><code>#FF69B4</code></div></div>
+        <div class="swatch"><div class="c" style="background:#00FFFF"></div><div class="t"><span>赛博青</span><code>#00FFFF</code></div></div>
+        <div class="swatch"><div class="c" style="background:#C0C0C0"></div><div class="t"><span>镀铬银</span><code>#C0C0C0</code></div></div>
+        <div class="swatch"><div class="c" style="background:#9400D3"></div><div class="t"><span>千禧紫</span><code>#9400D3</code></div></div>
+        <div class="swatch"><div class="c" style="background:#C71585"></div><div class="t"><span>深粉行动色</span><code>#C71585</code></div></div>
+        <div class="swatch"><div class="c" style="background:#2E0A47"></div><div class="t"><span>夜幕紫墨</span><code>#2E0A47</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Orbitron 的未来感字骨 + Nunito 的圆润正文。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · Orbitron 900 · 43px（铬面渐变）</span><span class="t-display">MILLENNIUM 2000</span></div>
+        <div class="type-row"><span class="spec">Heading · Orbitron 700 · 22px</span><span class="t-heading">霓虹辉光标题</span></div>
+        <div class="type-row"><span class="spec">Body · Nunito 600 · 16px</span><span class="t-body">Y2K 不是复古，而是那个年代对未来的想象：透明彩壳、镀铬曲面、以及相信一切都会闪闪发光的乐观主义。</span></div>
+        <div class="type-row"><span class="spec">Label · Orbitron 700 · 12px</span><span class="t-label">DIAL-UP · 56K · ONLINE</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18.5 9.4l-4.7 1.8L12 15.8l-1.8-4.6L5.5 9.4l4.7-1.8z"/></svg>Y2K 千禧美学</span>
+      <nav aria-label="页脚导航"><a href="#features">特性</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem">© 2026 Y2K Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 40 生成</p>
+  </div>
+</footer>
+</body>
+</html>

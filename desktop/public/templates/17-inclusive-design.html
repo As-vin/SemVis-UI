@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 包容性设计 · 风格演示</title>
+<meta name="description" content="包容性设计风格演示：WCAG AAA 7:1 高对比、符号与图案双重编码、4px 可见焦点环、大字号与全键盘可达的普适界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --contrast-ratio:7; --wcag-level:"AAA"; --touch-target:48px; --focus-ring:4px;
+  --color-text:#111827; --color-muted:#374151; --color-bg:#FFFFFF; --color-surface:#F3F4F6;
+  --color-primary:#1E40AF; --color-primary-dark:#16308C; --color-success:#166534; --color-error:#991B1B; --color-warn:#92400E;
+  --focus-color:#1E40AF; --line:#D1D5DB; --radius:8px;
+  --font-body:'Atkinson Hyperlegible',system-ui,sans-serif; --font-display:'Inter','Atkinson Hyperlegible',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:18px;line-height:1.65;color:var(--color-text);background:var(--color-bg)}
+a{color:var(--color-primary);text-underline-offset:3px}
+:focus-visible{outline:var(--focus-ring) solid var(--focus-color);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-70px;z-index:99;background:var(--color-primary);color:#fff;padding:12px 20px;border-radius:8px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus-visible{top:12px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* 顶部导航 */
+header{border-bottom:3px solid var(--color-text);background:var(--color-bg)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:20px;color:var(--color-text);text-decoration:none}
+.brand svg{color:var(--color-primary)}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:var(--touch-target);padding:8px 14px;border-radius:var(--radius);color:var(--color-text);text-decoration:none;font-weight:700}
+.nav-links a:hover{background:var(--color-surface);text-decoration:underline}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--touch-target);padding:10px 24px;border-radius:var(--radius);border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:background-color .2s,color .2s,transform .1s}
+.btn-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+.btn-primary:hover{background:var(--color-primary-dark)}
+.btn-secondary{background:#fff;color:var(--color-primary);border-color:var(--color-primary)}
+.btn-secondary:hover{background:#EFF3FE}
+.btn-ghost{background:transparent;color:var(--color-primary);border-color:transparent;text-decoration:underline}
+.btn-ghost:hover{background:var(--color-surface)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{background:#E5E7EB;color:#6B7280;border-color:#E5E7EB;cursor:not-allowed;transform:none}
+/* Hero */
+.hero{padding:56px 0 64px;background:linear-gradient(180deg,#fff 0%,#F3F4F6 100%);border-bottom:3px solid var(--color-text)}
+.hero-grid{display:grid;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--color-primary);background:#EFF3FE;border:2px solid var(--color-primary);border-radius:999px;padding:6px 16px;font-size:16px}
+h1{font-family:var(--font-display);font-weight:800;font-size:clamp(2.25rem,5.5vw,3.5rem);line-height:1.15;letter-spacing:-.01em;margin:20px 0 16px}
+.hero p{max-width:36em;color:var(--color-muted);margin:0 0 28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.demo-panel{background:#fff;border:3px solid var(--color-text);border-radius:16px;padding:24px;box-shadow:8px 8px 0 rgba(17,24,39,.12)}
+.ratio-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.ratio-card{font-family:var(--font-display);font-weight:800;font-size:40px;background:var(--color-text);color:#fff;border-radius:12px;padding:10px 22px;line-height:1.1}
+.ratio-note{font-weight:700}
+.focus-demo{outline:var(--focus-ring) solid var(--focus-color);outline-offset:3px}
+.status{display:flex;align-items:center;gap:10px;border:2px solid;border-radius:var(--radius);padding:10px 14px;font-weight:700;margin-top:10px}
+.st-ok{background-color:#F0FDF4;background-image:repeating-linear-gradient(45deg,rgba(22,101,52,.12) 0 6px,transparent 6px 12px);border-color:var(--color-success);color:var(--color-success)}
+.st-warn{background-color:#FFFBEB;background-image:radial-gradient(rgba(146,64,14,.25) 1.5px,transparent 1.6px);background-size:10px 10px;border-color:var(--color-warn);color:var(--color-warn)}
+.st-err{background-color:#FEF2F2;background-image:repeating-linear-gradient(-45deg,rgba(153,27,27,.12) 0 4px,transparent 4px 9px);border-color:var(--color-error);color:var(--color-error)}
+/* 信息条 */
+.meta{padding:26px 0;border-bottom:2px solid var(--line)}
+.chips{display:flex;gap:12px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--color-surface);border:2px solid var(--color-text);border-radius:999px;padding:8px 16px;font-weight:700;font-size:16px}
+.chip b{color:var(--color-primary)}
+/* 区块通用 */
+section{padding:56px 0}
+h2{font-family:var(--font-display);font-weight:800;font-size:clamp(1.6rem,3vw,2rem);margin:0 0 8px}
+.lead{color:var(--color-muted);margin:0 0 32px;max-width:40em}
+/* 特性卡片 */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:#fff;border:3px solid var(--color-text);border-radius:14px;padding:26px;box-shadow:6px 6px 0 rgba(30,64,175,.15);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:8px 10px 0 rgba(30,64,175,.2)}
+.card .ico{width:56px;height:56px;border-radius:12px;display:grid;place-items:center;background:#EFF3FE;color:var(--color-primary);border:2px solid var(--color-primary);margin-bottom:16px}
+.card h3{font-family:var(--font-display);font-size:22px;margin:0 0 8px}
+.card p{margin:0;color:var(--color-muted)}
+/* 控件 */
+.controls{background:var(--color-surface);border-block:2px solid var(--line)}
+.ctrl-row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:var(--touch-target);cursor:pointer;font-weight:700}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.track{width:78px;height:40px;border-radius:24px;border:2px solid var(--color-text);background:#fff;position:relative;transition:background-color .2s;flex:none}
+.track::before{content:"关";position:absolute;right:11px;top:50%;translate:0 -50%;font-size:15px;font-weight:700;color:var(--color-text)}
+.track::after{content:"";position:absolute;left:4px;top:50%;translate:0 -50%;width:28px;height:28px;border-radius:50%;background:var(--color-text);transition:left .2s}
+.switch input:checked + .track{background:var(--color-primary);border-color:var(--color-primary)}
+.switch input:checked + .track::before{content:"开";left:13px;right:auto;color:#fff}
+.switch input:checked + .track::after{left:42px;background:#fff}
+.switch input:focus-visible + .track{outline:var(--focus-ring) solid var(--focus-color);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:#EFF3FE;color:var(--color-primary);border:2px solid var(--color-primary);border-radius:999px;padding:6px 14px;font-weight:700;font-size:16px}
+/* 表单 */
+.form{max-width:640px}
+.field{margin-bottom:22px}
+.field label{display:block;font-weight:700;margin-bottom:8px}
+.req{color:var(--color-error);font-size:16px}
+.hint{display:block;color:var(--color-muted);font-size:16px;margin-top:6px}
+input[type=text],input[type=email],textarea{width:100%;min-height:var(--touch-target);padding:12px 14px;font:inherit;color:var(--color-text);background:#fff;border:2px solid var(--color-muted);border-radius:var(--radius)}
+textarea{min-height:130px;resize:vertical}
+input:hover,textarea:hover{border-color:var(--color-text)}
+/* 配色板 */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.swatch{border:2px solid var(--color-text);border-radius:12px;overflow:hidden;background:#fff}
+.swatch .color{height:84px;border-bottom:2px solid var(--color-text)}
+.swatch figcaption{padding:10px 12px;font-size:16px}
+.swatch code{font-weight:700;display:block}
+/* 字体级阶 */
+.type-list{display:grid;gap:22px;margin-top:26px}
+.type-item{border-left:6px solid var(--color-primary);padding-left:18px}
+.type-note{display:block;color:var(--color-muted);font-size:16px;margin-top:4px}
+.t-display{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3rem);line-height:1.1}
+.t-heading{font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.25}
+.t-body{font-size:18px}
+.t-label{font-weight:700;font-size:16px;letter-spacing:.04em}
+/* 页脚 */
+footer{background:var(--color-text);color:#F9FAFB;padding:44px 0;margin-top:24px}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.foot .brand{color:#fff}
+.foot .brand svg{color:#93C5FD}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.foot-links a{color:#DBEAFE;display:inline-flex;min-height:var(--touch-target);align-items:center;padding:8px 12px;border-radius:8px}
+.foot small{display:block;width:100%;color:#D1D5DB;font-size:16px;margin-top:8px}
+:focus-visible{scroll-margin-top:20px}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (forced-colors:active){.card,.demo-panel{box-shadow:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6.5 10.2 12 11.4l5.5-1.2M12 11.4v4.1M12 15.5l-2.6 4M12 15.5l2.6 4"/></svg>
+      普适界面 · 包容性设计
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#features">核心特性</a></li>
+        <li><a href="#controls">控件</a></li>
+        <li><a href="#form-demo">表单</a></li>
+        <li><a href="#palette">配色</a></li>
+        <li><a class="btn btn-primary" href="#form-demo">立即体验</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          WCAG AAA · 人人可用
+        </span>
+        <h1 id="hero-title">为每一个人设计，一个都不能少</h1>
+        <p>以 7:1 超高对比、符号与图案双重编码、4px 可见焦点环和 48px 触控目标，让视障、色弱、键盘与读屏用户都能顺畅完成每一次操作。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">开始无障碍之旅</a>
+          <a class="btn btn-secondary" href="#type">阅读设计准则</a>
+        </div>
+      </div>
+      <div class="demo-panel">
+        <div class="ratio-row">
+          <span class="ratio-card">7:1</span>
+          <span class="ratio-note">正文对比度 · AAA 级</span>
+          <button type="button" class="btn btn-secondary focus-demo">焦点环 4px</button>
+        </div>
+        <p class="status st-ok"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>成功 · 资料已通过审核</p>
+        <p class="status st-warn"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.9 18.4a1.9 1.9 0 0 0 1.6 2.9h17a1.9 1.9 0 0 0 1.6-2.9L13.7 3.9a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>警告 · 请补充联系方式</p>
+        <p class="status st-err"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>错误 · 证件号码校验未通过</p>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-labelledby="meta-title">
+    <div class="wrap">
+      <h2 id="meta-title" class="sr-only">风格信息</h2>
+      <ul class="chips">
+        <li class="chip"><b>类别</b>通用风格</li>
+        <li class="chip"><b>年代</b>普适 · Universal</li>
+        <li class="chip"><b>复杂度</b>低</li>
+        <li class="chip"><b>最适合</b>政务 / 医疗 / 教育 / 金融</li>
+      </ul>
+    </div>
+  </section>
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">核心特性</h2>
+      <p class="lead">包容性设计不是附加项，而是从第一像素起就把差异纳入考量。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          <h3>7:1 高对比</h3>
+          <p>正文与背景对比度不低于 7:1，弱视用户与强光环境下依旧清晰可读，永不牺牲文字。</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><path d="M12 14.5 8.5 20.5h7L12 14.5Z"/></svg></span>
+          <h3>非纯色指示</h3>
+          <p>状态同时用图标、文字与条纹、圆点等图案编码，色觉障碍用户不再被红绿绑架。</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></span>
+          <h3>键盘 · 读屏 · 触觉</h3>
+          <p>全键盘可达、语义化标签与 aria 属性，配合 48px 触控目标、振动反馈与语音引导。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls" class="controls" aria-labelledby="controls-title">
+    <div class="wrap">
+      <h2 id="controls-title">按钮与控件</h2>
+      <p class="lead">悬停、按下、禁用状态一目了然；开关用「开 / 关」文字标注，不只靠颜色。</p>
+      <div class="ctrl-row">
+        <button type="button" class="btn btn-primary">主按钮</button>
+        <button type="button" class="btn btn-secondary">次按钮</button>
+        <button type="button" class="btn btn-ghost">幽灵按钮</button>
+        <button type="button" class="btn btn-primary" disabled>禁用状态</button>
+      </div>
+      <div class="ctrl-row">
+        <label class="switch"><input type="checkbox" checked><span class="track" aria-hidden="true"></span>高对比模式</label>
+        <span class="badge"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.9 6.3 6.6.7-5 4.6 1.4 6.6L12 16.9 6.1 20.2l1.4-6.6-5-4.6 6.6-.7L12 2Z"/></svg>AAA 认证</span>
+      </div>
+    </div>
+  </section>
+  <section id="form-demo" aria-labelledby="form-title">
+    <div class="wrap">
+      <h2 id="form-title">表单示例</h2>
+      <p class="lead">每个输入框都有可见标签与说明，必填项用文字标注，焦点状态清晰可见。</p>
+      <form class="form" action="#" method="post">
+        <div class="field">
+          <label for="f-name">姓名 <span class="req">（必填）</span></label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-mail">电子邮箱 <span class="req">（必填）</span></label>
+          <input type="email" id="f-mail" name="email" autocomplete="email" required>
+          <span class="hint">仅用于回复您的反馈，不会用于营销。</span>
+        </div>
+        <div class="field">
+          <label for="f-msg">反馈内容</label>
+          <textarea id="f-msg" name="message" placeholder="请描述您在使用中遇到的障碍…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">提交反馈</button>
+      </form>
+    </div>
+  </section>
+  <section id="palette" class="controls" aria-labelledby="palette-title">
+    <div class="wrap">
+      <h2 id="palette-title">配色板</h2>
+      <p class="lead">高明度差的主色板，红绿永远与符号同行。</p>
+      <div class="swatches">
+        <figure class="swatch"><div class="color" style="background:#111827"></div><figcaption>墨黑 · 正文<code>#111827</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#FFFFFF"></div><figcaption>纯白 · 底色<code>#FFFFFF</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#1E40AF"></div><figcaption>权威蓝 · 主色<code>#1E40AF</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#166534"></div><figcaption>森林绿 · 成功<code>#166534</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#991B1B"></div><figcaption>砖红 · 错误<code>#991B1B</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#92400E"></div><figcaption>琥珀褐 · 警示<code>#92400E</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type" aria-labelledby="type-title">
+    <div class="wrap">
+      <h2 id="type-title">字体级阶</h2>
+      <div class="type-list">
+        <div class="type-item"><span class="t-display">清晰即尊重</span><span class="type-note">显示级 · Inter ExtraBold · clamp(38–48px)</span></div>
+        <div class="type-item"><span class="t-heading">让信息触手可及</span><span class="type-note">标题 · Inter Bold · 28px</span></div>
+        <div class="type-item"><span class="t-body">正文使用 Atkinson Hyperlegible，为低视力读者优化字形区分度，行高 1.65。</span><span class="type-note">正文 · Atkinson Hyperlegible Regular · 18px</span></div>
+        <div class="type-item"><span class="t-label">表单标签 · FORM LABEL</span><span class="type-note">标签 · Atkinson Hyperlegible Bold · 16px</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="7.2" r="1.4" fill="currentColor" stroke="none"/><path d="M6.5 10.2 12 11.4l5.5-1.2M12 11.4v4.1M12 15.5l-2.6 4M12 15.5l2.6 4"/></svg>
+      普适界面
+    </a>
+    <ul class="foot-links">
+      <li><a href="#">无障碍声明</a></li>
+      <li><a href="#">键盘快捷键</a></li>
+      <li><a href="#">联系我们</a></li>
+    </ul>
+    <small>© 2026 普适界面 · 用高对比传递尊重 ｜ 由 UI/UX Pro Max 风格库 · 编号 17 生成</small>
+  </div>
+</footer>
+</body>
+</html>

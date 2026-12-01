@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>69 包豪斯 · 风格演示</title>
+<meta name="description" content="包豪斯移动端风格：三原色色块、严格几何形、硬偏移阴影与机械按压反馈。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-red:#D02020; --color-blue:#1040C0; --color-yellow:#F0C020;
+  --color-bg:#F0F0F0; --color-fg:#121212; --color-muted:#E0E0E0;
+  --border-width:2px; --shadow-hard:4px 4px 0px 0px #121212;
+  --radius-block:0px; --radius-pill:9999px;
+  --font-display:"Outfit","Microsoft YaHei",sans-serif; --font-weight-hero:900;
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:none}
+body{background:#1A1A1C;font-family:var(--font-display);color:var(--color-fg);font-size:16px;line-height:1.6;
+  display:flex;justify-content:center;padding:28px 12px;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-blue);outline-offset:3px}
+/* ── 手机框 ── */
+.phone{width:100%;max-width:430px;background:var(--color-fg);border-radius:44px;padding:10px;
+  box-shadow:14px 14px 0 var(--color-red);flex:none;height:fit-content}
+.screen{background:var(--color-bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 8px;font-weight:700;font-size:14px}
+.statusbar .sb-ic{display:flex;gap:6px;align-items:center}
+.home-indicator{width:120px;height:5px;background:var(--color-fg);margin:10px auto 12px;border-radius:var(--radius-pill)}
+/* ── 应用导航 ── */
+header{border-bottom:var(--border-width) solid var(--color-fg);background:var(--color-bg)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 10px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:19px;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none}
+nav ul{display:flex;gap:8px;list-style:none;padding:0 18px 12px;flex-wrap:wrap}
+nav ul a{font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;padding:7px 13px;border:var(--border-width) solid var(--color-fg);border-radius:var(--radius-pill);background:#FFF}
+nav ul a:active{background:var(--color-yellow);transform:translate(1px,1px)}
+main{display:flex;flex-direction:column}
+section{padding:26px 18px;border-bottom:var(--border-width) solid var(--color-fg)}
+h2{font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:-.02em;margin-bottom:6px}
+.sec-sub{font-size:13.5px;font-weight:500;color:#454545;margin-bottom:16px}
+/* 点阵网格背景 */
+.dots{background-image:radial-gradient(var(--color-fg) 1.1px,transparent 1.1px);background-size:14px 14px}
+/* ── 按钮 ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-display);font-weight:900;font-size:15px;text-transform:uppercase;letter-spacing:.02em;
+  min-height:48px;padding:12px 22px;border:var(--border-width) solid var(--color-fg);border-radius:var(--radius-pill);
+  background:var(--color-red);color:#FFF;cursor:pointer;text-decoration:none;box-shadow:var(--shadow-hard)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.blue{background:var(--color-blue)}
+.btn.secondary{background:var(--color-yellow);color:var(--color-fg)}
+.btn.ghost{background:#FFF;color:var(--color-fg)}
+.btn:disabled{background:var(--color-muted);color:#666;box-shadow:none;cursor:not-allowed;border-color:#666}
+.btn:disabled:active{transform:none}
+.btn.block{display:flex;width:100%}
+/* ── Hero ── */
+.hero{padding:30px 18px 34px}
+.eyebrow{display:inline-block;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.14em;background:var(--color-fg);color:var(--color-bg);padding:6px 12px;margin-bottom:16px}
+.hero h1{font-weight:var(--font-weight-hero);font-size:clamp(40px,11vw,52px);line-height:.95;text-transform:uppercase;letter-spacing:-.03em;margin-bottom:16px}
+.hero h1 .r{color:var(--color-red)}.hero h1 .b{color:var(--color-blue)}
+.hero .sub{font-size:16px;font-weight:500;color:#333;margin-bottom:20px;max-width:30em}
+.hero-actions{display:flex;flex-direction:column;gap:12px}
+.geo{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:end}
+.geo>div{border:var(--border-width) solid var(--color-fg);box-shadow:var(--shadow-hard)}
+.geo .circle{aspect-ratio:1;border-radius:50%;background:var(--color-red)}
+.geo .square{aspect-ratio:1;background:var(--color-blue)}
+.geo .tri{aspect-ratio:1;background:var(--color-yellow);clip-path:polygon(50% 0,100% 100%,0 100%);border:none;box-shadow:none;position:relative}
+/* ── 信息条 ── */
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:12.5px;text-transform:uppercase;border:var(--border-width) solid var(--color-fg);padding:8px 12px;background:#FFF;box-shadow:3px 3px 0 var(--color-fg)}
+.chip b{color:var(--color-red);margin-right:5px}
+/* ── 特性卡片 ── */
+.cards{display:flex;flex-direction:column;gap:16px}
+.card{background:#FFF;border:var(--border-width) solid var(--color-fg);border-radius:var(--radius-block);box-shadow:var(--shadow-hard)}
+.card:active{transform:translate(2px,2px);box-shadow:none}
+.card .head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:var(--border-width) solid var(--color-fg)}
+.card:nth-child(1) .head{background:var(--color-red);color:#FFF}
+.card:nth-child(2) .head{background:var(--color-blue);color:#FFF}
+.card:nth-child(3) .head{background:var(--color-yellow);color:var(--color-fg)}
+.card h3{font-weight:900;font-size:17px;text-transform:uppercase}
+.card p{padding:14px 16px;font-size:15px;color:#333}
+/* ── 控件 ── */
+.controls{display:flex;flex-direction:column;gap:14px}
+.ctl-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.switch-row{display:flex;align-items:center;gap:12px;border:var(--border-width) solid var(--color-fg);background:#FFF;padding:12px 14px;box-shadow:var(--shadow-hard)}
+.switch{appearance:none;width:60px;height:32px;border:var(--border-width) solid var(--color-fg);background:#FFF;position:relative;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;background:var(--color-red)}
+.switch:checked{background:var(--color-yellow)}
+.switch:checked::after{transform:translateX(28px);background:var(--color-blue)}
+.switch-row label{font-weight:700;font-size:14px;text-transform:uppercase;cursor:pointer}
+.tag{font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:6px 12px;border:var(--border-width) solid var(--color-fg);background:var(--color-yellow)}
+.tag.red{background:var(--color-red);color:#FFF}
+/* ── 表单 ── */
+form{border:var(--border-width) solid var(--color-fg);background:#FFF;padding:20px 16px;box-shadow:var(--shadow-hard)}
+.field{margin-bottom:16px}
+label.f{display:block;font-weight:900;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:7px}
+input[type=text],input[type=email],textarea{width:100%;min-height:48px;border:var(--border-width) solid var(--color-fg);border-radius:var(--radius-block);background:var(--color-bg);padding:12px 13px;font-family:var(--font-display);font-size:16px;color:var(--color-fg)}
+input::placeholder,textarea::placeholder{color:#5A5A5A}
+input:focus-visible,textarea:focus-visible{outline:none;box-shadow:4px 4px 0 var(--color-yellow);border-color:var(--color-blue)}
+textarea{min-height:96px;resize:vertical}
+/* ── 配色板 ── */
+.palette{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.swatch{border:var(--border-width) solid var(--color-fg);background:#FFF;box-shadow:3px 3px 0 var(--color-fg)}
+.swatch .block{height:64px}
+.swatch figcaption{font-weight:700;font-size:12.5px;padding:8px 10px;border-top:var(--border-width) solid var(--color-fg);display:flex;justify-content:space-between;text-transform:uppercase}
+.swatch code{font-family:inherit;color:#454545}
+/* ── 字体级阶 ── */
+.type-row{padding:14px 0;border-bottom:1px solid #B9B9B9}
+.type-meta{display:block;font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:#454545;margin-bottom:5px}
+.t-display{font-weight:900;font-size:40px;line-height:.95;text-transform:uppercase;letter-spacing:-.03em}
+.t-h{font-weight:900;font-size:24px;text-transform:uppercase}
+.t-body{font-size:16px;font-weight:500}
+.t-label{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.16em}
+/* ── 页脚 ── */
+footer{background:var(--color-fg);color:var(--color-bg);padding:24px 18px}
+.foot-brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:17px;text-transform:uppercase;margin-bottom:14px}
+footer ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+footer a{font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;color:var(--color-bg);border-bottom:2px solid var(--color-yellow)}
+footer a:active{color:var(--color-yellow)}
+.legal{font-size:12px;color:#B5B5B5;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="screen">
+    <div class="statusbar" aria-hidden="true">
+      <span>9:41</span>
+      <span class="sb-ic">
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="currentColor" aria-hidden="true"><rect x="0" y="8" width="3" height="4"/><rect x="4.5" y="5" width="3" height="7"/><rect x="9" y="2" width="3" height="10"/><rect x="13" y="0" width="3" height="12" opacity=".35"/></svg>
+        <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="1" y="1.5" width="17" height="9" rx="2"/><rect x="3" y="3.5" width="10" height="5" fill="currentColor" stroke="none"/><path d="M20 4.5v3" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <header>
+      <div class="nav-top">
+        <a class="brand" href="#top" id="top">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5" fill="#D02020" stroke="#121212"/><rect x="13" y="3" width="8" height="8" fill="#1040C0" stroke="#121212"/><path d="M12 21l-5-8h10z" fill="#F0C020" stroke="#121212"/></svg>
+          包豪斯站
+        </a>
+        <a class="btn secondary" style="min-height:40px;padding:8px 16px;box-shadow:3px 3px 0 var(--color-fg)" href="#form">入学</a>
+      </div>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#feature">车间</a></li>
+          <li><a href="#controls">构成</a></li>
+          <li><a href="#palette">色彩</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main>
+      <section class="hero dots" aria-labelledby="hero-title">
+        <span class="eyebrow">1919 · 魏玛造物学校</span>
+        <h1 id="hero-title">形式<br><span class="r">追随</span><br><span class="b">功能</span></h1>
+        <p class="sub">圆、方、三角与红、蓝、黄——用最少的几何词汇，说清一切结构。没有渐变，没有圆角卡片，只有诚实的材料与机械的按压。</p>
+        <div class="hero-actions">
+          <a class="btn block" href="#feature">进入车间</a>
+          <a class="btn ghost block" href="#palette">查看构成</a>
+        </div>
+        <div class="geo" aria-hidden="true">
+          <div class="circle"></div>
+          <div class="square"></div>
+          <div class="tri"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="meta-title">
+        <h2 id="meta-title">风格档案</h2>
+        <p class="sec-sub">来自风格库的登记卡片</p>
+        <div class="chips">
+          <span class="chip"><b>类别</b>移动端</span>
+          <span class="chip"><b>年代</b>1919 包豪斯运动</span>
+          <span class="chip"><b>复杂度</b>中</span>
+          <span class="chip"><b>最适合</b>个性化应用 · 品牌向界面 · 引导流程</span>
+        </div>
+      </section>
+
+      <section id="feature" aria-labelledby="feature-title">
+        <h2 id="feature-title">三个车间</h2>
+        <p class="sec-sub">每张卡片都有 2px 黑边与 4px 硬阴影</p>
+        <div class="cards">
+          <article class="card">
+            <div class="head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+              <h3>几何词汇</h3>
+            </div>
+            <p>界面元素只允许圆与方两种母形：卡片直角，按钮全圆角药丸，图形装饰用纯色几何块。</p>
+          </article>
+          <article class="card">
+            <div class="head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><line x1="4" y1="12" x2="20" y2="12"/></svg>
+              <h3>硬阴影结构</h3>
+            </div>
+            <p>4px×4px 的纯黑偏移阴影不做任何模糊，按下时元素位移 2px、阴影归零，像压下一枚铅字。</p>
+          </article>
+          <article class="card">
+            <div class="head">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l8 16H4z"/></svg>
+              <h3>原色配块</h3>
+            </div>
+            <p>红 #D02020、蓝 #1040C0、黄 #F0C020 三原色承担全部情绪，灰白画布负责秩序。</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">按钮与控件</h2>
+        <p class="sec-sub">0ms 过渡 · 机械按压反馈</p>
+        <div class="controls">
+          <div class="ctl-row">
+            <button class="btn" type="button">主按钮</button>
+            <button class="btn secondary" type="button">次按钮</button>
+          </div>
+          <div class="ctl-row">
+            <button class="btn ghost" type="button">幽灵按钮</button>
+            <button class="btn" type="button" disabled>停用</button>
+          </div>
+          <div class="switch-row">
+            <input class="switch" type="checkbox" id="grid-toggle" checked>
+            <label for="grid-toggle">点阵网格底纹</label>
+          </div>
+          <div class="ctl-row">
+            <span class="tag">构成课</span>
+            <span class="tag red">新学期</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="form" aria-labelledby="form-title">
+        <h2 id="form-title">入学登记</h2>
+        <p class="sec-sub">魏玛校区 · 1919 级</p>
+        <form action="#" method="post">
+          <div class="field">
+            <label class="f" for="name">姓名</label>
+            <input type="text" id="name" name="name" placeholder="例如：康定斯基" autocomplete="name">
+          </div>
+          <div class="field">
+            <label class="f" for="email">电子邮箱</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label class="f" for="msg">志愿车间</label>
+            <textarea id="msg" name="msg" placeholder="金工 / 织造 / 印刷 / 舞台……"></textarea>
+          </div>
+          <button class="btn blue block" type="submit">递交申请</button>
+        </form>
+      </section>
+
+      <section id="palette" aria-labelledby="palette-title">
+        <h2 id="palette-title">配色板</h2>
+        <p class="sec-sub">三原色 + 画布与油墨</p>
+        <div class="palette">
+          <figure class="swatch"><div class="block" style="background:#D02020"></div><figcaption>原色红 <code>#D02020</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#1040C0"></div><figcaption>原色蓝 <code>#1040C0</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#F0C020"></div><figcaption>原色黄 <code>#F0C020</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#F0F0F0"></div><figcaption>画布灰白 <code>#F0F0F0</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#121212"></div><figcaption>油墨黑 <code>#121212</code></figcaption></figure>
+          <figure class="swatch"><div class="block" style="background:#E0E0E0"></div><figcaption>次级灰 <code>#E0E0E0</code></figcaption></figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="type-title" style="border-bottom:none">
+        <h2 id="type-title">字体级阶</h2>
+        <p class="sec-sub">Outfit 全家桶 · 大写紧字距</p>
+        <div class="type-row"><span class="type-meta">显示级 · Outfit 900 / 40px</span><p class="t-display">构成主义</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Outfit 900 / 24px</span><p class="t-h">第三车间公告</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Outfit 500 / 16px</span><p class="t-body">正文保持中等字重与充足行高，让强烈的标题与色块之间有呼吸的秩序。</p></div>
+        <div class="type-row" style="border-bottom:none"><span class="type-meta">标签 · Outfit 700 / 12px</span><p class="t-label">WERKSTATT · NO.69</p></div>
+      </section>
+    </main>
+    <footer>
+      <div class="foot-brand">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="4.5" fill="#D02020"/><rect x="13" y="3" width="8" height="8" fill="#1040C0"/><path d="M12 21l-5-8h10z" fill="#F0C020"/></svg>
+        包豪斯站
+      </div>
+      <ul>
+        <li><a href="#feature">课程</a></li>
+        <li><a href="#form">招生</a></li>
+        <li><a href="#palette">档案</a></li>
+      </ul>
+      <div class="legal">
+        <span>© 2026 包豪斯站 · 形式追随功能</span>
+        <span>由 UI/UX Pro Max 风格库 · 编号 69 生成</span>
+      </div>
+    </footer>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </div>
+</div>
+</body>
+</html>

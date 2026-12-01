@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 瑞士现代主义 2.0 · 风格演示</title>
+<meta name="description" content="瑞士现代主义 2.0 风格演示：严格 12 栏网格、数学化间距、非对称构图与单一强调色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grid-columns:12;
+  --grid-gap:1rem;          /* 8px 基准单位 × 2 */
+  --base-unit:8px;
+  --font-primary:'Inter','Helvetica Neue',Helvetica,'PingFang SC','Microsoft YaHei',sans-serif;
+  --color-text:#000000;
+  --color-bg:#FFFFFF;
+  --color-surface:#F5F5F5;
+  --accent:#E30613;         /* 唯一强调色 */
+  --rule:1px solid #000000;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-primary);font-size:16px;line-height:1.6;color:var(--color-text);background:var(--color-bg)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 calc(var(--base-unit)*3)}
+.grid{display:grid;grid-template-columns:repeat(var(--grid-columns),1fr);gap:var(--grid-gap)}
+[class*="col-"]{grid-column:1 / -1}
+@media(min-width:820px){
+  .col-4{grid-column:span 4}.col-5{grid-column:span 5}.col-6{grid-column:span 6}
+  .col-7{grid-column:span 7}.col-8{grid-column:span 8}.col-12{grid-column:1 / -1}
+  .off-2{grid-column-start:3}.off-8{grid-column-start:9}
+}
+.num{font-weight:900;font-size:14px;letter-spacing:.1em;color:var(--accent)}
+/* ── 顶部导航 ── */
+header{border-bottom:var(--rule);background:var(--color-bg);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:calc(var(--base-unit)*3);height:64px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:18px;letter-spacing:.02em;text-decoration:none;margin-right:auto}
+.brand svg{color:var(--accent)}
+.nav a.lnk{display:none;text-decoration:none;font-size:15px;font-weight:500;border-bottom:2px solid transparent;padding-bottom:2px}
+.nav a.lnk:hover{border-bottom-color:var(--accent)}
+@media(min-width:760px){.nav a.lnk{display:inline}}
+/* 按钮：直角、瞬时、黑白 + 红 */
+.btn{display:inline-block;font:700 15px/1 var(--font-primary);padding:14px 26px;border:2px solid var(--color-text);background:var(--color-text);color:#fff;text-decoration:none;cursor:pointer;border-radius:0;transition:none}
+.btn:hover{background:var(--accent);border-color:var(--accent)}
+.btn:active{background:#000;border-color:#000}
+.btn-secondary{background:var(--color-bg);color:var(--color-text)}
+.btn-secondary:hover{background:var(--color-text);color:#fff;border-color:var(--color-text)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--color-text);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.btn-ghost:hover{color:var(--accent)}
+.btn:disabled{background:var(--color-surface);border-color:#767676;color:#767676;cursor:not-allowed}
+/* ── 区块1 Hero：非对称网格 ── */
+.hero{padding:calc(var(--base-unit)*10) 0 calc(var(--base-unit)*8);border-bottom:var(--rule)}
+.eyebrow{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.35em;margin-bottom:calc(var(--base-unit)*3)}
+.eyebrow::before{content:"";display:inline-block;width:32px;height:13px;background:var(--accent);margin-right:12px;vertical-align:-1px}
+h1{font-weight:900;font-size:clamp(44px,8vw,92px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+.hero .lead{font-size:18px;line-height:1.7;margin-top:calc(var(--base-unit)*3)}
+.hero-cta{display:flex;gap:calc(var(--base-unit)*2);flex-wrap:wrap;margin-top:calc(var(--base-unit)*4)}
+.hero-meta{border-top:var(--rule);padding-top:calc(var(--base-unit)*2);font-size:14px;line-height:1.7;margin-top:calc(var(--base-unit)*5)}
+.hero-meta strong{display:block;font-weight:700}
+/* 网格可视化装饰 */
+.grid-viz{margin-top:calc(var(--base-unit)*6);height:120px;background:repeating-linear-gradient(90deg,var(--color-surface) 0,var(--color-surface) calc((100% - 11*var(--grid-gap))/12),transparent 0,transparent calc((100% - 11*var(--grid-gap))/12 + var(--grid-gap)));position:relative}
+.grid-viz i{position:absolute;top:0;left:calc(8*(100% + var(--grid-gap))/12);width:calc((100% - 11*var(--grid-gap))/12);height:56px;background:var(--accent)}
+/* ── 区块2 风格信息条 ── */
+.info{border-bottom:var(--rule);background:var(--color-surface)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:0}
+@media(min-width:820px){.chips{grid-template-columns:repeat(4,1fr)}}
+.chip{padding:calc(var(--base-unit)*2.5) calc(var(--base-unit)*2);border-left:var(--rule);font-size:14px;line-height:1.6}
+.chip:first-child{border-left:none}
+.chip b{display:block;font-size:12px;font-weight:700;letter-spacing:.25em;color:var(--accent)}
+@media(max-width:819px){.chip:nth-child(odd){border-left:none}.chip:nth-child(n+3){border-top:var(--rule)}}
+/* ── 小节标题 ── */
+section.pad{padding:calc(var(--base-unit)*9) 0;border-bottom:var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:calc(var(--base-unit)*5)}
+h2{font-weight:900;font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;line-height:1.2}
+.sec-head::after{content:"";flex:1;border-top:var(--rule);align-self:center}
+/* ── 区块3 特性卡片 ── */
+.card{border-top:4px solid var(--color-text);background:var(--color-bg);padding:calc(var(--base-unit)*3) 0}
+.card:hover{border-top-color:var(--accent)}
+.card .ic{width:48px;height:48px;border:var(--rule);display:grid;place-items:center;margin:calc(var(--base-unit)*2) 0}
+.card h3{font-size:19px;font-weight:700;margin-bottom:calc(var(--base-unit))}
+.card p{font-size:16px;line-height:1.7;color:#1a1a1a}
+.card .idx{font-weight:900;font-size:14px;color:var(--accent);letter-spacing:.1em}
+/* ── 区块4 控件 ── */
+.controls-demo{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--base-unit)*3);background:var(--color-surface);padding:calc(var(--base-unit)*4);border:var(--rule)}
+.toggle-field{display:flex;align-items:center;gap:12px}
+.toggle-input{position:absolute;opacity:0;width:48px;height:24px}
+.toggle{width:48px;height:24px;border:2px solid var(--color-text);background:var(--color-bg);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;background:var(--color-text)}
+.toggle-input:checked+.toggle::after{left:auto;right:2px;background:var(--accent)}
+.toggle-input:focus-visible+.toggle{outline:3px solid var(--accent);outline-offset:2px}
+.toggle-field label{margin:0;font-weight:500}
+.badge{display:inline-block;border:2px solid var(--color-text);padding:6px 12px;font-size:13px;font-weight:700;letter-spacing:.15em}
+.badge.red{border-color:var(--accent);color:var(--accent)}
+/* ── 区块5 表单 ── */
+form{display:grid;gap:calc(var(--base-unit)*3)}
+label{display:block;font-size:14px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+input,textarea{width:100%;font:400 16px/1.6 var(--font-primary);color:var(--color-text);background:var(--color-bg);border:var(--rule);border-radius:0;padding:14px 16px}
+input:hover,textarea:hover{background:var(--color-surface)}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+textarea{min-height:128px;resize:vertical}
+.form-note{font-size:14px;color:#1a1a1a;line-height:1.7;border-left:4px solid var(--accent);padding-left:16px}
+/* ── 区块6 配色板 ── */
+.swatches{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(2,1fr)}
+@media(min-width:820px){.swatches{grid-template-columns:repeat(4,1fr)}}
+.swatch{border:var(--rule)}
+.swatch .c{height:88px;border-bottom:var(--rule)}
+.swatch figcaption{padding:10px 12px;font-size:13px;line-height:1.5}
+.swatch code{display:block;font-size:12px;color:#1a1a1a}
+/* ── 区块7 字体级阶 ── */
+.type-row{border-top:var(--rule);padding:calc(var(--base-unit)*3) 0;display:grid;gap:8px}
+@media(min-width:820px){.type-row{grid-template-columns:220px 1fr;align-items:baseline}}
+.type-meta{font-size:13px;letter-spacing:.08em;color:#1a1a1a}
+.t-display{font-weight:900;font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.03em}
+.t-h{font-weight:700;font-size:28px;line-height:1.25}
+.t-body{font-size:16px;line-height:1.7;max-width:560px}
+.t-label{font-size:12px;font-weight:700;letter-spacing:.35em}
+/* ── 页脚 ── */
+footer{background:var(--color-text);color:#fff;padding:calc(var(--base-unit)*7) 0 calc(var(--base-unit)*5)}
+.f-grid{display:flex;flex-wrap:wrap;gap:calc(var(--base-unit)*4);justify-content:space-between}
+footer .brand{color:#fff}
+footer nav{display:flex;gap:24px;flex-wrap:wrap}
+footer a{font-size:14px;text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+footer :focus-visible{outline-color:#fff}
+.f-meta{margin-top:calc(var(--base-unit)*4);border-top:1px solid #444;padding-top:16px;font-size:13px;color:#d4d4d4;display:grid;gap:4px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>
+      瑞士现代主义 2.0
+    </a>
+    <a class="lnk" href="#features">网格原则</a>
+    <a class="lnk" href="#controls">控件</a>
+    <a class="lnk" href="#form">申请</a>
+    <a class="btn" href="#form">索取版式规范</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 区块1 Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="grid">
+        <div class="col-8">
+          <p class="eyebrow">GRID · TYPE · REASON</p>
+          <h1>秩序，<br>即是美。</h1>
+        </div>
+        <div class="col-4">
+          <p class="lead">12 栏网格、8px 基准间距、黑白高对比与唯一一抹红——用数学而非装饰来组织信息。</p>
+          <div class="hero-cta">
+            <a class="btn" href="#features">阅读原则</a>
+            <a class="btn btn-secondary" href="#palette">查看色板</a>
+          </div>
+        </div>
+        <div class="col-4 hero-meta"><strong>字体</strong>Inter / Helvetica，400–900</div>
+        <div class="col-4 hero-meta"><strong>网格</strong>repeat(12, 1fr) · gap 1rem</div>
+        <div class="col-4 hero-meta"><strong>装饰</strong>无。留白与层级即装饰</div>
+      </div>
+      <div class="grid-viz" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 区块2 风格信息条 -->
+  <section class="info">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="wrap chips">
+      <p class="chip"><b>类别</b>通用风格</p>
+      <p class="chip"><b>年代</b>1950s 瑞士 + 2020s</p>
+      <p class="chip"><b>复杂度</b>低</p>
+      <p class="chip"><b>最适合</b>企业官网 · 编辑排版 · SaaS · 文档</p>
+    </div>
+  </section>
+
+  <!-- 区块3 特性卡片 -->
+  <section class="pad" id="features">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>三条铁律</h2></div>
+      <div class="grid">
+        <article class="card col-4">
+          <span class="idx">01</span>
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg></div>
+          <h3>严格网格</h3>
+          <p>一切元素落在 12 栏网格上。非对称的平衡由栏位跨度决定，而不是凭感觉拖拽。</p>
+        </article>
+        <article class="card col-4">
+          <span class="idx">02</span>
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 20h16"/><path d="M6 20V9"/><path d="M12 20V4"/><path d="M18 20v-8"/></svg></div>
+          <h3>数学间距</h3>
+          <p>间距只允许 8px 的整数倍：8 / 16 / 24 / 40 / 72。节奏可以被验证，而非被感觉。</p>
+        </article>
+        <article class="card col-4">
+          <span class="idx">03</span>
+          <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h6"/></svg></div>
+          <h3>层级即装饰</h3>
+          <p>无渐变、无阴影、无圆角。信息层级靠字重 400–900 与字号阶梯表达，红色只出现一次。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块4 按钮与控件 -->
+  <section class="pad" id="controls">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>按钮与控件</h2></div>
+      <div class="controls-demo">
+        <button class="btn" type="button">主按钮</button>
+        <button class="btn btn-secondary" type="button">次按钮</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮</button>
+        <button class="btn" type="button" disabled>禁用状态</button>
+        <div class="toggle-field">
+          <input class="toggle-input" type="checkbox" id="grid-toggle" checked>
+          <span class="toggle" aria-hidden="true"></span>
+          <label for="grid-toggle">显示基线网格</label>
+        </div>
+        <span class="badge">V 2.0</span>
+        <span class="badge red">强调 · 唯一红</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块5 表单 -->
+  <section class="pad" id="form">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>申请版式手册</h2></div>
+      <div class="grid">
+        <form class="col-7" action="#" method="post">
+          <div>
+            <label for="name">姓名</label>
+            <input id="name" name="name" type="text" placeholder="约瑟夫 · 米勒" autocomplete="name">
+          </div>
+          <div>
+            <label for="email">电子邮箱</label>
+            <input id="email" name="email" type="email" placeholder="you@studio.ch" autocomplete="email">
+          </div>
+          <div>
+            <label for="msg">项目说明</label>
+            <textarea id="msg" name="msg" placeholder="简述你的项目类型、内容规模与排版诉求。"></textarea>
+          </div>
+          <div><button class="btn" type="submit">提交申请</button></div>
+        </form>
+        <div class="col-4 off-8" style="grid-row:1">
+          <p class="form-note">表单同样遵守网格：标签左对齐、输入框直角、焦点态使用唯一强调色 #E30613 的 3px 外框。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块6 配色板 -->
+  <section class="pad" id="palette">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>配色板</h2></div>
+      <div class="swatches">
+        <figure class="swatch"><div class="c" style="background:#000000"></div><figcaption>正黑<code>#000000</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#FFFFFF"></div><figcaption>纸白<code>#FFFFFF</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F5F5F5"></div><figcaption>浅灰面<code>#F5F5F5</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#E30613"></div><figcaption>唯一强调红<code>#E30613</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块7 字体级阶 -->
+  <section class="pad" style="border-bottom:none">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>字体级阶</h2></div>
+      <div class="type-row"><span class="type-meta">显示级 · Inter Black 900 · 64px · -3%</span><p class="t-display">形式服从功能</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Inter Bold 700 · 28px</span><p class="t-h">网格是设计师的坐标系</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Inter Regular 400 · 16px / 1.7</span><p class="t-body">正文排布在明确的栏宽内，行长控制在 45–75 字符之间，黑字白底达到 AAA 级对比度，阅读无需任何修饰的帮助。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Inter Bold 700 · 12px · 字距 0.35em</span><p class="t-label">SWISS MODERNISM 2.0</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 4v16"/><path d="M4 12h16"/></svg>
+        瑞士现代主义 2.0
+      </a>
+      <nav aria-label="页脚导航">
+        <a href="#features">网格原则</a>
+        <a href="#controls">控件</a>
+        <a href="#palette">色板</a>
+        <a href="#top">返回顶部</a>
+      </nav>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 Swiss Modernism 2.0 Demo · Zürich / Basel</span>
+      <span>由 UI/UX Pro Max 风格库 · 编号 50 生成</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 进化柔性 UI · 风格演示</title>
+<meta name="description" content="进化柔性 UI 风格演示：改良新拟态——柔和双层阴影、8–12px 圆角、200–300ms 动效与 4.5:1+ 对比度的可用性升级。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wcag-level:"AA+"; --contrast-ratio:4.5;
+  --bg:#E9EFF6; --card:#FBFDFF; --ink:#1F2A37; --ink-soft:#43566B; --line:#C9D7E4;
+  --accent:#0F609B; --accent-deep:#0B4A73; --accent-soft:#D9EBF8;
+  --pastel-blue:#87CEEB; --pastel-pink:#FFB6C1; --pastel-green:#90EE90;
+  --border-radius:10px; --radius-lg:16px; --duration:240ms; --ease:cubic-bezier(.33,1,.45,1);
+  --shadow-raise:0 2px 4px rgba(31,42,55,.08),0 12px 28px -12px rgba(31,42,55,.22);
+  --shadow-press:inset 0 2px 6px rgba(31,42,55,.14);
+  --highlight:inset 0 1px 0 rgba(255,255,255,.9);
+  --font:'Nunito',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+/* 顶部导航 */
+header{background:linear-gradient(180deg,#F2F7FC,var(--bg));border-bottom:1px solid #fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.brand .mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:var(--accent);background:var(--card);box-shadow:var(--shadow-raise),var(--highlight)}
+.nav-links{display:flex;align-items:center;gap:4px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:var(--border-radius);color:var(--ink-soft);text-decoration:none;font-weight:700;transition:color var(--duration),background-color var(--duration)}
+.nav-links a:hover{color:var(--accent-deep);background:rgba(255,255,255,.75)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:var(--border-radius);border:1.5px solid transparent;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;transition:transform var(--duration) var(--ease),box-shadow var(--duration) var(--ease),background-color var(--duration)}
+.btn-primary{background:linear-gradient(180deg,#1573B4,var(--accent));color:#fff;box-shadow:0 2px 4px rgba(15,96,155,.35),0 12px 22px -10px rgba(15,96,155,.55),var(--highlight)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 4px 8px rgba(15,96,155,.35),0 16px 28px -10px rgba(15,96,155,.6)}
+.btn-secondary{background:var(--accent-soft);color:var(--accent-deep);border-color:#BFD9EC;box-shadow:var(--highlight)}
+.btn-secondary:hover{transform:translateY(-2px);background:#CCE3F5}
+.btn-ghost{background:transparent;color:var(--accent)}
+.btn-ghost:hover{background:rgba(15,96,155,.08)}
+.btn:active{transform:translateY(0);box-shadow:var(--shadow-press)}
+.btn[disabled]{background:#D7DFE8;color:#7C8A99;box-shadow:none;cursor:not-allowed;transform:none}
+/* Hero */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;gap:44px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:7px 16px;box-shadow:var(--highlight)}
+h1{font-weight:800;font-size:clamp(2.2rem,5.2vw,3.4rem);line-height:1.15;margin:20px 0 14px}
+.hero p{max-width:33em;color:var(--ink-soft);margin:0 0 30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.soft-stack{display:grid;gap:18px}
+.soft-card{background:linear-gradient(180deg,var(--card),#F2F7FC);border:1px solid #fff;border-radius:var(--radius-lg);padding:22px 24px;box-shadow:var(--shadow-raise),var(--highlight)}
+.soft-card h3{margin:0 0 6px;font-size:18px}
+.stat{display:flex;align-items:baseline;gap:8px;font-weight:800;font-size:34px;color:var(--accent-deep)}
+.stat small{font-size:15px;color:var(--ink-soft);font-weight:700}
+.bar{height:14px;border-radius:999px;background:#DDE7F1;box-shadow:var(--shadow-press);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;border-radius:inherit;background:linear-gradient(90deg,var(--pastel-blue),var(--accent));box-shadow:var(--highlight)}
+.chip-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.mini-chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:var(--highlight)}
+.mc-blue{background:#D9EFFA;color:#0B4A73}.mc-pink{background:#FFE3E9;color:#93283C}.mc-green{background:#DFF7DF;color:#1C5E2A}
+/* 信息条 */
+.meta{padding:24px 0;background:rgba(255,255,255,.55);border-block:1px solid #fff}
+.chips{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:700;color:var(--ink-soft);box-shadow:var(--shadow-raise),var(--highlight)}
+.chip b{color:var(--accent-deep)}
+/* 区块 */
+section{padding:60px 0}
+h2{font-weight:800;font-size:clamp(1.55rem,3vw,1.95rem);margin:0 0 8px}
+.lead{color:var(--ink-soft);margin:0 0 32px;max-width:38em}
+/* 特性卡片 */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:linear-gradient(180deg,var(--card),#F3F8FD);border:1px solid #fff;border-radius:var(--radius-lg);padding:28px;box-shadow:var(--shadow-raise),var(--highlight);transition:transform var(--duration) var(--ease),box-shadow var(--duration) var(--ease)}
+.card:hover{transform:translateY(-4px);box-shadow:0 4px 8px rgba(31,42,55,.08),0 20px 36px -14px rgba(31,42,55,.28),var(--highlight)}
+.card .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px;box-shadow:var(--highlight)}
+.card h3{font-size:20px;margin:0 0 8px}
+.card p{margin:0;color:var(--ink-soft);font-size:16px}
+.ic-blue{background:#D9EFFA;color:#0B4A73}.ic-pink{background:#FFE3E9;color:#93283C}.ic-green{background:#DFF7DF;color:#1C5E2A}
+/* 控件 */
+.controls{background:rgba(255,255,255,.5)}
+.ctrl-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:700}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.track{width:58px;height:32px;border-radius:999px;background:#D3DFEA;box-shadow:var(--shadow-press);position:relative;transition:background-color var(--duration);flex:none}
+.track::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:linear-gradient(180deg,#fff,#EAF1F8);box-shadow:0 2px 4px rgba(31,42,55,.3);transition:left var(--duration) var(--ease)}
+.switch input:checked + .track{background:linear-gradient(180deg,#1573B4,var(--accent))}
+.switch input:checked + .track::after{left:30px}
+.switch input:focus-visible + .track{outline:3px solid var(--accent);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#DFF7DF;color:#1C5E2A;border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:var(--highlight)}
+/* 表单 */
+.form{max-width:600px;background:linear-gradient(180deg,var(--card),#F2F7FC);border:1px solid #fff;border-radius:var(--radius-lg);padding:30px;box-shadow:var(--shadow-raise),var(--highlight)}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:800;font-size:15px;margin-bottom:7px}
+input[type=text],input[type=email],textarea{width:100%;min-height:46px;padding:11px 14px;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--border-radius);box-shadow:inset 0 1px 3px rgba(31,42,55,.07);transition:border-color var(--duration)}
+input:hover,textarea:hover{border-color:#9FB6C9}
+textarea{min-height:120px;resize:vertical}
+.hint{display:block;color:var(--ink-soft);font-size:14px;margin-top:6px}
+/* 配色板 */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.swatch{background:var(--card);border:1px solid #fff;border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-raise),var(--highlight)}
+.swatch .color{height:80px}
+.swatch figcaption{padding:10px 14px;font-size:15px;color:var(--ink-soft);font-weight:700}
+.swatch code{font-weight:800;color:var(--ink);display:block}
+/* 字体级阶 */
+.type-list{display:grid;gap:22px;margin-top:26px}
+.type-item{background:rgba(255,255,255,.6);border-radius:var(--border-radius);padding:16px 20px;box-shadow:var(--highlight)}
+.type-note{display:block;color:var(--ink-soft);font-size:14px;font-weight:700;margin-top:4px}
+.t-display{font-weight:800;font-size:clamp(2.2rem,5vw,3rem);line-height:1.12}
+.t-heading{font-weight:800;font-size:26px;line-height:1.25}
+.t-body{font-size:17px}
+.t-label{font-weight:800;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep)}
+/* 页脚 */
+footer{background:linear-gradient(180deg,var(--bg),#DEE8F2);padding:44px 0;border-top:1px solid #fff}
+.foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center}
+.foot-links{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.foot-links a{color:var(--ink-soft);display:inline-flex;min-height:44px;align-items:center;padding:6px 12px;border-radius:var(--border-radius);text-decoration:none;font-weight:700}
+.foot-links a:hover{color:var(--accent-deep);background:rgba(255,255,255,.7)}
+.foot small{display:block;width:100%;color:var(--ink-soft);font-size:14px;font-weight:600}
+@media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="mark"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="6"/><circle cx="12" cy="12" r="4"/></svg></span>
+      柔界 · 进化柔性 UI
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#features">特性</a></li>
+        <li><a href="#controls">控件</a></li>
+        <li><a href="#form-demo">表单</a></li>
+        <li><a href="#palette">配色</a></li>
+        <li><a class="btn btn-primary" href="#form-demo">免费试用</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+          新拟态 2.0 · 可用性优先
+        </span>
+        <h1 id="hero-title">柔和的深度，清晰的层级</h1>
+        <p>保留 Soft UI 的温润触感，换上 4.5:1+ 的对比度、8–12px 圆角与 200–300ms 顺滑动效——让柔和第一次真正可用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#controls">立即上手</a>
+          <a class="btn btn-secondary" href="#features">对比旧拟态</a>
+        </div>
+      </div>
+      <div class="soft-stack">
+        <div class="soft-card">
+          <h3>今日步数</h3>
+          <p class="stat">8,426<small>/ 12,000 步</small></p>
+          <div class="bar" role="img" aria-label="步数目标完成 72%"><i></i></div>
+        </div>
+        <div class="soft-card">
+          <h3>正念时刻</h3>
+          <div class="chip-row">
+            <span class="mini-chip mc-blue">冥想 21 分钟</span>
+            <span class="mini-chip mc-pink">心率 62</span>
+            <span class="mini-chip mc-green">睡眠 7.5 小时</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-labelledby="meta-title">
+    <div class="wrap">
+      <h2 id="meta-title" class="sr-only">风格信息</h2>
+      <ul class="chips">
+        <li class="chip"><b>类别</b>通用风格</li>
+        <li class="chip"><b>年代</b>2020s 现代</li>
+        <li class="chip"><b>复杂度</b>中</li>
+        <li class="chip"><b>最适合</b>企业应用 / SaaS / 健康健身</li>
+      </ul>
+    </div>
+  </section>
+  <section id="features" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">进化了什么</h2>
+      <p class="lead">比扁平多一分深度，比新拟态多一分清晰——这是柔性 UI 的第二代答案。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="ico ic-blue"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></span>
+          <h3>改良双层阴影</h3>
+          <p>近距离一层锐、远距离一层柔，再加顶部高光，深度可感知、边界不模糊。</p>
+        </article>
+        <article class="card">
+          <span class="ico ic-pink"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg></span>
+          <h3>对比度达标</h3>
+          <p>粉彩只作点缀，正文一律深墨青；文字对比 4.5:1 起步，WCAG AA+ 全线通过。</p>
+        </article>
+        <article class="card">
+          <span class="ico ic-green"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span>
+          <h3>200–300ms 微动效</h3>
+          <p>悬停上浮、按压内凹回弹都在 240ms 内完成，焦点环全程可见、从不失踪。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls" class="controls" aria-labelledby="controls-title">
+    <div class="wrap">
+      <h2 id="controls-title">按钮与控件</h2>
+      <p class="lead">凸起可点、内凹已按：状态用深度讲述，用对比确认。</p>
+      <div class="ctrl-row">
+        <button type="button" class="btn btn-primary">主按钮</button>
+        <button type="button" class="btn btn-secondary">次按钮</button>
+        <button type="button" class="btn btn-ghost">幽灵按钮</button>
+        <button type="button" class="btn btn-primary" disabled>禁用状态</button>
+      </div>
+      <div class="ctrl-row">
+        <label class="switch"><input type="checkbox" checked><span class="track" aria-hidden="true"></span>专注模式</label>
+        <span class="badge"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>新版 v2.0</span>
+      </div>
+    </div>
+  </section>
+  <section id="form-demo" aria-labelledby="form-title">
+    <div class="wrap">
+      <h2 id="form-title">表单示例</h2>
+      <p class="lead">输入框微微内凹、边界清晰，聚焦时亮起 3px 行动蓝焦点环。</p>
+      <form class="form" action="#" method="post">
+        <div class="field">
+          <label for="f-nick">昵称</label>
+          <input type="text" id="f-nick" name="nick" autocomplete="nickname">
+        </div>
+        <div class="field">
+          <label for="f-mail">电子邮箱</label>
+          <input type="email" id="f-mail" name="email" autocomplete="email">
+          <span class="hint">用于同步你的健康周报。</span>
+        </div>
+        <div class="field">
+          <label for="f-mood">今日感受</label>
+          <textarea id="f-mood" name="mood" placeholder="写下此刻的状态与心情…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">保存记录</button>
+      </form>
+    </div>
+  </section>
+  <section id="palette" class="controls" aria-labelledby="palette-title">
+    <div class="wrap">
+      <h2 id="palette-title">配色板</h2>
+      <p class="lead">改良对比的粉彩体系：柔在装饰，稳在文字。</p>
+      <div class="swatches">
+        <figure class="swatch"><div class="color" style="background:#87CEEB"></div><figcaption>天空蓝 · 粉彩<code>#87CEEB</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#FFB6C1"></div><figcaption>樱花粉 · 粉彩<code>#FFB6C1</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#90EE90"></div><figcaption>嫩芽绿 · 粉彩<code>#90EE90</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#0F609B"></div><figcaption>行动蓝 · 主色<code>#0F609B</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#1F2A37"></div><figcaption>墨青 · 文字<code>#1F2A37</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#E9EFF6"></div><figcaption>雾蓝 · 底色<code>#E9EFF6</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type" aria-labelledby="type-title">
+    <div class="wrap">
+      <h2 id="type-title">字体级阶</h2>
+      <div class="type-list">
+        <div class="type-item"><span class="t-display">柔和而清晰</span><span class="type-note">显示级 · Nunito ExtraBold · clamp(35–48px)</span></div>
+        <div class="type-item"><span class="t-heading">深度为层级服务</span><span class="type-note">标题 · Nunito ExtraBold · 26px</span></div>
+        <div class="type-item"><span class="t-body">正文使用 Nunito Regular，圆润字形与柔和界面同气质，对比度稳守 4.5:1 以上。</span><span class="type-note">正文 · Nunito Regular · 17px</span></div>
+        <div class="type-item"><span class="t-label">Soft Label · 柔性标签</span><span class="type-note">标签 · Nunito ExtraBold · 14px · 字距 0.12em</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#">
+      <span class="mark"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="6"/><circle cx="12" cy="12" r="4"/></svg></span>
+      柔界
+    </a>
+    <ul class="foot-links">
+      <li><a href="#">更新日志</a></li>
+      <li><a href="#">设计令牌</a></li>
+      <li><a href="#">帮助中心</a></li>
+    </ul>
+    <small>© 2026 柔界工作室 · 柔和，且清晰 ｜ 由 UI/UX Pro Max 风格库 · 编号 19 生成</small>
+  </div>
+</footer>
+</body>
+</html>

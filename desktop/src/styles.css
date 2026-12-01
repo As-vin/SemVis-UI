@@ -1,0 +1,1004 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ==========================================
+       品牌色阶梯 — 默认 Indigo H=270
+       ========================================== */
+    --brand-50:  97% 0.02 270;
+    --brand-100: 94% 0.04 270;
+    --brand-200: 88% 0.08 270;
+    --brand-300: 80% 0.12 270;
+    --brand-400: 72% 0.18 270;
+    --brand-500: 65% 0.22 270;
+    --brand-600: 58% 0.20 270;
+    --brand-700: 50% 0.18 270;
+    --brand-800: 42% 0.15 270;
+    --brand-900: 35% 0.12 270;
+    --brand-950: 25% 0.08 270;
+
+    /* 中性色 Neutral (H=250) */
+    --neutral-50:  97% 0.01 250;
+    --neutral-100: 92% 0.02 250;
+    --neutral-200: 85% 0.03 250;
+    --neutral-300: 75% 0.04 250;
+    --neutral-400: 65% 0.05 250;
+    --neutral-500: 55% 0.05 250;
+    --neutral-600: 45% 0.045 250;
+    --neutral-700: 35% 0.04 250;
+    --neutral-800: 25% 0.035 250;
+    --neutral-900: 18% 0.03 250;
+    --neutral-950: 12% 0.025 250;
+
+    /* 语义色 — Success (#56BB96 柔和绿) 全局锁定 */
+    --success-50:  97% 0.02 160;
+    --success-100: 93% 0.04 160;
+    --success-200: 87% 0.07 160;
+    --success-300: 80% 0.10 160;
+    --success-400: 72% 0.13 160;
+    --success-500: 65% 0.14 160;
+    --success-600: 57% 0.13 160;
+    --success-700: 49% 0.11 160;
+    --success-800: 41% 0.09 160;
+    --success-900: 34% 0.07 160;
+    --success-950: 24% 0.05 160;
+
+    /* 语义色 — Warning (#F2B866 浅暖橙) */
+    --warning-50:  97% 0.02 75;
+    --warning-100: 93% 0.04 75;
+    --warning-200: 88% 0.07 75;
+    --warning-300: 82% 0.10 75;
+    --warning-400: 76% 0.13 75;
+    --warning-500: 70% 0.14 75;
+    --warning-600: 62% 0.12 75;
+    --warning-700: 54% 0.10 75;
+    --warning-800: 46% 0.09 75;
+    --warning-900: 38% 0.07 75;
+    --warning-950: 27% 0.05 75;
+
+    /* 语义色 — Danger (#E06464 柔和豆沙红) */
+    --danger-50:  97% 0.02 25;
+    --danger-100: 93% 0.04 25;
+    --danger-200: 87% 0.08 25;
+    --danger-300: 78% 0.13 25;
+    --danger-400: 68% 0.17 25;
+    --danger-500: 60% 0.18 25;
+    --danger-600: 53% 0.16 25;
+    --danger-700: 46% 0.14 25;
+    --danger-800: 39% 0.12 25;
+    --danger-900: 33% 0.10 25;
+    --danger-950: 23% 0.07 25;
+
+    /* 语义色 — Info (#89A3BF 浅灰蓝) */
+    --info-50:  97% 0.01 240;
+    --info-100: 93% 0.02 240;
+    --info-200: 87% 0.04 240;
+    --info-300: 79% 0.06 240;
+    --info-400: 71% 0.08 240;
+    --info-500: 64% 0.09 240;
+    --info-600: 56% 0.08 240;
+    --info-700: 48% 0.07 240;
+    --info-800: 40% 0.06 240;
+    --info-900: 33% 0.05 240;
+    --info-950: 23% 0.03 240;
+
+    /* ==========================================
+       主题语义映射 — 默认（后备）
+       ========================================== */
+    --color-bg-deepest: oklch(var(--neutral-950));
+    --color-bg-primary: oklch(var(--neutral-900));
+    --color-bg-card: oklch(var(--neutral-800));
+    --color-bg-overlay: oklch(var(--neutral-700));
+    --color-bg-hover: oklch(var(--neutral-600));
+    --color-bg-active: oklch(var(--neutral-700));
+
+    --color-text-primary: oklch(var(--neutral-50));
+    --color-text-secondary: oklch(var(--neutral-300));
+    --color-text-tertiary: oklch(var(--neutral-400));
+    --color-text-disabled: oklch(var(--neutral-500));
+    --color-text-inverse: oklch(var(--neutral-950));
+
+    --color-border-default: oklch(var(--neutral-700));
+    --color-border-strong: oklch(var(--neutral-600));
+    --color-border-subtle: oklch(var(--neutral-800));
+
+    --color-ring-focus: oklch(var(--brand-500) / 0.5);
+    --color-ring-brand: oklch(var(--brand-500) / 0.3);
+
+    --color-shadow-sm: oklch(0% 0 0 / 0.15);
+    --color-shadow-md: oklch(0% 0 0 / 0.25);
+    --color-shadow-lg: oklch(0% 0 0 / 0.40);
+
+    --style-radius: 8px;
+    --style-radius-sm: 6px;
+    --style-radius-lg: 12px;
+    --style-radius-xl: 16px;
+    --style-shadow-sm: 0 1px 2px 0 oklch(var(--neutral-950) / 0.04);
+    --style-shadow-md: 0 4px 6px -1px oklch(var(--neutral-950) / 0.08);
+    --style-shadow-lg: 0 10px 15px -3px oklch(var(--neutral-950) / 0.12);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: oklch(var(--neutral-50));
+    --theme-title-accent: oklch(var(--brand-400));
+
+    color-scheme: dark;
+  }
+
+  /* ==========================================
+     薄荷 (Mint Green)
+     设计规范：极低饱和薄荷青基底 + 柔和无重阴影 + 低对比文字
+     ========================================== */
+  html[data-personality="mint-green"] {
+    --brand-50:  97% 0.02 170; --brand-100: 94% 0.04 170; --brand-200: 88% 0.07 170;
+    --brand-300: 80% 0.10 170; --brand-400: 72% 0.13 170; --brand-500: 64% 0.14 170;
+    --brand-600: 56% 0.12 170; --brand-700: 48% 0.10 170; --brand-800: 40% 0.08 170;
+    --brand-900: 33% 0.06 170; --brand-950: 23% 0.04 170;
+
+    --color-bg-deepest: #F4FAF8;
+    --color-bg-primary: #F4FAF8;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E2F0EC;
+    --color-bg-hover: #EDF6F3;
+    --color-bg-active: #E2F0EC;
+
+    --color-text-primary: #1F3A37;
+    --color-text-secondary: #4A6B66;
+    --color-text-tertiary: #647E7B;
+    --color-text-disabled: #A2B8B5;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E2F0EC;
+    --color-border-strong: #38A89D;
+    --color-border-subtle: #EDF6F3;
+
+    --color-ring-focus: rgba(56, 168, 157, 0.35);
+    --color-ring-brand: rgba(56, 168, 157, 0.2);
+
+    --style-radius: 12px;
+    --style-radius-sm: 8px;
+    --style-radius-lg: 14px;
+    --style-radius-xl: 16px;
+    --style-shadow-sm: 0 1px 3px rgba(31,58,55,0.04);
+    --style-shadow-md: 0 2px 6px rgba(31,58,55,0.06);
+    --style-shadow-lg: 0 4px 12px rgba(31,58,55,0.08);
+    --style-border-width: 1px;
+    --style-transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --theme-title-prefix: #1F3A37;
+    --theme-title-accent: #38A89D;
+    --app-font-family: 'PingFang SC', 'Microsoft YaHei', 'Inter', sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="mint-green"] body { background: #F4FAF8; }
+
+  /* ==========================================
+     天青 (Azure Ceramic)
+     设计规范：极淡蓝灰基底 + 深蓝灰文本 + 天青点缀
+     避免：高饱和蓝背景、亮蓝文本
+     ========================================== */
+  html[data-personality="warm-paper"] {
+    --brand-50:  97% 0.02 220; --brand-100: 94% 0.04 220; --brand-200: 88% 0.07 220;
+    --brand-300: 80% 0.10 220; --brand-400: 72% 0.14 220; --brand-500: 64% 0.16 220;
+    --brand-600: 56% 0.14 220; --brand-700: 48% 0.12 220; --brand-800: 40% 0.10 220;
+    --brand-900: 33% 0.08 220; --brand-950: 23% 0.05 220;
+
+    --color-bg-deepest: #F7FAFD;
+    --color-bg-primary: #F7FAFD;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E4EDF5;
+    --color-bg-hover: #EEF4FA;
+    --color-bg-active: #E4EDF5;
+
+    --color-text-primary: #1A2938;
+    --color-text-secondary: #475A6E;
+    --color-text-tertiary: #6B7F94;
+    --color-text-disabled: #9AAAB8;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E4EDF5;
+    --color-border-strong: #2788D9;
+    --color-border-subtle: #EEF4FA;
+
+    --color-ring-focus: rgba(39, 136, 217, 0.35);
+    --color-ring-brand: rgba(39, 136, 217, 0.2);
+
+    --style-radius: 12px;
+    --style-radius-sm: 8px;
+    --style-radius-lg: 14px;
+    --style-radius-xl: 16px;
+    --style-shadow-sm: 0 1px 3px rgba(26,41,56,0.04);
+    --style-shadow-md: 0 2px 6px rgba(26,41,56,0.06);
+    --style-shadow-lg: 0 4px 12px rgba(26,41,56,0.08);
+    --style-border-width: 1px;
+    --style-transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --theme-title-prefix: #1A2938;
+    --theme-title-accent: #2788D9;
+    --app-font-family: 'Noto Serif SC', 'Songti SC', 'PingFang SC', 'Microsoft YaHei', serif;
+    color-scheme: light;
+  }
+  html[data-personality="warm-paper"] body { background: #F7FAFD; }
+
+  /* ==========================================
+     素白 (Minimalism)
+     设计规范：纯白基底 + 近黑文本 + 单色强调
+     ========================================== */
+  html[data-personality="minimalism"] {
+    --brand-50:  97% 0.01 220; --brand-100: 94% 0.02 220; --brand-200: 88% 0.03 220;
+    --brand-300: 80% 0.04 220; --brand-400: 72% 0.05 220; --brand-500: 64% 0.06 220;
+    --brand-600: 56% 0.05 220; --brand-700: 48% 0.04 220; --brand-800: 40% 0.03 220;
+    --brand-900: 33% 0.02 220; --brand-950: 23% 0.01 220;
+
+    --color-bg-deepest: #FAFAFA;
+    --color-bg-primary: #FAFAFA;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E8EAED;
+    --color-bg-hover: #F5F6F8;
+    --color-bg-active: #E8EAED;
+
+    --color-text-primary: #1F2937;
+    --color-text-secondary: #4B5563;
+    --color-text-tertiary: #6B7280;
+    --color-text-disabled: #9CA3AF;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E8EAED;
+    --color-border-strong: #475569;
+    --color-border-subtle: #F5F6F8;
+
+    --color-ring-focus: rgba(71, 85, 105, 0.3);
+    --color-ring-brand: rgba(71, 85, 105, 0.18);
+
+    --style-radius: 6px;
+    --style-radius-sm: 4px;
+    --style-radius-lg: 8px;
+    --style-radius-xl: 12px;
+    --style-shadow-sm: 0 1px 2px rgba(31,41,55,0.04);
+    --style-shadow-md: 0 2px 4px rgba(31,41,55,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(31,41,55,0.08);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: #1F2937;
+    --theme-title-accent: #475569;
+    --app-font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="minimalism"] body { background: #FAFAFA; }
+
+  /* ==========================================
+     纸墨 (Parallax Narrative)
+     设计规范：暖石白基底 + 暖深灰文本 + 砖红点缀
+     ========================================== */
+  html[data-personality="parallax-narrative"] {
+    --brand-50:  97% 0.02 32; --brand-100: 94% 0.04 32; --brand-200: 88% 0.06 32;
+    --brand-300: 82% 0.08 32; --brand-400: 76% 0.09 32; --brand-500: 70% 0.09 32;
+    --brand-600: 62% 0.08 32; --brand-700: 54% 0.07 32; --brand-800: 46% 0.06 32;
+    --brand-900: 38% 0.05 32; --brand-950: 26% 0.03 32;
+
+    --color-bg-deepest: #FAFAF9;
+    --color-bg-primary: #FAFAF9;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E7E5E4;
+    --color-bg-hover: #F5F5F4;
+    --color-bg-active: #E7E5E4;
+
+    --color-text-primary: #292524;
+    --color-text-secondary: #44403C;
+    --color-text-tertiary: #78716C;
+    --color-text-disabled: #A8A29E;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E7E5E4;
+    --color-border-strong: #B87A5C;
+    --color-border-subtle: #F5F5F4;
+
+    --color-ring-focus: rgba(184, 122, 92, 0.35);
+    --color-ring-brand: rgba(184, 122, 92, 0.2);
+
+    --style-radius: 6px;
+    --style-radius-sm: 4px;
+    --style-radius-lg: 8px;
+    --style-radius-xl: 10px;
+    --style-shadow-sm: 0 1px 2px rgba(41,37,36,0.04);
+    --style-shadow-md: 0 2px 4px rgba(41,37,36,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(41,37,36,0.08);
+    --style-border-width: 1px;
+    --style-transition: 600ms cubic-bezier(0.22, 0.61, 0.36, 1);
+
+    --theme-title-prefix: #292524;
+    --theme-title-accent: #B87A5C;
+    --app-font-family: 'Noto Serif SC', Georgia, 'Songti SC', serif;
+    color-scheme: light;
+  }
+  html[data-personality="parallax-narrative"] body { background: #FAFAF9; }
+
+  /* ==========================================
+     孟菲斯 (Memphis)
+     设计规范：暖白基底 + 近黑文本 + 柔粉点缀
+     避免：纯白刺眼背景、硬阴影、撞色
+     ========================================== */
+  html[data-personality="memphis"] {
+    --brand-50:  97% 0.02 340; --brand-100: 94% 0.04 340; --brand-200: 88% 0.08 340;
+    --brand-300: 80% 0.12 340; --brand-400: 72% 0.18 340; --brand-500: 64% 0.22 340;
+    --brand-600: 56% 0.20 340; --brand-700: 48% 0.18 340; --brand-800: 40% 0.15 340;
+    --brand-900: 33% 0.12 340; --brand-950: 23% 0.08 340;
+
+    --color-bg-deepest: #FDFCFA;
+    --color-bg-primary: #FDFCFA;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #EDEAE4;
+    --color-bg-hover: #F7F5F0;
+    --color-bg-active: #EDEAE4;
+
+    --color-text-primary: #1A1A1A;
+    --color-text-secondary: #4A4A4A;
+    --color-text-tertiary: #6B6B6B;
+    --color-text-disabled: #A0A0A0;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #EDEAE4;
+    --color-border-strong: #E85D8A;
+    --color-border-subtle: #F7F5F0;
+
+    --color-ring-focus: rgba(232, 93, 138, 0.3);
+    --color-ring-brand: rgba(232, 93, 138, 0.2);
+
+    --style-radius: 8px;
+    --style-radius-sm: 6px;
+    --style-radius-lg: 10px;
+    --style-radius-xl: 12px;
+    --style-shadow-sm: 0 1px 2px rgba(26,26,26,0.04);
+    --style-shadow-md: 0 2px 4px rgba(26,26,26,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(26,26,26,0.08);
+    --style-border-width: 1px;
+    --style-transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    --theme-title-prefix: #1A1A1A;
+    --theme-title-accent: #E85D8A;
+    --app-font-family: 'DM Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="memphis"] body { background: #FDFCFA; }
+
+  /* ==========================================
+     千禧 (Millennial)
+     设计规范：淡紫白基底 + 深紫文本 + 紫罗兰点缀
+     ========================================== */
+  html[data-personality="millennial"],
+  html[data-personality="y2k-millennial"] {
+    --brand-50:  97% 0.02 280; --brand-100: 94% 0.06 280; --brand-200: 88% 0.12 280;
+    --brand-300: 80% 0.18 280; --brand-400: 74% 0.24 280; --brand-500: 66% 0.28 280;
+    --brand-600: 58% 0.26 280; --brand-700: 50% 0.24 280; --brand-800: 42% 0.20 280;
+    --brand-900: 34% 0.16 280; --brand-950: 24% 0.10 280;
+
+    --color-bg-deepest: #FBF8FF;
+    --color-bg-primary: #FBF8FF;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #EDEAF5;
+    --color-bg-hover: #F5F3FA;
+    --color-bg-active: #EDEAF5;
+
+    --color-text-primary: #1E1B2E;
+    --color-text-secondary: #4A4458;
+    --color-text-tertiary: #7C7590;
+    --color-text-disabled: #B8B2C7;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E4E0EE;
+    --color-border-strong: #A855F7;
+    --color-border-subtle: #F0EEF5;
+
+    --color-ring-focus: rgba(168, 85, 247, 0.35);
+    --color-ring-brand: rgba(168, 85, 247, 0.2);
+
+    --style-radius: 8px;
+    --style-radius-sm: 6px;
+    --style-radius-lg: 10px;
+    --style-radius-xl: 12px;
+    --style-shadow-sm: 0 1px 2px rgba(30,27,46,0.04);
+    --style-shadow-md: 0 2px 4px rgba(30,27,46,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(30,27,46,0.08);
+    --style-border-width: 1px;
+    --style-transition: 280ms cubic-bezier(0.34, 1.4, 0.4, 1);
+
+    --theme-title-prefix: #1E1B2E;
+    --theme-title-accent: #A855F7;
+    --app-font-family: 'Nunito', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="millennial"] body,
+  html[data-personality="y2k-millennial"] body {
+    background: #FBF8FF;
+  }
+
+  /* ==========================================
+     星夜 (Deep Space Blue)
+     设计规范：深邃星空蓝基底 + 磨砂玻璃分层 + 柔和星空浅蓝
+     ========================================== */
+  html[data-personality="deep-space-blue"] {
+    --brand-50:  97% 0.02 240; --brand-100: 94% 0.04 240; --brand-200: 88% 0.07 240;
+    --brand-300: 80% 0.10 240; --brand-400: 72% 0.14 240; --brand-500: 64% 0.16 240;
+    --brand-600: 56% 0.14 240; --brand-700: 48% 0.12 240; --brand-800: 40% 0.10 240;
+    --brand-900: 33% 0.08 240; --brand-950: 23% 0.05 240;
+
+    --color-bg-deepest: #0B1428;
+    --color-bg-primary: #162544;
+    --color-bg-card: #1A2D4D;
+    --color-bg-overlay: #233A60;
+    --color-bg-hover: #254270;
+    --color-bg-active: #20355A;
+
+    --color-text-primary: #EDF4FF;
+    --color-text-secondary: #B0C8E8;
+    --color-text-tertiary: #8AA3C8;
+    --color-text-disabled: #5A7090;
+    --color-text-inverse: #0B1428;
+
+    --color-border-default: rgba(100, 150, 220, 0.18);
+    --color-border-strong: #43A0F5;
+    --color-border-subtle: rgba(100, 150, 220, 0.10);
+
+    --color-ring-focus: rgba(67, 160, 245, 0.4);
+    --color-ring-brand: rgba(67, 160, 245, 0.25);
+
+    --style-radius: 12px;
+    --style-radius-sm: 8px;
+    --style-radius-lg: 14px;
+    --style-radius-xl: 16px;
+    --style-shadow-sm: 0 1px 3px rgba(0,0,0,0.25);
+    --style-shadow-md: 0 2px 6px rgba(0,0,0,0.30);
+    --style-shadow-lg: 0 4px 12px rgba(0,0,0,0.35);
+    --style-border-width: 1px;
+    --style-transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: blur(16px) saturate(140%);
+
+    --theme-title-prefix: #F0F6FF;
+    --theme-title-accent: #43A0F5;
+    --app-font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color-scheme: dark;
+  }
+  html[data-personality="deep-space-blue"] body {
+    background: #0B1428;
+    background-image: radial-gradient(ellipse at 20% 30%, rgba(67, 160, 245, 0.08) 0%, transparent 50%),
+                      radial-gradient(ellipse at 80% 70%, rgba(91, 120, 180, 0.05) 0%, transparent 50%);
+  }
+
+  /* ==========================================
+     暮紫 (Twilight Purple)
+     设计规范：暮紫深靛基底 + 哑光磨砂玻璃 + 柔雾紫罗兰
+     ========================================== */
+  html[data-personality="twilight-purple"] {
+    --brand-50:  97% 0.02 300; --brand-100: 94% 0.04 300; --brand-200: 88% 0.06 300;
+    --brand-300: 80% 0.09 300; --brand-400: 74% 0.11 300; --brand-500: 66% 0.13 300;
+    --brand-600: 58% 0.12 300; --brand-700: 50% 0.10 300; --brand-800: 42% 0.08 300;
+    --brand-900: 34% 0.06 300; --brand-950: 24% 0.04 300;
+
+    --color-bg-deepest: #18142E;
+    --color-bg-primary: #262040;
+    --color-bg-card: #3D3660;
+    --color-bg-overlay: #4A4270;
+    --color-bg-hover: #524A80;
+    --color-bg-active: #4A4270;
+
+    --color-text-primary: #F0EBFA;
+    --color-text-secondary: #C8BEE0;
+    --color-text-tertiary: #A89FC8;
+    --color-text-disabled: #6A6290;
+    --color-text-inverse: #18142E;
+
+    --color-border-default: #4A4270;
+    --color-border-strong: #B278E0;
+    --color-border-subtle: #332D50;
+
+    --color-ring-focus: rgba(178, 120, 224, 0.35);
+    --color-ring-brand: rgba(178, 120, 224, 0.2);
+
+    --style-radius: 12px;
+    --style-radius-sm: 8px;
+    --style-radius-lg: 14px;
+    --style-radius-xl: 16px;
+    --style-shadow-sm: 0 1px 3px rgba(0,0,0,0.25);
+    --style-shadow-md: 0 2px 6px rgba(0,0,0,0.30);
+    --style-shadow-lg: 0 4px 12px rgba(0,0,0,0.35);
+    --style-border-width: 1px;
+    --style-transition: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: blur(14px);
+
+    --theme-title-prefix: #EDE8F7;
+    --theme-title-accent: #B278E0;
+    --app-font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    color-scheme: dark;
+  }
+  html[data-personality="twilight-purple"] body {
+    background: #18142E;
+    background-image: radial-gradient(ellipse at 30% 20%, rgba(178, 120, 224, 0.07) 0%, transparent 50%),
+                      radial-gradient(ellipse at 70% 80%, rgba(140, 110, 200, 0.04) 0%, transparent 50%);
+  }
+
+  /* ==========================================
+     全局样式
+     ========================================== */
+  html {
+    font-size: var(--app-font-size, 15px);
+    transition: background-color 350ms ease-in-out;
+  }
+  body {
+    background-color: var(--color-bg-deepest);
+    color: var(--color-text-primary);
+    font-family: var(--app-font-family, "PingFang SC", "Microsoft YaHei", "Inter", sans-serif);
+    font-weight: var(--app-font-weight, 400);
+    font-style: var(--app-font-style, normal);
+    -webkit-text-stroke: var(--app-text-stroke, 0);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow: hidden;
+    transition: background-color 350ms ease-in-out, color 350ms ease-in-out, border-color 350ms ease-in-out;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--color-bg-overlay); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-bg-hover); }
+}
+
+/* ==========================================
+   通用工具类
+   ========================================== */
+.theme-title-prefix { color: var(--theme-title-prefix); }
+.theme-title-accent { color: var(--theme-title-accent); }
+
+.art-font {
+  font-family: '优设标题黑', '站酷高端黑', 'PingFang SC', 'Microsoft YaHei', 'Arial Rounded MT Bold', 'Nunito', sans-serif;
+  font-weight: 700;
+}
+
+/* ==========================================
+   圆角覆盖
+   ========================================== */
+/* 小圆角主题 — 孟菲斯 */
+html[data-personality="memphis"] .rounded-sm { border-radius: 2px !important; }
+html[data-personality="memphis"] .rounded-md { border-radius: 4px !important; }
+html[data-personality="memphis"] .rounded-lg { border-radius: 6px !important; }
+html[data-personality="memphis"] .rounded-xl { border-radius: 8px !important; }
+html[data-personality="memphis"] .rounded-2xl { border-radius: 10px !important; }
+html[data-personality="memphis"] .rounded-full { border-radius: 999px !important; }
+
+/* 小圆角主题 — 纸墨 */
+html[data-personality="parallax-narrative"] .rounded-sm { border-radius: 4px !important; }
+html[data-personality="parallax-narrative"] .rounded-md { border-radius: 6px !important; }
+html[data-personality="parallax-narrative"] .rounded-lg { border-radius: 8px !important; }
+html[data-personality="parallax-narrative"] .rounded-xl:not([data-splash-card]) { border-radius: 10px !important; }
+html[data-personality="parallax-narrative"] .rounded-2xl { border-radius: 12px !important; }
+html[data-personality="parallax-narrative"] .rounded-full { border-radius: 999px !important; }
+
+/* 小圆角主题 — 千禧 */
+html[data-personality="millennial"] .rounded-sm,
+html[data-personality="y2k-millennial"] .rounded-sm { border-radius: 4px !important; }
+html[data-personality="millennial"] .rounded-md,
+html[data-personality="y2k-millennial"] .rounded-md { border-radius: 6px !important; }
+html[data-personality="millennial"] .rounded-lg,
+html[data-personality="y2k-millennial"] .rounded-lg { border-radius: 8px !important; }
+html[data-personality="millennial"] .rounded-xl,
+html[data-personality="y2k-millennial"] .rounded-xl { border-radius: 10px !important; }
+html[data-personality="millennial"] .rounded-2xl,
+html[data-personality="y2k-millennial"] .rounded-2xl { border-radius: 12px !important; }
+html[data-personality="millennial"] .rounded-full,
+html[data-personality="y2k-millennial"] .rounded-full { border-radius: 999px !important; }
+
+/* ==========================================
+   选中态与交互增强 — 使用品牌色变量
+   ========================================== */
+/* 纸墨 — 选中背景使用品牌色 */
+html[data-personality="parallax-narrative"] .bg-brand-500\/5,
+html[data-personality="parallax-narrative"] .bg-brand-500\/10,
+html[data-personality="parallax-narrative"] .bg-brand-500\/15 {
+  background-color: rgba(184, 122, 92, 0.10) !important;
+}
+html[data-personality="parallax-narrative"] .border-brand-500.bg-brand-500\/5 {
+  background-color: rgba(184, 122, 92, 0.12) !important;
+  border-color: var(--color-border-strong) !important;
+}
+
+/* 纸墨 — 卡片双层阴影与悬浮景深 */
+html[data-personality="parallax-narrative"] .bg-bg-card,
+html[data-personality="parallax-narrative"] [class*="bg-bg-card"] {
+  box-shadow: 0 1px 2px rgba(41,37,36,0.04), 0 4px 12px rgba(41,37,36,0.03) !important;
+  transition: transform 500ms cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 500ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+html[data-personality="parallax-narrative"] .bg-bg-card:hover,
+html[data-personality="parallax-narrative"] [class*="bg-bg-card"]:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 2px 4px rgba(41,37,36,0.06), 0 12px 24px rgba(41,37,36,0.08) !important;
+}
+
+/* 千禧 — 分割线淡化 */
+html[data-personality="millennial"] .border-bg-overlay,
+html[data-personality="y2k-millennial"] .border-bg-overlay {
+  border-color: rgba(233, 213, 255, 0.5) !important;
+}
+html[data-personality="millennial"] .border-t.border-bg-overlay,
+html[data-personality="y2k-millennial"] .border-t.border-bg-overlay,
+html[data-personality="millennial"] .border-b.border-bg-overlay,
+html[data-personality="y2k-millennial"] .border-b.border-bg-overlay {
+  border-color: rgba(233, 213, 255, 0.35) !important;
+}
+
+/* ==========================================
+   素白 特殊覆盖
+   ========================================== */
+/* 设计向导选中态 */
+html[data-personality="minimalism"] .border-2.border-brand-500.bg-brand-500\/5 {
+  border-color: var(--color-text-primary) !important;
+  background-color: var(--color-bg-hover) !important;
+  box-shadow: none !important;
+}
+/* 设计向导悬停态 */
+html[data-personality="minimalism"] .border-2.border-bg-overlay.bg-bg-card:hover {
+  border-color: var(--color-text-primary) !important;
+  box-shadow: none !important;
+}
+/* 绝对定位按钮不要跳 */
+html[data-personality="minimalism"] button.absolute:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+/* 主按钮：反色设计 */
+html[data-personality="minimalism"] button.bg-brand-500,
+html[data-personality="minimalism"] .bg-brand-500 {
+  background-color: var(--color-text-primary) !important;
+  color: var(--color-bg-card) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   孟菲斯 特殊覆盖
+   ========================================== */
+/* 主按钮：品牌色 */
+html[data-personality="memphis"] button.bg-brand-500,
+html[data-personality="memphis"] .bg-brand-500 {
+  background-color: #F472A8 !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+/* 绝对定位按钮不要跳 */
+html[data-personality="memphis"] button.absolute:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================
+   星夜 特殊覆盖 — 星蓝实体卡片
+   ========================================== */
+html[data-personality="deep-space-blue"] .bg-bg-card,
+html[data-personality="deep-space-blue"] [class*="bg-bg-card"] {
+  background: #1A2D4D !important;
+  border: 1px solid rgba(100, 150, 220, 0.18) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+}
+html[data-personality="deep-space-blue"] .bg-bg-card:hover,
+html[data-personality="deep-space-blue"] [class*="bg-bg-card"]:hover {
+  background: #254270 !important;
+  border-color: rgba(67, 160, 245, 0.40) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* ==========================================
+   暮紫星云 特殊覆盖 — 柔紫实体层次
+   ========================================== */
+html[data-personality="twilight-purple"] .bg-bg-card,
+html[data-personality="twilight-purple"] [class*="bg-bg-card"] {
+  background: #3D3660 !important;
+  border: 1px solid #4A4270 !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30) !important;
+}
+html[data-personality="twilight-purple"] .bg-bg-card:hover,
+html[data-personality="twilight-purple"] [class*="bg-bg-card"]:hover {
+  background: #524A80 !important;
+  border-color: rgba(178, 120, 224, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(178, 120, 224, 0.15) !important;
+}
+
+  /* ==========================================
+     中性雅灰 (Official Gray)
+     ========================================== */
+  html[data-personality="official-gray"] {
+    --brand-50:  97% 0.01 250; --brand-100: 94% 0.02 250; --brand-200: 88% 0.03 250;
+    --brand-300: 80% 0.04 250; --brand-400: 72% 0.05 250; --brand-500: 64% 0.06 250;
+    --brand-600: 56% 0.05 250; --brand-700: 48% 0.04 250; --brand-800: 40% 0.03 250;
+    --brand-900: 33% 0.02 250; --brand-950: 23% 0.01 250;
+
+    --color-bg-deepest: #F7FAFC;
+    --color-bg-primary: #F7FAFC;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E2E8F0;
+    --color-bg-hover: #EDF2F7;
+    --color-bg-active: #E2E8F0;
+
+    --color-text-primary: #171923;
+    --color-text-secondary: #4A5568;
+    --color-text-tertiary: #A0AEC0;
+    --color-text-disabled: #CBD5E0;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E2E8F0;
+    --color-border-strong: #4A5568;
+    --color-border-subtle: #F7FAFC;
+
+    --color-ring-focus: rgba(74, 85, 104, 0.3);
+    --color-ring-brand: rgba(74, 85, 104, 0.18);
+
+    --style-radius: 4px;
+    --style-radius-sm: 2px;
+    --style-radius-lg: 6px;
+    --style-radius-xl: 8px;
+    --style-shadow-sm: 0 1px 2px rgba(23,25,35,0.04);
+    --style-shadow-md: 0 2px 4px rgba(23,25,35,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(23,25,35,0.08);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: #171923;
+    --theme-title-accent: #4A5568;
+    --app-font-family: 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="official-gray"] body { background: #F7FAFC; }
+
+  /* ==========================================
+     山河青蓝 (Mountain Cyan)
+     ========================================== */
+  html[data-personality="mountain-cyan"] {
+    --brand-50:  97% 0.02 190; --brand-100: 94% 0.04 190; --brand-200: 88% 0.07 190;
+    --brand-300: 80% 0.10 190; --brand-400: 72% 0.13 190; --brand-500: 64% 0.14 190;
+    --brand-600: 56% 0.12 190; --brand-700: 48% 0.10 190; --brand-800: 40% 0.08 190;
+    --brand-900: 33% 0.06 190; --brand-950: 23% 0.04 190;
+
+    --color-bg-deepest: #F6FAFB;
+    --color-bg-primary: #F6FAFB;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #D0E4E6;
+    --color-bg-hover: #E8F2F3;
+    --color-bg-active: #D0E4E6;
+
+    --color-text-primary: #1A292B;
+    --color-text-secondary: #546E72;
+    --color-text-tertiary: #7A9A9E;
+    --color-text-disabled: #B0C8CC;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #D0E4E6;
+    --color-border-strong: #007C85;
+    --color-border-subtle: #E8F2F3;
+
+    --color-ring-focus: rgba(0, 124, 133, 0.3);
+    --color-ring-brand: rgba(0, 124, 133, 0.18);
+
+    --style-radius: 6px;
+    --style-radius-sm: 4px;
+    --style-radius-lg: 8px;
+    --style-radius-xl: 10px;
+    --style-shadow-sm: 0 1px 2px rgba(26,41,43,0.04);
+    --style-shadow-md: 0 2px 4px rgba(26,41,43,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(26,41,43,0.08);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: #1A292B;
+    --theme-title-accent: #007C85;
+    --app-font-family: 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="mountain-cyan"] body { background: #F6FAFB; }
+
+  /* ==========================================
+     稳重墨绿 (Official Green)
+     ========================================== */
+  html[data-personality="official-green"] {
+    --brand-50:  97% 0.02 160; --brand-100: 94% 0.03 160; --brand-200: 88% 0.05 160;
+    --brand-300: 80% 0.08 160; --brand-400: 72% 0.10 160; --brand-500: 64% 0.12 160;
+    --brand-600: 56% 0.10 160; --brand-700: 48% 0.08 160; --brand-800: 40% 0.06 160;
+    --brand-900: 33% 0.05 160; --brand-950: 23% 0.03 160;
+
+    --color-bg-deepest: #F7FAF8;
+    --color-bg-primary: #F7FAF8;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #D2E0D9;
+    --color-bg-hover: #EBF2EE;
+    --color-bg-active: #D2E0D9;
+
+    --color-text-primary: #1A2420;
+    --color-text-secondary: #4A6358;
+    --color-text-tertiary: #7A9588;
+    --color-text-disabled: #B0C8BC;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #D2E0D9;
+    --color-border-strong: #2C5C48;
+    --color-border-subtle: #EBF2EE;
+
+    --color-ring-focus: rgba(44, 92, 72, 0.3);
+    --color-ring-brand: rgba(44, 92, 72, 0.18);
+
+    --style-radius: 6px;
+    --style-radius-sm: 4px;
+    --style-radius-lg: 8px;
+    --style-radius-xl: 10px;
+    --style-shadow-sm: 0 1px 2px rgba(26,36,32,0.04);
+    --style-shadow-md: 0 2px 4px rgba(26,36,32,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(26,36,32,0.08);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: #1A2420;
+    --theme-title-accent: #2C5C48;
+    --app-font-family: 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="official-green"] body { background: #F7FAF8; }
+
+  /* ==========================================
+     规范砖红 (Standard Red)
+     ========================================== */
+  html[data-personality="standard-red"] {
+    --brand-50:  97% 0.02 25; --brand-100: 94% 0.03 25; --brand-200: 88% 0.05 25;
+    --brand-300: 80% 0.08 25; --brand-400: 72% 0.10 25; --brand-500: 64% 0.12 25;
+    --brand-600: 56% 0.10 25; --brand-700: 48% 0.08 25; --brand-800: 40% 0.06 25;
+    --brand-900: 33% 0.05 25; --brand-950: 23% 0.03 25;
+
+    --color-bg-deepest: #FCF7F7;
+    --color-bg-primary: #FCF7F7;
+    --color-bg-card: #FFFFFF;
+    --color-bg-overlay: #E9D3D3;
+    --color-bg-hover: #F6E9E9;
+    --color-bg-active: #E9D3D3;
+
+    --color-text-primary: #291C1C;
+    --color-text-secondary: #5A3D3D;
+    --color-text-tertiary: #8A6A6A;
+    --color-text-disabled: #BFA0A0;
+    --color-text-inverse: #FFFFFF;
+
+    --color-border-default: #E9D3D3;
+    --color-border-strong: #9E2B2B;
+    --color-border-subtle: #F6E9E9;
+
+    --color-ring-focus: rgba(158, 43, 43, 0.3);
+    --color-ring-brand: rgba(158, 43, 43, 0.18);
+
+    --style-radius: 4px;
+    --style-radius-sm: 2px;
+    --style-radius-lg: 6px;
+    --style-radius-xl: 8px;
+    --style-shadow-sm: 0 1px 2px rgba(41,28,28,0.04);
+    --style-shadow-md: 0 2px 4px rgba(41,28,28,0.06);
+    --style-shadow-lg: 0 4px 8px rgba(41,28,28,0.08);
+    --style-border-width: 1px;
+    --style-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --style-backdrop: none;
+    --style-glow: none;
+
+    --theme-title-prefix: #291C1C;
+    --theme-title-accent: #9E2B2B;
+    --app-font-family: 'Source Han Sans CN', 'PingFang SC', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
+    color-scheme: light;
+  }
+  html[data-personality="standard-red"] body { background: #FCF7F7; }
+
+/* ==========================================
+   动效偏好
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  html[data-personality="minimalism"] *,
+  html[data-personality="minimalism"] *::before,
+  html[data-personality="minimalism"] *::after,
+  html[data-personality="memphis"] *,
+  html[data-personality="memphis"] *::before,
+  html[data-personality="memphis"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================
+   水流式页签切换动画 — 平滑淡入消散
+   ========================================== */
+@keyframes flowFadeIn {
+  from { opacity: 0; transform: translateY(8px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0);   filter: blur(0px); }
+}
+@keyframes flowSlide {
+  from { opacity: 0; transform: translateX(-8px); filter: blur(2px); }
+  to   { opacity: 1; transform: translateX(0);   filter: blur(0px); }
+}
+.animate-flow-fade {
+  animation: flowFadeIn 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  will-change: transform, opacity, filter;
+}
+.animate-flow-slide {
+  animation: flowSlide 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+  will-change: transform, opacity, filter;
+}
+
+/* ==========================================
+   标签吸附弹出动画 — 像被吸到底部
+   ========================================== */
+@keyframes tagPopIn {
+  0%   { opacity: 0; transform: scale(0.7) translateY(6px); }
+  60%  { opacity: 1; transform: scale(1.05) translateY(-1px); }
+  100% { opacity: 1; transform: scale(1)   translateY(0); }
+}
+.animate-tag-pop {
+  animation: tagPopIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  will-change: transform, opacity;
+}
+
+/* ==========================================
+   AI 设计模块 — 版本历史与 Design Token
+   ========================================== */
+
+/* 版本时间轴 */
+.version-timeline {
+  position: relative;
+  padding-left: 1.25rem;
+}
+.version-timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.25rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: var(--bg-overlay);
+}
+.version-timeline-item {
+  position: relative;
+}
+.version-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 0.375rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bg-overlay);
+  border: 2px solid var(--bg-card);
+}
+.version-timeline-item.active::before {
+  background: var(--color-brand-500);
+}
+
+/* 代码差异高亮 */
+.diff-added {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+.diff-removed {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* Token 色块 */
+.token-swatch {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--bg-overlay);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);
+}

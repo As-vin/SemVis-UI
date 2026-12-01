@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 主视觉优先 · 风格演示</title>
+<meta name="description" content="主视觉优先落地页风格演示：100vh 全屏 Hero、直击痛点的大标题、高对比明黄 CTA、深靛渐变背景与滚动揭示动效。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --hero-min-height:100vh; --headline-size:clamp(2.25rem,5vw,4rem);
+  --cta-padding:1rem 2rem; --overlay-opacity:.5; --text-shadow:0 2px 4px rgba(0,0,0,.3);
+  --indigo-deep:#1E1B4B; --indigo:#312E81; --violet:#6D28D9; --link:#4F46E5;
+  --cta:#FACC15; --cta-hover:#FDE047; --ink:#1E1B4B; --ink-soft:#475569;
+  --bg:#FFFFFF; --bg-alt:#F8FAFC; --line:#E2E8F0; --radius:14px;
+  --font-body:'Inter',system-ui,sans-serif; --font-display:'Sora','Inter',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font-body);font-size:17px;line-height:1.65;color:var(--ink);background:var(--bg)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px;border-radius:8px}
+.hero :focus-visible{outline-color:var(--cta)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+/* 顶部导航：覆于 Hero 之上 */
+header{position:absolute;inset:0 0 auto 0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 0}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:20px;color:#fff;text-decoration:none;text-shadow:var(--text-shadow)}
+.brand svg{color:var(--cta)}
+.nav-links{display:flex;align-items:center;gap:2px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border-radius:999px;color:#E0E7FF;text-decoration:none;font-weight:600;transition:color .2s,background-color .2s}
+.nav-links a:hover{color:#fff;background:rgba(255,255,255,.12)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:var(--cta-padding);border-radius:999px;border:2px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .25s ease,background-color .25s,box-shadow .25s,border-color .25s}
+.btn:active{transform:scale(.97)}
+.btn-cta{background:var(--cta);color:var(--indigo-deep);animation:glow 2.6s ease-in-out infinite}
+.btn-cta:hover{background:var(--cta-hover);transform:scale(1.05)}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.45)}50%{box-shadow:0 0 0 14px rgba(250,204,21,0)}}
+.btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.1);transform:scale(1.05)}
+.btn-primary{background:var(--indigo);color:#fff}
+.btn-primary:hover{background:var(--indigo-deep);transform:scale(1.05)}
+.btn-secondary{background:#EEF2FF;color:var(--indigo);border-color:#C7D2FE}
+.btn-secondary:hover{background:#E0E7FF}
+.btn-ghost{background:transparent;color:var(--indigo);border-color:var(--indigo)}
+.btn-ghost:hover{background:#EEF2FF}
+.btn[disabled]{background:#E2E8F0;color:#94A3B8;cursor:not-allowed;transform:none;animation:none;border-color:transparent}
+/* Hero：全屏主视觉 */
+.hero{min-height:var(--hero-min-height);display:flex;align-items:center;position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--indigo-deep) 0%,var(--indigo) 45%,var(--violet) 100%);padding:120px 0 90px}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 38%,#000 25%,transparent 72%)}
+.orb{position:absolute;border-radius:50%;filter:blur(64px);opacity:.55;animation:float 12s ease-in-out infinite alternate}
+.orb-a{width:420px;height:420px;background:var(--violet);top:-130px;right:-90px}
+.orb-b{width:340px;height:340px;background:var(--link);bottom:-110px;left:-70px;animation-delay:-6s}
+@keyframes float{from{transform:translateY(-18px)}to{transform:translateY(22px)}}
+.hero-grid{display:grid;gap:52px;align-items:center;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:#FDE047;background:rgba(250,204,21,.14);border:1px solid rgba(250,204,21,.45);border-radius:999px;padding:7px 16px}
+h1{font-family:var(--font-display);font-weight:800;font-size:var(--headline-size);line-height:1.12;letter-spacing:-.02em;margin:22px 0 16px;text-shadow:var(--text-shadow)}
+.hero .sub{max-width:32em;color:#C7D2FE;font-size:18px;margin:0 0 32px;text-shadow:var(--text-shadow)}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
+.stats{display:flex;gap:34px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.stats b{display:block;font-family:var(--font-display);font-size:28px;color:var(--cta)}
+.stats span{color:#C7D2FE;font-size:15px}
+.mock{background:rgba(23,21,50,.85);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:18px 18px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:rotate(1.5deg)}
+.mock-bar{display:flex;gap:7px;margin-bottom:16px}
+.mock-bar i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.25)}
+.mock-bar i:first-child{background:var(--cta)}
+.mock h3{font-family:var(--font-display);font-size:16px;color:#E0E7FF;margin:0 0 14px;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px}
+.bars span{flex:1;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#818CF8,var(--link))}
+.bars .hot{background:linear-gradient(180deg,var(--cta-hover),#EAB308)}
+.cue{position:absolute;left:50%;bottom:16px;translate:-50% 0;color:#C7D2FE;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+/* 信息条 */
+.meta{padding:26px 0;background:var(--bg-alt);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.chip{display:inline-flex;align-items:center;gap:8px;background:#EEF2FF;color:var(--indigo);border:1px solid #C7D2FE;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600}
+.chip b{color:var(--violet)}
+/* 区块 */
+section{padding:64px 0}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(1.6rem,3.2vw,2.1rem);letter-spacing:-.01em;margin:0 0 8px}
+.lead{color:var(--ink-soft);margin:0 0 34px;max-width:40em}
+/* 特性卡片 */
+.cards{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 6px 20px -12px rgba(30,27,75,.25);position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--violet),var(--link),var(--cta))}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -16px rgba(30,27,75,.35)}
+.card .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:#EEF2FF;color:var(--indigo);margin-bottom:16px}
+.card h3{font-family:var(--font-display);font-size:20px;margin:0 0 8px}
+.card p{margin:0;color:var(--ink-soft);font-size:16px}
+/* 控件 */
+.controls{background:var(--bg-alt);border-block:1px solid var(--line)}
+.ctrl-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.switch{display:inline-flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-weight:600}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.track{width:56px;height:31px;border-radius:999px;background:#CBD5E1;position:relative;transition:background-color .25s;flex:none}
+.track::after{content:"";position:absolute;left:3px;top:3px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .25s}
+.switch input:checked + .track{background:var(--link)}
+.switch input:checked + .track::after{left:28px}
+.switch input:focus-visible + .track{outline:3px solid var(--link);outline-offset:3px}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#FEF9C3;color:#713F12;border:1px solid #FDE047;border-radius:999px;padding:7px 16px;font-weight:700;font-size:15px}
+/* 表单 */
+.form{max-width:620px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:32px;box-shadow:0 24px 48px -24px rgba(30,27,75,.3)}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+input[type=text],input[type=email],textarea{width:100%;min-height:48px;padding:12px 14px;font:inherit;color:var(--ink);background:#fff;border:1.5px solid #CBD5E1;border-radius:10px;transition:border-color .2s}
+input:hover,textarea:hover{border-color:#94A3B8}
+textarea{min-height:120px;resize:vertical}
+.hint{display:block;color:var(--ink-soft);font-size:14px;margin-top:6px}
+/* 配色板 */
+.swatches{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.swatch{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 16px -12px rgba(30,27,75,.3)}
+.swatch .color{height:80px}
+.swatch figcaption{padding:10px 12px;font-size:15px;color:var(--ink-soft)}
+.swatch code{font-weight:700;color:var(--ink);display:block}
+/* 字体级阶 */
+.type-list{display:grid;gap:22px;margin-top:26px}
+.type-item{border-left:4px solid var(--cta);padding-left:18px}
+.type-note{display:block;color:var(--ink-soft);font-size:14px;margin-top:4px}
+.t-display{font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
+.t-heading{font-family:var(--font-display);font-weight:700;font-size:28px;line-height:1.25}
+.t-body{font-size:17px}
+.t-label{font-weight:600;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--indigo)}
+/* 页脚 */
+footer{background:var(--indigo-deep);color:#C7D2FE;padding:46px 0}
+.foot{display:flex;flex-wrap:wrap;gap:22px;justify-content:space-between;align-items:center}
+.foot .brand{text-shadow:none}
+.foot-links{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.foot-links a{color:#E0E7FF;display:inline-flex;min-height:44px;align-items:center;padding:6px 12px;border-radius:999px;text-decoration:none}
+.foot-links a:hover{background:rgba(255,255,255,.1);text-decoration:underline}
+.foot small{display:block;width:100%;font-size:14px;color:#A5B4FC}
+/* 滚动揭示（仅启用 JS 时） */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (min-width:920px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 6.5l4.2 7L17 9l4 11H3Z"/><path d="M10 6.5V3.5M10 3.5h4l-1.2 1.5L14 6.5h-4"/></svg>
+      峰值云
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links">
+        <li><a href="#features">功能</a></li>
+        <li><a href="#controls">组件</a></li>
+        <li><a href="#form-demo">预约演示</a></li>
+        <li><a class="btn btn-cta" style="min-height:44px;padding:.6rem 1.4rem" href="#form-demo">免费开始</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="orb orb-a" aria-hidden="true"></span>
+    <span class="orb orb-b" aria-hidden="true"></span>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg>
+          全新 2.0 · 现已发布
+        </span>
+        <h1 id="hero-title">把产品的第一眼，变成用户的下一步</h1>
+        <p class="sub">峰值云用全屏主视觉、一句直击痛点的标题与高对比 CTA，在 5 秒内把访客送进你的转化漏斗。</p>
+        <div class="hero-actions">
+          <a class="btn btn-cta" href="#form-demo">
+            免费开始 · 无需信用卡
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#features">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="m10 8.5 6 3.5-6 3.5v-7Z"/></svg>
+            观看演示
+          </a>
+        </div>
+        <ul class="stats">
+          <li><b>3.2×</b><span>平均转化提升</span></li>
+          <li><b>5 秒</b><span>首屏决策窗口</span></li>
+          <li><b>98%</b><span>客户满意度</span></li>
+        </ul>
+      </div>
+      <div class="mock" role="img" aria-label="产品仪表盘界面示意图">
+        <div class="mock-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h3>本周转化漏斗</h3>
+        <div class="bars" aria-hidden="true">
+          <span style="height:42%"></span><span style="height:58%"></span><span style="height:50%"></span><span style="height:74%"></span><span class="hot" style="height:96%"></span><span style="height:66%"></span><span style="height:82%"></span>
+        </div>
+      </div>
+    </div>
+    <p class="cue" aria-hidden="true">向下滚动<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></p>
+  </section>
+  <section class="meta" aria-labelledby="meta-title">
+    <div class="wrap">
+      <h2 id="meta-title" class="sr-only">风格信息</h2>
+      <ul class="chips">
+        <li class="chip"><b>类别</b>落地页</li>
+        <li class="chip"><b>年代</b>2020s 现代</li>
+        <li class="chip"><b>复杂度</b>中</li>
+        <li class="chip"><b>最适合</b>SaaS / 产品发布 / B2B 平台</li>
+      </ul>
+    </div>
+  </section>
+  <section id="features" class="reveal" aria-labelledby="features-title">
+    <div class="wrap">
+      <h2 id="features-title">为什么选择主视觉优先</h2>
+      <p class="lead">价值主张压在首屏之上，视觉层级只为一件事服务：让用户点下那个按钮。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+          <h3>首屏即卖点</h3>
+          <p>100vh 主视觉承载价值主张，标题在滚动之前就回答「这对我有什么用」。</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/></svg></span>
+          <h3>高对比 CTA</h3>
+          <p>明黄按钮压在深靛渐变上，对比度超过 10:1，配合呼吸光晕与悬停放大引导点击。</p>
+        </article>
+        <article class="card">
+          <span class="ico"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v9M8.5 12.5 12 16l3.5-3.5"/></svg></span>
+          <h3>滚动揭示</h3>
+          <p>内容随滚动淡入上浮，节奏感提升停留时长；尊重「减少动态」偏好自动关闭。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls" class="controls reveal" aria-labelledby="controls-title">
+    <div class="wrap">
+      <h2 id="controls-title">按钮与控件</h2>
+      <p class="lead">转化组件的三种力度与两种状态，主 CTA 永远只有一个。</p>
+      <div class="ctrl-row">
+        <button type="button" class="btn btn-primary">主按钮</button>
+        <button type="button" class="btn btn-secondary">次按钮</button>
+        <button type="button" class="btn btn-ghost">幽灵按钮</button>
+        <button type="button" class="btn btn-primary" disabled>禁用状态</button>
+      </div>
+      <div class="ctrl-row">
+        <label class="switch"><input type="checkbox" checked><span class="track" aria-hidden="true"></span>年付优惠（省 20%）</label>
+        <span class="badge"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>限时 8 折</span>
+      </div>
+    </div>
+  </section>
+  <section id="form-demo" class="reveal" aria-labelledby="form-title">
+    <div class="wrap">
+      <h2 id="form-title">预约产品演示</h2>
+      <p class="lead">留下联系方式，解决方案专家将在 1 个工作日内与你联系。</p>
+      <form class="form" action="#" method="post">
+        <div class="field">
+          <label for="f-mail">工作邮箱</label>
+          <input type="email" id="f-mail" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-company">公司名称</label>
+          <input type="text" id="f-company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-need">想解决的问题</label>
+          <textarea id="f-need" name="need" placeholder="例如：落地页跳出率高、注册转化不足…"></textarea>
+          <span class="hint">我们不会向第三方分享你的信息。</span>
+        </div>
+        <button type="submit" class="btn btn-cta">预约演示</button>
+      </form>
+    </div>
+  </section>
+  <section id="palette" class="controls reveal" aria-labelledby="palette-title">
+    <div class="wrap">
+      <h2 id="palette-title">配色板</h2>
+      <p class="lead">深靛渐变打底，明黄 CTA 一击即中。</p>
+      <div class="swatches">
+        <figure class="swatch"><div class="color" style="background:#1E1B4B"></div><figcaption>深靛 · 主底<code>#1E1B4B</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#312E81"></div><figcaption>皇家靛 · 品牌<code>#312E81</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#6D28D9"></div><figcaption>电紫 · 渐变<code>#6D28D9</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#FACC15"></div><figcaption>明黄 · CTA<code>#FACC15</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#4F46E5"></div><figcaption>靛蓝 · 链接<code>#4F46E5</code></figcaption></figure>
+        <figure class="swatch"><div class="color" style="background:#F8FAFC"></div><figcaption>云白 · 分区<code>#F8FAFC</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="type" class="reveal" aria-labelledby="type-title">
+    <div class="wrap">
+      <h2 id="type-title">字体级阶</h2>
+      <div class="type-list">
+        <div class="type-item"><span class="t-display">第一眼定成败</span><span class="type-note">显示级 · Sora ExtraBold · clamp(37–54px)</span></div>
+        <div class="type-item"><span class="t-heading">让访客五秒内说「就是它」</span><span class="type-note">标题 · Sora Bold · 28px</span></div>
+        <div class="type-item"><span class="t-body">正文使用 Inter Regular，在营销叙事与产品说明之间保持克制、易读的节奏。</span><span class="type-note">正文 · Inter Regular · 17px</span></div>
+        <div class="type-item"><span class="t-label">Call To Action · 行动标签</span><span class="type-note">标签 · Inter SemiBold · 14px · 字距 0.14em</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#">
+      <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 6.5l4.2 7L17 9l4 11H3Z"/><path d="M10 6.5V3.5M10 3.5h4l-1.2 1.5L14 6.5h-4"/></svg>
+      峰值云
+    </a>
+    <ul class="foot-links">
+      <li><a href="#">关于我们</a></li>
+      <li><a href="#">服务条款</a></li>
+      <li><a href="#">隐私政策</a></li>
+    </ul>
+    <small>© 2026 峰值云 PeakCloud · 让第一眼成为转化 ｜ 由 UI/UX Pro Max 风格库 · 编号 20 生成</small>
+  </div>
+</footer>
+<script>
+document.documentElement.classList.add('js');
+window.addEventListener('DOMContentLoaded',function(){
+  var els=document.querySelectorAll('.reveal');
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(rm||!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>34 预测分析 · 风格演示</title>
+<meta name="description" content="AI 驱动的预测分析看板风格：虚线预测线、置信区间阴影带、异常点脉冲告警与情景切换开关。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forecast-dash:5 5; --confidence-opacity:.2;
+  --anomaly-color:#F59E0B; --prediction-color:#8B5CF6; --ai-accent:#6366F1;
+  --actual-color:#0284C7; --actual-bright:#38BDF8;
+  --scenario-toggle-width:48px;
+  --bg:#0F172A; --panel:#1E293B; --panel-2:#16213A; --line:rgba(148,163,184,.22);
+  --ink:#F1F5F9; --ink-2:#B6C2D4; --ink-3:#94A3B8;
+  --radius:14px; --shadow:0 12px 32px rgba(2,6,23,.5);
+  --font-display:"Space Grotesk","Inter",sans-serif; --font-body:"Inter",-apple-system,sans-serif;
+  --dur:260ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.65;background-image:radial-gradient(60rem 30rem at 80% -10%,rgba(99,102,241,.16),transparent 60%),radial-gradient(40rem 24rem at 0% 20%,rgba(139,92,246,.12),transparent 60%)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--actual-bright);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.2;letter-spacing:-.01em}
+section{padding:2.4rem 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem)}
+.sec-head p{color:var(--ink-2);font-size:.9375rem;margin-top:.3rem}
+/* 导航 */
+header{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;min-height:62px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:700;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--ai-accent),var(--prediction-color));color:#fff}
+.nav ul{display:flex;gap:1.15rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;color:var(--ink-2);padding:.3rem .15rem;transition:color var(--dur) var(--ease)}
+.nav ul a:hover{color:var(--actual-bright)}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.55rem 1.2rem;font:inherit;font-size:.9375rem;font-weight:600;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:box-shadow var(--dur) var(--ease),background-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn-primary{background:linear-gradient(135deg,var(--ai-accent),var(--prediction-color));color:#fff}
+.btn-primary:hover{box-shadow:0 0 0 1px rgba(139,92,246,.6),0 8px 24px rgba(99,102,241,.45)}
+.btn-secondary{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{border-color:var(--prediction-color);background:#243050}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{color:var(--ink);background:rgba(148,163,184,.12)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#2A3650;color:#64748B;cursor:not-allowed;box-shadow:none;transform:none}
+/* Hero */
+.hero{padding:3.2rem 0 2.6rem}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#C7D2FE;background:rgba(99,102,241,.18);border:1px solid rgba(99,102,241,.45);padding:4px 10px;border-radius:999px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3rem);font-weight:700;margin:1rem 0}
+.hero h1 .grad{background:linear-gradient(90deg,var(--actual-bright),var(--prediction-color));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:var(--ink-2);max-width:30em;margin-bottom:1.6rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+/* 预测图 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;min-width:0}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.6rem}
+.board-head h3{font-size:1rem}
+.acc{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;color:#A5B4FC;background:rgba(99,102,241,.14);border-radius:999px;padding:3px 9px}
+.chart-svg{width:100%;height:auto;display:block}
+.grid-l{stroke:rgba(148,163,184,.14)}
+.axis-t{font-size:11px;fill:var(--ink-3);font-family:var(--font-body)}
+.actual{fill:none;stroke:var(--actual-bright);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out forwards}
+.forecast{fill:none;stroke:var(--prediction-color);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:var(--forecast-dash)}
+.band{fill:var(--prediction-color);fill-opacity:var(--confidence-opacity);animation:fade 1.2s .6s ease-out backwards}
+.today{stroke:rgba(148,163,184,.5);stroke-dasharray:2 4}
+.anom{fill:var(--anomaly-color)}
+.pulse{fill:none;stroke:var(--anomaly-color);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}70%{transform:scale(2.4);opacity:0}100%{opacity:0}}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2);margin-top:.5rem}
+.legend i{display:inline-block;width:16px;height:0;border-top:3px solid var(--actual-bright);vertical-align:middle;margin-right:.35rem;border-radius:2px}
+.legend .l-fc{border-top:3px dashed var(--prediction-color)}
+.legend .l-band{height:10px;border:0;background:rgba(139,92,246,.25);border-radius:2px}
+.legend .l-an{width:10px;height:10px;border:0;border-radius:50%;background:var(--anomaly-color)}
+.insight{display:flex;gap:.7rem;align-items:flex-start;margin-top:1rem;background:linear-gradient(135deg,rgba(99,102,241,.16),rgba(139,92,246,.1));border:1px solid rgba(99,102,241,.4);border-radius:12px;padding:.9rem 1rem}
+.insight svg{flex:none;color:#A5B4FC;margin-top:2px}
+.insight p{font-size:.88rem;color:#DDE3F0}
+.prob{margin-top:.5rem;height:6px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden}
+.prob i{display:block;height:100%;width:87%;border-radius:999px;background:linear-gradient(90deg,var(--ai-accent),var(--prediction-color),var(--actual-bright))}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink-2)}
+.chip b{color:var(--ink);font-weight:600}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--prediction-color);box-shadow:0 0 8px var(--prediction-color)}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{background:linear-gradient(180deg,rgba(148,163,184,.06),transparent 40%),var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.6)}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;margin-bottom:.9rem;background:rgba(99,102,241,.16);color:#A5B4FC;border:1px solid rgba(99,102,241,.4)}
+.card:nth-child(2) .ico{background:rgba(139,92,246,.16);color:#C4B5FD;border-color:rgba(139,92,246,.4)}
+.card:nth-child(3) .ico{background:rgba(245,158,11,.14);color:#FCD34D;border-color:rgba(245,158,11,.4)}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;cursor:pointer}
+.switch input{appearance:none;width:var(--scenario-toggle-width);height:26px;border-radius:999px;background:#334155;border:1px solid var(--line);position:relative;cursor:pointer;margin:0;transition:background-color var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#CBD5E1;transition:transform var(--dur) var(--ease),background-color var(--dur) var(--ease)}
+.switch input:checked{background:var(--prediction-color)}
+.switch input:checked::after{transform:translateX(22px);background:#fff}
+.badge{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:.06em;color:#0F172A;background:linear-gradient(90deg,#38BDF8,#C4B5FD);border-radius:999px;padding:4px 10px}
+.badge-anom{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;color:#FCD34D;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);border-radius:999px;padding:4px 10px}
+/* 表单 */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid #3B4A66;border-radius:9px;background:#0F1B33;color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#64748B}
+input:hover,textarea:hover{border-color:#5B6B8C}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--prediction-color);outline-offset:1px;border-color:var(--prediction-color)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:.78rem;color:var(--ink-3)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .75rem;font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{color:var(--ink-3)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1rem}
+.type-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:210px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3)}
+.t-display{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,2.75rem);font-weight:700;letter-spacing:-.02em}
+.t-heading{font-family:var(--font-display);font-size:1.5rem;font-weight:700}
+.t-body{font-size:1rem;color:var(--ink-2)}
+.t-label{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#A5B4FC}
+/* 页脚 */
+footer{border-top:1px solid var(--line);margin-top:2rem;padding:2rem 0;background:rgba(2,6,23,.5)}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:700}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem;color:var(--ink-2)}
+footer a:hover{color:var(--actual-bright)}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#64748B}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.2rem}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.actual{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 6-8"/><path d="M18 3l1 2.2L21.2 6 19 7l-1 2.2L17 7l-2.2-1L17 5.2z"/></svg></span>预测分析</a>
+    <ul>
+      <li><a href="#features">能力</a></li>
+      <li><a href="#controls">情景</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button">生成预测</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BI / Analytics · No.34</span>
+        <h1>看见下一季度的<span class="grad">曲线走向</span></h1>
+        <p class="lead">实线记录已发生的事实，虚线延展 AI 的推断：置信区间随不确定性张开，异常点以脉冲告警，情景一键切换。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">运行预测模型</button>
+          <button class="btn btn-secondary" type="button">查看历史精度</button>
+        </div>
+      </div>
+      <div class="board">
+        <div class="board-head">
+          <h3>月度营收 · 实际 vs 预测</h3>
+          <span class="acc"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>回测精度 94.2%</span>
+        </div>
+        <svg class="chart-svg" viewBox="0 0 640 280" role="img" aria-label="折线图：一至六月为实际营收实线，七至十月为紫色虚线预测，并带置信区间阴影；四月出现橙色异常点，预测置信度 87%">
+          <g class="grid-l" aria-hidden="true"><path d="M40 40H620M40 100H620M40 160H620M40 220H620" stroke-width="1"/></g>
+          <text class="axis-t" x="8" y="44">240万</text><text class="axis-t" x="8" y="164">160万</text><text class="axis-t" x="8" y="244">80万</text>
+          <polygon class="band" points="360,148 430,128 500,116 560,104 620,88 620,170 560,156 500,148 430,162 360,148"/>
+          <line class="today" x1="360" y1="34" x2="360" y2="240" aria-hidden="true"/>
+          <text class="axis-t" x="366" y="48">今天</text>
+          <path class="actual" d="M40 214 L100 196 L160 202 L220 142 L280 168 L360 148"/>
+          <path class="forecast" d="M360 148 L430 144 L500 132 L560 128 L620 120"/>
+          <circle class="pulse" cx="220" cy="142" r="6" aria-hidden="true"/>
+          <circle class="anom" cx="220" cy="142" r="5"/>
+          <text class="axis-t" x="204" y="122" fill="#FCD34D">异常 +38%</text>
+          <g aria-hidden="true"><text class="axis-t" x="40" y="266">1月</text><text class="axis-t" x="160" y="266">3月</text><text class="axis-t" x="280" y="266">5月</text><text class="axis-t" x="430" y="266">8月（预测）</text><text class="axis-t" x="560" y="266">10月</text></g>
+        </svg>
+        <p class="legend"><span><i></i>实际值</span><span><i class="l-fc"></i>预测线</span><span><i class="l-band"></i>90% 置信区间</span><span><i class="l-an"></i>异常点</span></p>
+        <div class="insight">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 3.8L17.5 8.5l-3.8 1.7L12 14l-1.7-3.8L6.5 8.5l3.8-1.7z"/><path d="M18 14l.9 2.1L21 17l-2.1.9L18 20l-.9-2.1L15 17l2.1-.9z"/></svg>
+          <div style="min-width:0;flex:1">
+            <p><strong>AI 洞察：</strong>按当前趋势，营收将于 8 月中旬突破 240 万；4 月异常峰值与大促活动相关，已从趋势拟合中剔除。</p>
+            <div class="prob" role="img" aria-label="预测置信度 87%"><i></i></div>
+            <p class="hint" style="margin-top:.3rem;color:#93A5C4">预测置信度 87% · 更新于 2026-07-07</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip"><span class="dot" aria-hidden="true"></span>类别 <b>BI / Analytics</b></li>
+        <li class="chip">年代 <b>2020s Modern</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">最适合 <b>预测看板 · 异常检测 · 预算规划</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>预测类界面的三个关键语汇：虚线、阴影带、脉冲。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17c2-1 3-4 5-4s3 2 5 1 3-5 8-6" stroke-dasharray="4 4"/><path d="M3 21h18"/></svg></span>
+          <h3>虚线预测线</h3><p>stroke-dasharray: 5 5 将“推断”与“事实”在视觉上严格分离，绝不混淆已发生与将发生。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15c3-2 5-6 9-6s6 3 9 1"/><path d="M3 19c3-2 5-6 9-6s6 3 9 1" opacity=".45"/></svg></span>
+          <h3>置信区间</h3><p>fill-opacity: 0.2 的阴影带随时间张开，不确定性越大区间越宽，诚实呈现模型边界。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8" opacity=".5"/><path d="M12 1v2M12 21v2M1 12h2M21 12h2" opacity=".6"/></svg></span>
+          <h3>异常脉冲</h3><p>琥珀色异常点带扩散脉冲动画，偏离置信区间的数据自己“跳”出来报警。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>情景开关宽 48px，切换乐观 / 基准 / 悲观假设。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">运行预测</button>
+        <button class="btn btn-secondary" type="button">对比情景</button>
+        <button class="btn btn-ghost" type="button">清除结果</button>
+        <button class="btn btn-primary" type="button" disabled>训练中…</button>
+        <label class="switch"><input type="checkbox" checked>乐观情景</label>
+        <label class="switch"><input type="checkbox">季节修正</label>
+        <span class="badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.7 3.8L17.5 8.5l-3.8 1.7L12 14l-1.7-3.8L6.5 8.5l3.8-1.7z"/></svg>AI 洞察</span>
+        <span class="badge-anom">检出 1 个异常</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>订阅预测简报</h2><p>预测更新或检出异常时，第一时间推送给你。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="metric">关注指标</label><input type="text" id="metric" name="metric" placeholder="例：月度营收、DAU、库存周转"></div>
+          <div class="field"><label for="email">接收邮箱</label><input type="email" id="email" name="email" placeholder="you@company.com"></div>
+          <div class="field full"><label for="scen">情景假设说明</label><textarea id="scen" name="scen" placeholder="描述乐观 / 悲观情景的业务假设，例如：Q3 投放预算 +20%……"></textarea></div>
+          <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:1rem">
+            <button class="btn btn-primary" type="submit">订阅简报</button>
+            <span class="hint">每次预测均附带置信度与回测精度</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>深空底色上的推断紫、事实蓝与告警琥珀。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#8B5CF6"></div><div class="t"><span>预测紫</span><code>#8B5CF6</code></div></div>
+        <div class="swatch"><div class="c" style="background:#6366F1"></div><div class="t"><span>AI 靛蓝</span><code>#6366F1</code></div></div>
+        <div class="swatch"><div class="c" style="background:#0284C7"></div><div class="t"><span>事实蓝</span><code>#0284C7</code></div></div>
+        <div class="swatch"><div class="c" style="background:#F59E0B"></div><div class="t"><span>异常琥珀</span><code>#F59E0B</code></div></div>
+        <div class="swatch"><div class="c" style="background:#0F172A"></div><div class="t"><span>深空底</span><code>#0F172A</code></div></div>
+        <div class="swatch"><div class="c" style="background:#1E293B"></div><div class="t"><span>面板色</span><code>#1E293B</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Space Grotesk 撑起科技感标题，Inter 保证正文可读。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · Space Grotesk 700 · 44px</span><span class="t-display">预测下一个拐点</span></div>
+        <div class="type-row"><span class="spec">Heading · Space Grotesk 700 · 24px</span><span class="t-heading">Q3 营收预测报告</span></div>
+        <div class="type-row"><span class="spec">Body · Inter 400 · 16px</span><span class="t-body">模型预计 8 月中旬营收突破 240 万，置信度 87%；若投放预算上调 20%，乐观情景下可提前两周达成。</span></div>
+        <div class="type-row"><span class="spec">Label · Inter 700 · 12px</span><span class="t-label">Forecast · CI 90% · MAPE 5.8%</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 3 6-8"/></svg>预测分析</span>
+      <nav aria-label="页脚导航"><a href="#features">能力</a><a href="#controls">情景</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem;color:var(--ink-2)">© 2026 Predictive Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 34 生成</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>79 学院派（移动端） · 风格演示</title>
+<meta name="description" content="桃花心木、羊皮纸与黄铜构成的学院派移动端风格演示：拱顶图像、首字下沉、罗马数字、暗角与衬线排印。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1C1714; --bg-alt:#251E19; --fg:#E8DFD4; --muted:#3D332B; --muted-fg:#9C8B7A;
+  --border:#4A3F35; --brass:#C9A962; --brass-hi:#DBBE81; --crimson:#8B2635;
+  --radius:4px; --arch:110px; --shadow-card:0 4px 10px rgba(0,0,0,.4);
+  --font-heading:'Cormorant Garamond','Songti SC','SimSun',serif;
+  --font-body:'Crimson Pro','Songti SC','SimSun',serif;
+  --font-label:'Cinzel','Songti SC',serif;
+  --dur:.5s; --ease:cubic-bezier(.165,.84,.44,1); --pad:24px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(120% 90% at 50% 0%,#201812 0%,#120E0B 70%);font-family:var(--font-body);color:var(--fg);display:flex;justify-content:center;padding:36px 12px;min-height:100vh}
+.device{width:100%;max-width:430px;background:#0F0C09;border:1px solid #574a3c;border-radius:54px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.screen{background:var(--bg);border-radius:44px;overflow:hidden;position:relative}
+.screen::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:6;box-shadow:inset 0 0 110px rgba(0,0,0,.55);border-radius:44px}
+/* ---- 状态栏 / 底部 ---- */
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad) 10px;font:600 14px var(--font-body);letter-spacing:.04em;color:var(--fg)}
+.statusbar .sig{display:flex;gap:7px;align-items:center;color:var(--brass)}
+.tabbar{display:flex;background:var(--bg-alt);border-top:1px solid var(--border)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;color:var(--muted-fg);text-decoration:none;font:600 10px var(--font-label);letter-spacing:.18em;transition:color var(--dur) var(--ease)}
+.tabbar a[aria-current="page"]{color:var(--brass)}
+.tabbar a:hover{color:var(--fg)}
+.home-indicator{width:118px;height:4px;background:var(--brass);opacity:.75;margin:8px auto 10px;border-radius:2px}
+/* ---- 顶部导航 ---- */
+header{border-bottom:4px double var(--border)}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad)}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px var(--font-heading);color:var(--fg);text-decoration:none;letter-spacing:.02em}
+.nav-cta{font:600 12px var(--font-label);letter-spacing:.16em;color:#241B10;background:linear-gradient(180deg,var(--brass-hi),var(--brass));padding:12px 18px;border-radius:var(--radius);text-decoration:none;border:1px solid #8A7443;transition:filter var(--dur) var(--ease)}
+.nav-cta:hover{filter:brightness(1.08)}
+nav.links{display:flex;border-top:1px solid var(--border)}
+nav.links a{flex:1;text-align:center;padding:13px 4px;min-height:44px;font:600 11px var(--font-label);letter-spacing:.2em;color:var(--muted-fg);text-decoration:none;border-right:1px solid var(--border);transition:color var(--dur) var(--ease)}
+nav.links a:last-child{border-right:0}
+nav.links a:hover{color:var(--brass)}
+/* ---- 区块与饰线 ---- */
+section{padding:52px var(--pad)}
+.orn{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--brass)}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--brass));opacity:.6}
+.orn::after{background:linear-gradient(90deg,var(--brass),transparent)}
+.overline{display:block;text-align:center;font:600 11px var(--font-label);letter-spacing:.3em;color:var(--brass);margin-bottom:10px}
+h2{font:600 30px/1.2 var(--font-heading);text-align:center;margin-bottom:26px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
+p{font-size:17px;line-height:1.7}
+/* ---- Hero ---- */
+.hero{padding-top:36px}
+.eyebrow{text-align:center;font:600 12px var(--font-label);letter-spacing:.32em;color:var(--brass);margin-bottom:16px}
+h1{font:600 42px/1.15 var(--font-heading);text-align:center;text-shadow:0 2px 8px rgba(0,0,0,.55);margin-bottom:26px}
+h1 em{font-style:italic;color:var(--brass)}
+.arch{position:relative;margin:0 auto 28px;max-width:320px;height:300px;border-radius:var(--arch) var(--arch) var(--radius) var(--radius);border:1px solid var(--border);outline:1px solid rgba(201,169,98,.35);outline-offset:-8px;background:linear-gradient(180deg,#41352a 0%,#2E2620 45%,#221B16 100%);overflow:hidden;box-shadow:var(--shadow-card)}
+.arch::before{content:"";position:absolute;inset:0;background:radial-gradient(90px 110px at 50% 34%,rgba(219,190,129,.5),rgba(201,169,98,.14) 55%,transparent 75%);animation:lamp 4.5s var(--ease) infinite alternate}
+.arch::after{content:"";position:absolute;inset:0;background:radial-gradient(140% 110% at 50% 45%,transparent 40%,rgba(10,7,5,.75) 100%)}
+@keyframes lamp{from{opacity:.75}to{opacity:1}}
+.arch .books{position:absolute;left:10%;right:10%;bottom:0;height:74px;background:repeating-linear-gradient(90deg,#54402c 0 14px,#3f2f22 14px 26px,#6b4a2f 26px 38px,#463525 38px 52px);border-top:3px solid #191310}
+.arch svg{position:absolute;left:50%;top:31%;transform:translate(-50%,-50%);z-index:1}
+.arch figcaption{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 10px var(--font-label);letter-spacing:.3em;color:var(--fg);z-index:1}
+.lede{max-width:40ch;margin:0 auto 30px}
+.lede::first-letter{font-family:var(--font-label);color:var(--brass);font-size:3.1em;float:left;line-height:.85;padding:.08em .14em 0 0}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* ---- 信息条 ---- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:1px solid var(--border);background:var(--bg-alt);padding:11px 16px;border-radius:var(--radius);font:600 11px var(--font-label);letter-spacing:.12em;color:var(--fg)}
+.chip b{color:var(--brass);font-weight:600;margin-right:8px}
+/* ---- 特性卡片 ---- */
+.cards{display:grid;gap:16px}
+.card{background:var(--bg-alt);border:1px solid var(--border);border-top:2px solid var(--brass);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow-card);transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);border-color:var(--brass)}
+.card .no{font:600 13px var(--font-label);letter-spacing:.24em;color:var(--brass);display:block;margin-bottom:12px}
+.card svg{display:block;margin-bottom:12px}
+.card h3{font:600 22px var(--font-heading);margin-bottom:8px}
+.card p{color:var(--muted-fg);font-size:16px}
+/* ---- 按钮与控件 ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border-radius:var(--radius);border:1px solid #8A7443;background:linear-gradient(180deg,var(--brass-hi),var(--brass));color:#241B10;font:600 14px var(--font-label);letter-spacing:.1em;cursor:pointer;transition:filter var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.btn:hover{filter:brightness(1.08);box-shadow:0 4px 12px rgba(201,169,98,.25)}
+.btn:active{transform:translateY(1px);filter:brightness(.95)}
+.btn.secondary{background:transparent;color:var(--brass);border:1px solid var(--brass)}
+.btn.secondary:hover{background:rgba(201,169,98,.12);box-shadow:none}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--fg);text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--brass)}
+.btn.ghost:hover{color:var(--brass);box-shadow:none}
+.btn:disabled{background:var(--muted);border-color:var(--border);color:var(--muted-fg);cursor:not-allowed;filter:none;box-shadow:none}
+.control-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:26px}
+.switch-row{display:flex;align-items:center;gap:14px;min-height:44px;border-top:1px solid var(--border);padding-top:24px}
+.switch{appearance:none;-webkit-appearance:none;width:58px;height:31px;background:var(--muted);border:1px solid var(--border);border-radius:var(--radius);position:relative;cursor:pointer;flex:none;transition:background var(--dur) var(--ease)}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:21px;height:21px;border-radius:3px;background:var(--muted-fg);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.switch:checked{background:linear-gradient(180deg,var(--brass-hi),var(--brass))}
+.switch:checked::after{transform:translateX(27px);background:#241B10}
+.switch-row label{font:600 17px var(--font-body);cursor:pointer}
+.seal{display:inline-flex;align-items:center;gap:12px}
+.seal i{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#A63A4B,var(--crimson) 60%,#621B26);box-shadow:inset 0 2px 5px rgba(255,255,255,.18),inset 0 -3px 6px rgba(0,0,0,.45),0 3px 6px rgba(0,0,0,.4);display:grid;place-items:center;font:600 20px var(--font-heading);font-style:normal;color:var(--fg)}
+.seal span{font:600 11px var(--font-label);letter-spacing:.22em;color:var(--muted-fg)}
+/* ---- 表单 ---- */
+form{display:grid;gap:20px}
+label.f{font:600 11px var(--font-label);letter-spacing:.22em;color:var(--brass);display:block;margin-bottom:8px}
+input[type=text],input[type=email],textarea{width:100%;background:var(--muted);border:1px solid var(--border);border-radius:var(--radius);color:var(--fg);font:500 17px var(--font-body);padding:12px 14px;min-height:48px;box-shadow:inset 0 2px 4px rgba(0,0,0,.35);transition:border-color var(--dur) var(--ease)}
+textarea{resize:vertical;min-height:100px;line-height:1.6}
+input::placeholder,textarea::placeholder{color:var(--muted-fg)}
+input:hover,textarea:hover{border-color:var(--muted-fg)}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px;border-color:var(--brass)}
+/* ---- 配色板 ---- */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.sw i{display:block;height:70px;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-card)}
+.sw span{display:block;margin-top:8px;font:600 12px var(--font-label);letter-spacing:.05em;color:var(--muted-fg)}
+.sw em{font-style:normal;display:block;color:var(--fg);font:600 15px var(--font-body)}
+/* ---- 字体级阶 ---- */
+.type-row{border-top:1px solid var(--border);padding:20px 0;display:grid;gap:8px}
+.type-row:last-child{border-bottom:1px solid var(--border)}
+.type-meta{font:600 11px var(--font-label);letter-spacing:.2em;color:var(--brass)}
+.t-display{font:600 40px/1.12 var(--font-heading)}
+.t-h{font:600 26px/1.2 var(--font-heading)}
+.t-body{font:400 17px/1.7 var(--font-body);color:var(--muted-fg)}
+.t-label{font:600 12px var(--font-label);letter-spacing:.3em}
+/* ---- 页脚 ---- */
+footer{padding:44px var(--pad) 26px;border-top:4px double var(--border);text-align:center}
+footer .fbrand{font:600 24px var(--font-heading);margin-bottom:16px}
+footer nav{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;margin-bottom:20px}
+footer nav a{color:var(--muted-fg);text-decoration:none;font:600 11px var(--font-label);letter-spacing:.2em;padding:8px 2px;transition:color var(--dur) var(--ease)}
+footer nav a:hover{color:var(--brass)}
+footer small{display:block;color:var(--muted-fg);font-size:14px;line-height:1.7}
+footer small b{color:var(--brass);font-weight:600}
+a:focus-visible,button:focus-visible,.switch:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="device" role="presentation">
+  <div class="screen">
+    <div class="statusbar"><span>9:41</span>
+      <span class="sig">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor" aria-hidden="true"><rect y="8" width="3" height="4"/><rect x="4.6" y="5.5" width="3" height="6.5"/><rect x="9.2" y="3" width="3" height="9"/><rect x="13.8" width="3" height="12"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4.5a10 10 0 0 1 14 0M3.6 7.2a6.2 6.2 0 0 1 8.8 0M6.2 9.8a2.6 2.6 0 0 1 3.6 0"/></svg>
+        <svg width="24" height="12" viewBox="0 0 24 12" aria-hidden="true"><rect x=".8" y=".8" width="19" height="10.4" fill="none" stroke="currentColor" stroke-width="1.2" rx="2"/><rect x="2.6" y="2.6" width="13" height="6.8" fill="currentColor" rx="1"/><rect x="21.4" y="3.8" width="2" height="4.4" fill="currentColor"/></svg>
+      </span>
+    </div>
+    <header>
+      <div class="mast">
+        <a class="brand" href="#top">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#C9A962" stroke-width="1.6" aria-hidden="true"><path d="M13 4.5C10.5 2.8 6.5 2.6 3 3.6v17.2c3.5-1 7.5-.8 10 .9 2.5-1.7 6.5-1.9 10-.9V3.6c-3.5-1-7.5-.8-10 .9z"/><path d="M13 4.5v17.2"/></svg>
+          文渊书院
+        </a>
+        <a class="nav-cta" href="#letter">入 馆</a>
+      </div>
+      <nav class="links" aria-label="主导航">
+        <a href="#codex">藏书</a><a href="#controls">器物</a><a href="#palette">色谱</a><a href="#type">字例</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" id="top" aria-labelledby="hero-h">
+        <p class="eyebrow">LIBER · I — 秋季学期</p>
+        <h1 id="hero-h">典籍与<em>灯下</em>的学问</h1>
+        <figure class="arch">
+          <svg width="70" height="70" viewBox="0 0 70 70" fill="none" stroke="#E8DFD4" stroke-width="2" aria-hidden="true"><path d="M35 12v10M25 22h20l-4 18H29zM20 52h30M27 52l2-8M43 52l-2-8" stroke-linecap="round"/><ellipse cx="35" cy="58" rx="16" ry="3.5"/></svg>
+          <div class="books" aria-hidden="true"></div>
+          <figcaption>拱顶阅览室 · 第九架</figcaption>
+        </figure>
+        <p class="lede">凡入此门者，当以慢为师。桃花心木的深色底、羊皮纸的暖白字与黄铜的克制光泽，共同构成一间可随身携带的书房。</p>
+        <div class="cta-row">
+          <a class="btn" href="#letter">开始研读</a>
+          <a class="btn secondary" href="#codex">浏览书目</a>
+        </div>
+      </section>
+      <section id="info" aria-label="风格信息">
+        <div class="chips">
+          <span class="chip"><b>类别</b>移动端</span>
+          <span class="chip"><b>年代</b>恒久学院</span>
+          <span class="chip"><b>复杂度</b>高</span>
+          <span class="chip"><b>最适合</b>深度阅读 · 知识库 · 学社社区</span>
+        </div>
+      </section>
+      <section id="codex" aria-labelledby="ft-h">
+        <span class="overline">PARS · II</span>
+        <div class="orn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l2.2 4.8L14 7l-4.8 2.2L7 14 4.8 9.2 0 7l4.8-2.2z"/></svg></div>
+        <h2 id="ft-h">馆藏三则</h2>
+        <div class="cards">
+          <article class="card"><span class="no">I</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#C9A962" stroke-width="1.8" aria-hidden="true"><path d="M15 5.5C12 3.6 8 3.4 4.5 4.4v18c3.5-1 7.5-.8 10.5 1 3-1.8 7-2 10.5-1v-18C22 3.4 18 3.6 15 5.5zM15 5.5v18"/></svg>
+            <h3>双栏抄本</h3><p>正文使用 Crimson Pro 衬线，首字以黄铜色 Cinzel 下沉三行，如中世纪抄本的朱笔起首。</p>
+          </article>
+          <article class="card"><span class="no">II</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#C9A962" stroke-width="1.8" aria-hidden="true"><path d="M22 4 8 18l-3 7 7-3L26 8zM19 7l4 4" stroke-linecap="round"/></svg>
+            <h3>批注羽笔</h3><p>卡片以橡木色为底、细木纹描边，标题下饰以渐隐铜线，翻动时只用缓慢的时序动画。</p>
+          </article>
+          <article class="card"><span class="no">III</span>
+            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="#C9A962" stroke-width="1.8" aria-hidden="true"><circle cx="15" cy="13" r="7"/><path d="M15 6V3M15 23v4M8 26h14" stroke-linecap="round"/></svg>
+            <h3>暗角灯影</h3><p>全局叠加暗角，拱顶图像里保留一盏台灯的微光，营造夜间阅览室的纵深与静默。</p>
+          </article>
+        </div>
+      </section>
+      <section id="controls" aria-labelledby="ct-h">
+        <span class="overline">PARS · III</span>
+        <div class="orn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l2.2 4.8L14 7l-4.8 2.2L7 14 4.8 9.2 0 7l4.8-2.2z"/></svg></div>
+        <h2 id="ct-h">按钮与器物</h2>
+        <div class="control-row">
+          <button class="btn" type="button">黄铜主钮</button>
+          <button class="btn secondary" type="button">描边次钮</button>
+          <button class="btn ghost" type="button">幽灵链钮</button>
+          <button class="btn" type="button" disabled>暂不外借</button>
+        </div>
+        <div class="control-row">
+          <span class="seal"><i aria-hidden="true">文</i><span>火漆徽记 · 甲等藏本</span></span>
+        </div>
+        <div class="switch-row">
+          <input class="switch" type="checkbox" id="candle" checked>
+          <label for="candle">烛光护眼 · 降低页面冷光</label>
+        </div>
+      </section>
+      <section id="letter" aria-labelledby="fm-h">
+        <span class="overline">PARS · IV</span>
+        <div class="orn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l2.2 4.8L14 7l-4.8 2.2L7 14 4.8 9.2 0 7l4.8-2.2z"/></svg></div>
+        <h2 id="fm-h">致馆长的信</h2>
+        <form action="#" method="post">
+          <div><label class="f" for="name">姓名 · NOMEN</label>
+            <input type="text" id="name" name="name" placeholder="敬请署名" autocomplete="name"></div>
+          <div><label class="f" for="mail">书信邮址 · EPISTULA</label>
+            <input type="email" id="mail" name="mail" placeholder="you@bibliotheca.org" autocomplete="email"></div>
+          <div><label class="f" for="msg">所求书目 · PETITIO</label>
+            <textarea id="msg" name="msg" placeholder="请写明欲借阅之典籍与研读缘由……"></textarea></div>
+          <button class="btn" type="submit">封蜡寄出</button>
+        </form>
+      </section>
+      <section id="palette" aria-labelledby="pl-h">
+        <span class="overline">PARS · V</span>
+        <div class="orn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l2.2 4.8L14 7l-4.8 2.2L7 14 4.8 9.2 0 7l4.8-2.2z"/></svg></div>
+        <h2 id="pl-h">书房色谱</h2>
+        <div class="swatches">
+          <div class="sw"><i style="background:#1C1714"></i><span><em>桃花心木</em>#1C1714</span></div>
+          <div class="sw"><i style="background:#251E19"></i><span><em>橡木</em>#251E19</span></div>
+          <div class="sw"><i style="background:#E8DFD4"></i><span><em>羊皮纸</em>#E8DFD4</span></div>
+          <div class="sw"><i style="background:#3D332B"></i><span><em>旧皮革</em>#3D332B</span></div>
+          <div class="sw"><i style="background:#9C8B7A"></i><span><em>褪色墨</em>#9C8B7A</span></div>
+          <div class="sw"><i style="background:#C9A962"></i><span><em>黄铜</em>#C9A962</span></div>
+          <div class="sw"><i style="background:#8B2635"></i><span><em>馆藏绯红</em>#8B2635</span></div>
+        </div>
+      </section>
+      <section id="type" aria-labelledby="tp-h">
+        <span class="overline">PARS · VI</span>
+        <div class="orn" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M7 0l2.2 4.8L14 7l-4.8 2.2L7 14 4.8 9.2 0 7l4.8-2.2z"/></svg></div>
+        <h2 id="tp-h">字体级阶</h2>
+        <div class="type-row"><span class="type-meta">显示级 · Cormorant Garamond 600 · 40px</span><p class="t-display">藏书楼夜话</p></div>
+        <div class="type-row"><span class="type-meta">标题 · Cormorant Garamond 600 · 26px</span><p class="t-h">卷首语与批注</p></div>
+        <div class="type-row"><span class="type-meta">正文 · Crimson Pro 400 · 17px</span><p class="t-body">正文以羊皮纸色书写于桃花心木之上，行高一点七，久读不倦。</p></div>
+        <div class="type-row"><span class="type-meta">标签 · Cinzel 600 · 12px</span><p class="t-label">BIBLIOTHECA · MDCCCXCIV</p></div>
+      </section>
+    </main>
+    <footer>
+      <p class="fbrand">文渊书院</p>
+      <nav aria-label="页脚链接"><a href="#top">卷首</a><a href="#codex">藏书</a><a href="#letter">来信</a><a href="#palette">色谱</a></nav>
+      <small>© MMXXVI 文渊书院 · 灯下所读，皆成学问</small>
+      <small>由 UI/UX Pro Max 风格库 · 编号 <b>79</b> 生成</small>
+    </footer>
+    <nav class="tabbar" aria-label="底部标签栏">
+      <a href="#codex" aria-current="page">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M10 4C8 2.7 5 2.6 2.5 3.3v13c2.5-.7 5.5-.6 7.5.7 2-1.3 5-1.4 7.5-.7v-13C15 2.6 12 2.7 10 4zM10 4v13"/></svg>藏书</a>
+      <a href="#controls">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="8.5" r="4.5"/><path d="M10 4V2M10 15v3M6 18h8" stroke-linecap="round"/></svg>研读</a>
+      <a href="#letter">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M15 2.5 5.5 12l-2 4.5L8 14.5 17.5 5zM13 4.5l2.5 2.5" stroke-linecap="round"/></svg>札记</a>
+    </nav>
+    <div class="home-indicator" role="presentation"></div>
+  </div>
+</div>
+</body>
+</html>

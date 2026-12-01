@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>66 编辑网格/杂志 · 风格演示</title>
+<meta name="description" content="编辑网格/杂志风格：非对称网格、衬线排印、首字下沉与拉引语的印刷级数字杂志版式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000000; --paper:#FFFFFF; --accent:#C1121F;
+  --byline:#595959; --wash:#F2F0EB;
+  --heading-font:"Archivo",-apple-system,"Microsoft YaHei",sans-serif;
+  --body-font:"Merriweather",Georgia,"Songti SC",serif;
+  --drop-cap-size:4em; --pull-quote-size:1.5em; --column-gap:2rem;
+  --rule-heavy:4px solid var(--ink); --rule-hair:1px solid var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--body-font);font-size:17px;line-height:1.7}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--heading-font);line-height:1.12;letter-spacing:-.01em}
+.kicker{font-family:var(--heading-font);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+section{padding:56px 0;border-top:var(--rule-hair)}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);font-weight:900;text-transform:uppercase}
+.sec-head .folio{font-family:var(--heading-font);font-size:13px;color:var(--byline);letter-spacing:.14em}
+/* ── 导航（报头式） ── */
+header{border-bottom:var(--rule-heavy)}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--heading-font);font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.brand svg{color:var(--accent)}
+nav ul{display:flex;gap:26px;list-style:none;align-items:center;flex-wrap:wrap}
+nav a{font-family:var(--heading-font);font-weight:700;font-size:14px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border-bottom:2px solid transparent;padding:4px 0;transition:border-color .2s,color .2s}
+nav a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--heading-font);font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:12px 22px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:active{transform:translateY(1px)}
+.btn.secondary{background:transparent;color:var(--ink)}
+.btn.secondary:hover{background:var(--ink);color:var(--paper)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.btn.ghost:hover{color:var(--accent)}
+.btn:disabled{background:var(--wash);border-color:#C9C5BB;color:#8A8577;cursor:not-allowed;transform:none}
+.dateline{display:flex;justify-content:space-between;gap:12px;border-top:var(--rule-hair);padding:8px 0;font-family:var(--heading-font);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--byline)}
+/* ── Hero：封面版式 ── */
+.hero{border-top:none;padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--column-gap);align-items:start}
+.hero h1{font-size:clamp(42px,7vw,84px);font-weight:900;text-transform:uppercase;margin:14px 0 20px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.standfirst{font-size:20px;font-style:italic;color:#262626;max-width:34em;margin-bottom:14px}
+.byline{font-family:var(--heading-font);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--byline);margin-bottom:28px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.cover-art{border:var(--rule-hair);background:var(--wash);padding:14px;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:150px 90px;gap:10px}
+.cover-art .tile-a{background:var(--ink);color:var(--paper);display:flex;align-items:flex-end;padding:14px;font-family:var(--heading-font);font-weight:900;font-size:56px;line-height:1}
+.cover-art .tile-b{background:var(--accent)}
+.cover-art .tile-c{background:repeating-linear-gradient(0deg,var(--ink) 0 1px,transparent 1px 9px)}
+.cover-art .tile-d{border:var(--rule-hair);display:flex;align-items:center;justify-content:center;font-family:var(--heading-font);font-weight:700;font-size:12px;letter-spacing:.2em}
+.excerpt{margin-top:44px;border-top:var(--rule-heavy);padding-top:26px;display:grid;grid-template-columns:8fr 4fr;gap:var(--column-gap)}
+.excerpt .body-cols{columns:2;column-gap:var(--column-gap);column-rule:1px solid #D8D4CA;text-align:justify}
+.excerpt .body-cols p{margin-bottom:1em}
+.excerpt .body-cols p:first-child::first-letter{float:left;font-family:var(--heading-font);font-weight:900;font-size:var(--drop-cap-size);line-height:.82;padding:6px 10px 0 0;color:var(--accent)}
+blockquote{border-left:6px solid var(--accent);padding:6px 0 6px 22px;font-size:var(--pull-quote-size);font-style:italic;font-weight:700;line-height:1.45}
+blockquote cite{display:block;margin-top:12px;font-family:var(--heading-font);font-style:normal;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--byline)}
+/* ── 信息条 ── */
+.chips{display:flex;gap:12px;flex-wrap:wrap}
+.chip{font-family:var(--heading-font);font-size:13px;font-weight:700;letter-spacing:.08em;border:var(--rule-hair);padding:9px 16px;background:var(--paper)}
+.chip b{color:var(--accent);margin-right:6px}
+/* ── 特性卡片（专栏条目式） ── */
+.cards{display:grid;grid-template-columns:5fr 4fr 3fr;gap:var(--column-gap)}
+.card{border-top:var(--rule-heavy);padding-top:18px}
+.card .no{font-family:var(--heading-font);font-weight:900;font-size:15px;color:var(--accent);letter-spacing:.1em}
+.card svg{display:block;margin:14px 0 12px}
+.card h3{font-size:22px;font-weight:700;margin-bottom:10px}
+.card p{color:#333;font-size:16px}
+/* ── 控件 ── */
+.controls{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.switch-row{display:flex;align-items:center;gap:12px}
+.switch{appearance:none;width:56px;height:30px;border:2px solid var(--ink);background:var(--paper);position:relative;cursor:pointer;flex:none;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;background:var(--ink);transition:transform .2s}
+.switch:checked{background:var(--accent);border-color:var(--accent)}
+.switch:checked::after{transform:translateX(26px);background:var(--paper)}
+.switch-row label{font-family:var(--heading-font);font-weight:700;font-size:14px;cursor:pointer}
+.tag{font-family:var(--heading-font);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 12px}
+.tag.red{background:var(--accent)}
+/* ── 表单 ── */
+form{max-width:640px;border:var(--rule-hair);padding:32px;background:var(--wash)}
+.field{margin-bottom:20px}
+label.f{display:block;font-family:var(--heading-font);font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+input[type=text],input[type=email],textarea{width:100%;border:var(--rule-hair);background:var(--paper);padding:13px 14px;font-family:var(--body-font);font-size:16px;color:var(--ink)}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+textarea{min-height:110px;resize:vertical}
+.hint{font-size:13px;color:var(--byline);margin-top:6px}
+/* ── 配色板 ── */
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.swatch{border:var(--rule-hair)}
+.swatch .chipblock{height:96px}
+.swatch figcaption{font-family:var(--heading-font);font-size:13px;font-weight:700;padding:10px 12px;border-top:var(--rule-hair);display:flex;justify-content:space-between;gap:8px}
+.swatch code{color:var(--byline);font-weight:500}
+/* ── 字体级阶 ── */
+.type-row{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid #D8D4CA}
+.type-meta{font-family:var(--heading-font);font-size:13px;letter-spacing:.1em;color:var(--byline);text-transform:uppercase}
+.t-display{font-family:var(--heading-font);font-weight:900;font-size:clamp(36px,5vw,56px);text-transform:uppercase;line-height:1.05}
+.t-h{font-family:var(--heading-font);font-weight:700;font-size:28px}
+.t-body{font-size:17px;max-width:36em}
+.t-label{font-family:var(--heading-font);font-weight:700;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+/* ── 页脚 ── */
+footer{border-top:var(--rule-heavy);margin-top:24px;padding:36px 0 44px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.foot ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
+.foot a{font-family:var(--heading-font);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.foot a:hover{color:var(--accent)}
+.legal{margin-top:22px;padding-top:14px;border-top:var(--rule-hair);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--byline)}
+@media (max-width:860px){
+  .hero-grid,.excerpt,.cards{grid-template-columns:1fr}
+  .excerpt .body-cols{columns:1}
+  .type-row{grid-template-columns:1fr;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="masthead">
+      <a class="brand" href="#top" id="top">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="12"/><rect x="14" y="3" width="7" height="6"/><rect x="14" y="12" width="7" height="9"/><line x1="3" y1="18" x2="11" y2="18"/><line x1="3" y1="21" x2="11" y2="21"/></svg>
+        编辑网格
+      </a>
+      <nav aria-label="主导航">
+        <ul>
+          <li><a href="#feature">深度报道</a></li>
+          <li><a href="#controls">专栏</a></li>
+          <li><a href="#form">读者来信</a></li>
+          <li><a class="btn" href="#form">订阅本刊</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="dateline"><span>第 42 期 · 视觉专题</span><span>2026 年 7 月 · 中文版</span><span>定价 ¥25</span></div>
+  </div>
+</header>
+<main>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">封面故事 · Editorial Grid</p>
+        <h1 id="hero-title">版式即<em>观点</em>，网格即秩序</h1>
+        <p class="standfirst">以印刷杂志的排印传统为骨架：非对称栏位、克制的黑白对比与一抹品牌红，让长文阅读回到纸面般的节奏。</p>
+        <p class="byline">文 / 视觉编辑部 · 摄影 / 印务组 · 校对 / 排字房</p>
+        <div class="hero-actions">
+          <a class="btn" href="#feature">开始阅读</a>
+          <a class="btn secondary" href="#palette">浏览目录</a>
+        </div>
+      </div>
+      <div class="cover-art" role="img" aria-label="封面装饰：黑色字块、红色色块与细线网格组成的版面示意">
+        <div class="tile-a" aria-hidden="true">Aa</div>
+        <div class="tile-b" aria-hidden="true"></div>
+        <div class="tile-c" aria-hidden="true"></div>
+        <div class="tile-d" aria-hidden="true">GRID / 07</div>
+      </div>
+    </div>
+    <div class="excerpt">
+      <div class="body-cols">
+        <p>排版是被阅读的建筑。当栏宽、字号与留白各就其位，读者的视线便沿着一条被精心铺设的路径行进——从首字下沉的落笔，到分栏之间的细栏线，再到段落末尾的呼吸。杂志式网格从不追求对称的安稳，而是以七比五、八比四的偏置制造张力。</p>
+        <p>数字屏幕上的编辑版式继承了这套印刷语法：衬线正文负责耐读，无衬线黑体负责发声；分隔线是标点，拉引语是重音。克制的装饰让内容成为唯一主角。</p>
+      </div>
+      <blockquote>
+        “留白不是空无，<br>而是版面在换气。”
+        <cite>—— 排字房手记，1972</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="meta-title">
+    <div class="sec-head"><h2 id="meta-title">风格档案</h2><span class="folio">FOLIO · 66</span></div>
+    <div class="chips">
+      <span class="chip"><b>类别</b>通用 General</span>
+      <span class="chip"><b>年代</b>2020s 数字编辑时代</span>
+      <span class="chip"><b>复杂度</b>低</span>
+      <span class="chip"><b>最适合</b>新闻站点 · 博客 · 杂志 · 长文出版</span>
+    </div>
+  </section>
+
+  <section class="wrap" id="feature" aria-labelledby="feature-title">
+    <div class="sec-head"><h2 id="feature-title">本期特稿</h2><span class="folio">三栏 · 5:4:3 非对称</span></div>
+    <div class="cards">
+      <article class="card">
+        <p class="no">01 / 版式</p>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><line x1="10" y1="3" x2="10" y2="21"/><line x1="10" y1="12" x2="21" y2="12"/></svg>
+        <h3>非对称网格</h3>
+        <p>以 CSS Grid 命名区域搭建 7:5、8:4 的偏置栏位，宽窄对比构成版面的第一层叙事。</p>
+      </article>
+      <article class="card">
+        <p class="no">02 / 排印</p>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="4 7 4 4 20 4 20 7"/><line x1="12" y1="4" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>
+        <h3>首字下沉与栏线</h3>
+        <p>::first-letter 落下 4em 的红色首字，column-count 分栏配 1px 栏线，还原铅字气质。</p>
+      </article>
+      <article class="card">
+        <p class="no">03 / 语气</p>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/><path d="M20 11h-4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v6a4 4 0 0 1-4 4"/></svg>
+        <h3>拉引语系统</h3>
+        <p>blockquote 以 6px 红色边线与 1.5em 斜体放大观点，是段落之间的高音符。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="controls" aria-labelledby="controls-title">
+    <div class="sec-head"><h2 id="controls-title">按钮与控件</h2><span class="folio">黑白为底 · 红为重音</span></div>
+    <div class="controls">
+      <button class="btn" type="button">主按钮 · 订阅</button>
+      <button class="btn secondary" type="button">次按钮 · 收藏</button>
+      <button class="btn ghost" type="button">幽灵按钮 · 更多</button>
+      <button class="btn" type="button" disabled>已售罄</button>
+      <div class="switch-row">
+        <input class="switch" type="checkbox" id="serif-toggle" checked>
+        <label for="serif-toggle">衬线正文模式</label>
+      </div>
+      <span class="tag">专栏</span>
+      <span class="tag red">头版</span>
+    </div>
+  </section>
+
+  <section class="wrap" id="form" aria-labelledby="form-title">
+    <div class="sec-head"><h2 id="form-title">读者来信</h2><span class="folio">FORM · 附回执</span></div>
+    <form action="#" method="post">
+      <div class="field">
+        <label class="f" for="name">署名</label>
+        <input type="text" id="name" name="name" placeholder="例如：王编辑" autocomplete="name">
+      </div>
+      <div class="field">
+        <label class="f" for="email">电子邮箱</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+        <p class="hint">仅用于寄送每周排印通讯，不作它用。</p>
+      </div>
+      <div class="field">
+        <label class="f" for="msg">来信正文</label>
+        <textarea id="msg" name="msg" placeholder="谈谈你对本期版式的看法……"></textarea>
+      </div>
+      <button class="btn" type="submit">投递信件</button>
+    </form>
+  </section>
+
+  <section class="wrap" id="palette" aria-labelledby="palette-title">
+    <div class="sec-head"><h2 id="palette-title">配色板</h2><span class="folio">高对比 · 单一重音色</span></div>
+    <div class="palette">
+      <figure class="swatch"><div class="chipblock" style="background:#000000"></div><figcaption>油墨黑 <code>#000000</code></figcaption></figure>
+      <figure class="swatch"><div class="chipblock" style="background:#FFFFFF"></div><figcaption>纸面白 <code>#FFFFFF</code></figcaption></figure>
+      <figure class="swatch"><div class="chipblock" style="background:#C1121F"></div><figcaption>品牌红 <code>#C1121F</code></figcaption></figure>
+      <figure class="swatch"><div class="chipblock" style="background:#595959"></div><figcaption>署名灰 <code>#595959</code></figcaption></figure>
+      <figure class="swatch"><div class="chipblock" style="background:#F2F0EB"></div><figcaption>新闻纸 <code>#F2F0EB</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="type-title">
+    <div class="sec-head"><h2 id="type-title">字体级阶</h2><span class="folio">Archivo × Merriweather</span></div>
+    <div class="type-row"><span class="type-meta">显示级 · Archivo 900 / 56px</span><p class="t-display">头版大字标题</p></div>
+    <div class="type-row"><span class="type-meta">标题 · Archivo 700 / 28px</span><p class="t-h">栏目标题：城市与版面</p></div>
+    <div class="type-row"><span class="type-meta">正文 · Merriweather 400 / 17px</span><p class="t-body">衬线正文以 1.7 倍行高排布，适合千字以上的长文阅读，段落两端对齐并保留恰当字距。</p></div>
+    <div class="type-row"><span class="type-meta">标签 · Archivo 700 / 12px</span><p class="t-label">Kicker · 栏目眉 · 页码</p></div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" style="font-size:18px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="12"/><rect x="14" y="3" width="7" height="6"/><rect x="14" y="12" width="7" height="9"/><line x1="3" y1="18" x2="11" y2="18"/></svg>
+        编辑网格
+      </a>
+      <ul>
+        <li><a href="#feature">往期档案</a></li>
+        <li><a href="#form">投稿指南</a></li>
+        <li><a href="#palette">版权与转载</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <span>© 2026 编辑网格出版社 · 保留所有版式权利</span>
+      <span>由 UI/UX Pro Max 风格库 · 编号 66 生成</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

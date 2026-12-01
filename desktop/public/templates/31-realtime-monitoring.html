@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>31 实时监控 · 风格演示</title>
+  <meta name="description" content="实时监控风格：脉冲状态灯、流式图表与告警高亮，面向 DevOps 与实时分析看板。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0B1220; --surface:#111A2E; --surface-2:#0E1626; --line:rgba(148,163,184,.18);
+      --ink:#E6EDF7; --muted:#9FB0C7;
+      --live-indicator:#22C55E; --warning-color:#FFA500; --critical-color:#DC2626; --critical-text:#F87171; --info:#3B82F6; --info-text:#60A5FA;
+      --pulse-animation:pulse 2s infinite; --update-interval:5s; --toast-duration:5s; --alert-z-index:1000;
+      --radius:12px; --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif; --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.6}
+    a{color:var(--muted);text-decoration:none;transition:color .2s}
+    a:hover{color:var(--ink)}
+    :focus-visible{outline:3px solid var(--info-text);outline-offset:2px;border-radius:4px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+    h2{font-size:1.5rem;font-weight:700;margin-bottom:1.25rem}
+    section{padding:3rem 0}
+    /* 顶部导航 */
+    header{position:sticky;top:0;z-index:var(--alert-z-index);background:rgba(11,18,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    .nav{display:flex;align-items:center;gap:1rem;height:64px}
+    .brand{display:flex;align-items:center;gap:.55rem;color:var(--ink);font-weight:800;font-size:1.05rem}
+    .brand svg{color:var(--live-indicator)}
+    .nav ul{display:flex;gap:1.25rem;list-style:none;margin-left:auto}
+    /* 按钮 */
+    .btn{display:inline-flex;align-items:center;gap:.5rem;font:600 .95rem var(--font-body);padding:.65rem 1.15rem;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:transform .2s,filter .2s,border-color .2s,background .2s}
+    .btn-primary{background:var(--live-indicator);color:#04230F}
+    .btn-primary:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn-secondary{background:var(--surface);color:var(--ink);border-color:var(--line)}
+    .btn-secondary:hover{border-color:var(--info-text)}
+    .btn-ghost{background:transparent;color:var(--info-text)}
+    .btn-ghost:hover{background:rgba(59,130,246,.12)}
+    .btn:active{transform:translateY(1px) scale(.98)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none;filter:none}
+    /* Hero */
+    .hero{padding:4rem 0 3rem}
+    .hero-grid{display:grid;gap:2.5rem}
+    .eyebrow{display:inline-flex;align-items:center;gap:.5rem;font:700 .78rem var(--font-mono);letter-spacing:.12em;color:var(--live-indicator);border:1px solid rgba(34,197,94,.35);padding:.35rem .7rem;border-radius:999px;text-transform:uppercase}
+    .hero h1{font-size:clamp(2rem,5.5vw,3.4rem);font-weight:800;line-height:1.2;margin:1rem 0}
+    .hero h1 em{font-style:normal;color:var(--live-indicator)}
+    .hero p{color:var(--muted);max-width:34em;margin-bottom:1.5rem}
+    .cta-row{display:flex;gap:.8rem;flex-wrap:wrap}
+    /* 监控面板（装饰视觉） */
+    .monitor{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+    .monitor-head{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.8rem 1rem;border-bottom:1px solid var(--line);font:600 .8rem var(--font-mono)}
+    .dot{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--live-indicator));animation:var(--pulse-animation)}
+    .st{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted)}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c,#22C55E) 55%,transparent)}70%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+    .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line)}
+    .kpi{background:var(--surface-2);padding:.9rem 1rem}
+    .kpi b{display:block;font:700 1.3rem var(--font-mono);color:var(--ink)}
+    .kpi span{font-size:.8rem;color:var(--muted)}
+    .kpi .up{color:var(--live-indicator)} .kpi .down{color:var(--critical-text)}
+    .chartbox{position:relative;margin:1rem;border:1px solid var(--line);border-radius:8px;background-image:repeating-linear-gradient(0deg,transparent 0 27px,var(--line) 27px 28px),repeating-linear-gradient(90deg,transparent 0 49px,var(--line) 49px 50px);overflow:hidden}
+    .chartbox::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,rgba(59,130,246,.28) 50%,transparent 60%);background-size:220% 100%;animation:scan var(--update-interval) linear infinite}
+    @keyframes scan{from{background-position:200% 0}to{background-position:-100% 0}}
+    .chartbox svg{display:block;width:100%;height:auto}
+    .chartbox polyline{fill:none;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 6s linear infinite}
+    .l-green{stroke:var(--live-indicator);filter:drop-shadow(0 0 6px rgba(34,197,94,.6))}
+    .l-blue{stroke:var(--info);animation-delay:.6s}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .bars{display:flex;align-items:flex-end;gap:6px;height:64px;padding:0 1rem 1rem}
+    .bars span{flex:1;background:linear-gradient(180deg,var(--info),rgba(59,130,246,.25));border-radius:3px 3px 0 0;height:100%;transform-origin:bottom;transform:scaleY(var(--h));animation:pump 2.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.18s)}
+    @keyframes pump{from{transform:scaleY(var(--h))}to{transform:scaleY(calc(var(--h) + .22))}}
+    .alert{display:flex;align-items:center;gap:.7rem;margin:0 1rem 1rem;padding:.7rem .9rem;border-radius:8px;border:1px solid rgba(220,38,38,.5);background:rgba(220,38,38,.12);color:var(--critical-text);font:600 .85rem var(--font-mono);animation:alertGlow 2s ease-in-out infinite}
+    @keyframes alertGlow{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 0 22px 0 rgba(220,38,38,.35)}}
+    /* 信息条 */
+    .chips{display:flex;flex-wrap:wrap;gap:.6rem}
+    .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.4rem .9rem;font-size:.85rem;color:var(--muted)}
+    .chip b{color:var(--ink);font-weight:600}
+    /* 特性卡片 */
+    .cards{display:grid;gap:1rem}
+    .card{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--ac,var(--live-indicator));border-radius:var(--radius);padding:1.4rem;transition:transform .2s,box-shadow .2s}
+    .card:hover{transform:translateY(-3px);box-shadow:0 0 24px color-mix(in srgb,var(--ac) 25%,transparent)}
+    .card svg{color:var(--ac)}
+    .card h3{font-size:1.1rem;margin:.7rem 0 .4rem}
+    .card p{color:var(--muted);font-size:.95rem}
+    /* 控件 */
+    .controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+    .switch{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font-size:.95rem}
+    .switch input{position:absolute;opacity:0;width:46px;height:26px;cursor:pointer}
+    .track{width:46px;height:26px;border-radius:999px;background:#33415C;position:relative;transition:background .2s;flex:none}
+    .track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+    .switch input:checked + .track{background:var(--live-indicator)}
+    .switch input:checked + .track::after{transform:translateX(20px)}
+    .switch input:focus-visible + .track{outline:3px solid var(--info-text);outline-offset:2px}
+    .badge{display:inline-flex;align-items:center;gap:.4rem;font:700 .75rem var(--font-mono);padding:.3rem .7rem;border-radius:999px;border:1px solid}
+    .badge i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:var(--pulse-animation)}
+    .b-ok{color:var(--live-indicator);border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.1)}
+    .b-crit{color:var(--critical-text);border-color:rgba(220,38,38,.5);background:rgba(220,38,38,.12)}
+    .b-warn{color:var(--warning-color);border-color:rgba(255,165,0,.45);background:rgba(255,165,0,.1)}
+    /* 表单 */
+    form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;display:grid;gap:1.1rem;max-width:640px}
+    label{font:600 .85rem var(--font-body);color:var(--ink)}
+    .field{display:grid;gap:.45rem}
+    input[type=text],input[type=number],textarea{width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;color:var(--ink);font:400 1rem var(--font-body);padding:.7rem .85rem;transition:border-color .2s}
+    input:hover,textarea:hover{border-color:rgba(96,165,250,.5)}
+    input:focus-visible,textarea:focus-visible{outline:3px solid var(--info-text);outline-offset:1px;border-color:var(--info)}
+    textarea{min-height:96px;resize:vertical}
+    .hint{font-size:.8rem;color:var(--muted)}
+    /* 配色板 */
+    .palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1rem}
+    .swatch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+    .swatch .c{height:72px}
+    .swatch p{padding:.6rem .8rem;font:600 .8rem var(--font-mono)}
+    .swatch p span{display:block;color:var(--muted);font-weight:500}
+    /* 字体级阶 */
+    .typerow{display:grid;gap:1.2rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem}
+    .typerow .meta{font:500 .78rem var(--font-mono);color:var(--muted);display:block;margin-bottom:.25rem}
+    .t-display{font-size:clamp(2.2rem,5vw,3.5rem);font-weight:800;line-height:1.15}
+    .t-h{font-size:1.75rem;font-weight:700}
+    .t-body{font-size:1rem;color:var(--muted);max-width:40em}
+    .t-label{font:700 .78rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--live-indicator)}
+    /* 页脚 */
+    footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.9rem}
+    .foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center}
+    .foot ul{display:flex;gap:1.2rem;list-style:none}
+    .gen{margin-top:1rem;font:500 .75rem var(--font-mono);color:#6B7A93}
+    @media(min-width:860px){
+      .hero-grid{grid-template-columns:1.05fr 1fr;align-items:center}
+      .cards{grid-template-columns:repeat(3,1fr)}
+      .kpis{grid-template-columns:repeat(4,1fr)}
+    }
+    @media (prefers-reduced-motion: reduce){
+      *,*::before,*::after{animation:none !important;transition:none !important}
+      .chartbox polyline{stroke-dasharray:none;stroke-dashoffset:0}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="脉冲监控 首页">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/></svg>
+        实时监控 · PulseOps
+      </a>
+      <ul>
+        <li><a href="#feat">特性</a></li>
+        <li><a href="#ctrl">控件</a></li>
+        <li><a href="#form">告警规则</a></li>
+        <li><a href="#pal">配色</a></li>
+      </ul>
+      <button class="btn btn-primary" type="button">进入控制台</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow"><span class="dot" style="--c:#22C55E" aria-hidden="true"></span>LIVE · 实时数据流</span>
+          <h1>毫秒级<em>实时监控</em>，让每一次波动都被看见</h1>
+          <p>脉冲状态灯、流式图表与告警高亮三位一体：数据每 5 秒自动刷新，异常在发生的瞬间被推到你眼前。</p>
+          <div class="cta-row">
+            <button class="btn btn-primary" type="button">开始监控</button>
+            <button class="btn btn-secondary" type="button">查看在线演示</button>
+          </div>
+        </div>
+        <div class="monitor" role="img" aria-label="实时监控面板示意：状态灯、流式折线图、脉冲柱状图与一条严重告警">
+          <div class="monitor-head">
+            <span class="st"><span class="dot" style="--c:#22C55E" aria-hidden="true"></span>API 在线</span>
+            <span class="st"><span class="dot" style="--c:#FFA500" aria-hidden="true"></span>延迟抖动</span>
+            <span class="st"><span class="dot" style="--c:#DC2626" aria-hidden="true"></span>1 个故障</span>
+            <span class="st" style="margin-left:auto">WS 已连接 · 5s 刷新</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><span>QPS</span><b>24,318</b><span class="up">▲ 6.2%</span></div>
+            <div class="kpi"><span>P99 延迟</span><b>182ms</b><span class="down">▲ 12ms</span></div>
+            <div class="kpi"><span>错误率</span><b>0.42%</b><span class="up">▼ 0.05%</span></div>
+            <div class="kpi"><span>在线节点</span><b>128/130</b><span class="up">稳定</span></div>
+          </div>
+          <div class="chartbox">
+            <svg viewBox="0 0 600 150" aria-hidden="true">
+              <polyline class="l-blue" points="0,120 40,112 80,118 120,104 160,112 200,98 240,108 280,92 320,100 360,86 400,96 440,80 480,90 520,74 560,84 600,70"/>
+              <polyline class="l-green" points="0,95 30,90 60,98 90,70 120,78 150,60 180,72 210,50 240,66 270,44 300,58 330,38 360,52 390,30 420,48 450,26 480,40 510,20 540,34 570,16 600,28"/>
+            </svg>
+          </div>
+          <div class="bars" aria-hidden="true">
+            <span style="--h:.35;--i:1"></span><span style="--h:.55;--i:2"></span><span style="--h:.4;--i:3"></span><span style="--h:.7;--i:4"></span><span style="--h:.5;--i:5"></span><span style="--h:.62;--i:6"></span><span style="--h:.44;--i:7"></span><span style="--h:.75;--i:8"></span><span style="--h:.58;--i:9"></span><span style="--h:.36;--i:10"></span><span style="--h:.66;--i:11"></span><span style="--h:.48;--i:12"></span>
+          </div>
+          <p class="alert">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            CRITICAL · node-07 CPU 使用率 94%，已持续 3 分钟
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="风格信息">
+      <div class="wrap chips">
+        <span class="chip">类别 <b>BI / 数据分析</b></span>
+        <span class="chip">年代 <b>2020s Modern</b></span>
+        <span class="chip">复杂度 <b>中等</b></span>
+        <span class="chip">最适合 <b>系统监控 · DevOps · 实时分析 · 行情看板</b></span>
+      </div>
+    </section>
+
+    <section id="feat">
+      <div class="wrap">
+        <h2>核心特性</h2>
+        <div class="cards">
+          <article class="card" style="--ac:#22C55E">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+            <h3>脉冲状态灯</h3>
+            <p>2 秒一拍的呼吸脉冲扩散环，绿色在线、橙色降级、红色故障，一眼看清系统健康度。</p>
+          </article>
+          <article class="card" style="--ac:#3B82F6">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 18c2-4 4-4 6 0s4 4 6 0 4-4 6 0" opacity=".5"/></svg>
+            <h3>流式图表</h3>
+            <p>折线持续向前绘制、扫描光带循环推进，数据像溪流一样滚动进入视野，永不停歇。</p>
+          </article>
+          <article class="card" style="--ac:#DC2626">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+            <h3>告警高亮</h3>
+            <p>严重事件以红色辉光呼吸提示并置顶展示，配合可选提示音与 Toast 通知，绝不错过。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ctrl">
+      <div class="wrap">
+        <h2>按钮与控件</h2>
+        <div class="controls">
+          <button class="btn btn-primary" type="button">确认告警</button>
+          <button class="btn btn-secondary" type="button">静默 1 小时</button>
+          <button class="btn btn-ghost" type="button">查看运行日志</button>
+          <button class="btn btn-primary" type="button" disabled>已归档</button>
+          <label class="switch" for="auto-refresh">
+            <input type="checkbox" id="auto-refresh" checked>
+            <span class="track" aria-hidden="true"></span>
+            自动刷新（5s）
+          </label>
+          <span class="badge b-ok"><i aria-hidden="true"></i>运行中</span>
+          <span class="badge b-crit"><i aria-hidden="true"></i>严重</span>
+          <span class="badge b-warn"><i aria-hidden="true"></i>维护中</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="form">
+      <div class="wrap">
+        <h2>新建告警规则</h2>
+        <form action="#" method="post">
+          <div class="field">
+            <label for="rule-name">规则名称</label>
+            <input type="text" id="rule-name" name="rule-name" placeholder="例如：核心 API 错误率告警">
+          </div>
+          <div class="field">
+            <label for="threshold">触发阈值（%）</label>
+            <input type="number" id="threshold" name="threshold" min="0" max="100" placeholder="90">
+            <span class="hint">指标持续超过该阈值 3 分钟后触发严重告警。</span>
+          </div>
+          <div class="field">
+            <label for="rule-desc">告警描述</label>
+            <textarea id="rule-desc" name="rule-desc" placeholder="描述该规则监控的对象与处置建议…"></textarea>
+          </div>
+          <div><button class="btn btn-primary" type="submit">保存规则</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="pal">
+      <div class="wrap">
+        <h2>配色板</h2>
+        <div class="palette">
+          <div class="swatch"><div class="c" style="background:#DC2626"></div><p>#DC2626<span>严重告警</span></p></div>
+          <div class="swatch"><div class="c" style="background:#FFA500"></div><p>#FFA500<span>警告状态</span></p></div>
+          <div class="swatch"><div class="c" style="background:#22C55E"></div><p>#22C55E<span>正常 / 在线</span></p></div>
+          <div class="swatch"><div class="c" style="background:#3B82F6"></div><p>#3B82F6<span>更新中</span></p></div>
+          <div class="swatch"><div class="c" style="background:#111A2E"></div><p>#111A2E<span>面板底色</span></p></div>
+          <div class="swatch"><div class="c" style="background:#0B1220"></div><p>#0B1220<span>页面背景</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>字体级阶</h2>
+        <div class="typerow">
+          <div><span class="meta">显示级 · Inter 800 · clamp(2.2rem, 5vw, 3.5rem)</span><p class="t-display">监控大盘 99.99%</p></div>
+          <div><span class="meta">标题 · Inter 700 · 28px</span><p class="t-h">集群健康度总览</p></div>
+          <div><span class="meta">正文 · Inter 400 · 16px / 1.6</span><p class="t-body">实时监控界面强调即时性与状态感：数字使用等宽字体对齐跳动，正文保持高对比以便在暗色环境下长时间值守阅读。</p></div>
+          <div><span class="meta">标签 · JetBrains Mono 700 · 12px</span><p class="t-label">STREAMING · P99 · UPTIME</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <a class="brand" href="#" aria-label="脉冲监控 首页">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 12 6 12 9 5 13 19 16 12 22 12"/></svg>
+          PulseOps
+        </a>
+        <ul>
+          <li><a href="#">文档</a></li>
+          <li><a href="#">状态页</a></li>
+          <li><a href="#">API</a></li>
+          <li><a href="#">隐私</a></li>
+        </ul>
+        <span>© 2026 PulseOps 实时监控</span>
+      </div>
+      <p class="gen">由 UI/UX Pro Max 风格库 · 编号 31 生成</p>
+    </div>
+  </footer>
+</body>
+</html>

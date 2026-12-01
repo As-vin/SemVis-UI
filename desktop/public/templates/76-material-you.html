@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>76 Material You（MD3 移动端） · 风格演示</title>
+<meta name="description" content="Material You（MD3）移动端风格演示：胶囊按钮、状态层叠加、浮动标签输入、FAB 与色调表面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --md3-bg:#FFFBFE; --md3-on-surface:#1C1B1F; --md3-on-variant:#49454F;
+  --md3-primary:#6750A4; --md3-on-primary:#FFFFFF; --md3-primary-container:#EADDFF; --md3-on-primary-container:#21005D;
+  --md3-sec-container:#E8DEF8; --md3-on-sec-container:#1D192B;
+  --md3-tertiary:#7D5260; --md3-tert-container:#FFD8E4; --md3-on-tert-container:#31111D;
+  --md3-surface-container:#F3EDF7; --md3-field:#E7E0EC; --md3-outline:#79747E; --md3-outline-var:#CAC4D0;
+  --radius-pill:999px; --radius-lg:28px; --radius-md:16px;
+  --ease:cubic-bezier(.2,0,0,1); --dur:250ms;
+  --elev-3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+  --font:"Roboto","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:#E8DEF8;color:var(--md3-on-surface);line-height:1.6;display:flex;justify-content:center;padding:22px 10px 44px}
+:focus-visible{outline:3px solid var(--md3-primary);outline-offset:2px}
+.btn-filled:focus-visible,.fab:focus-visible{outline-color:var(--md3-on-surface)}
+/* ===== 手机机身 ===== */
+.phone{width:100%;max-width:430px;background:var(--md3-bg);border:10px solid #1C1B1F;border-radius:52px;overflow:clip;box-shadow:0 24px 48px rgba(103,80,164,.30)}
+.status{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:12px 26px 8px;background:var(--md3-bg);font-size:15px;font-weight:500}
+/* ===== 状态层（MD3 State Layer） ===== */
+.sl{position:relative;overflow:hidden}
+.sl::after{content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;pointer-events:none;transition:opacity 200ms var(--ease)}
+.sl:hover::after{opacity:.08}
+.sl:active::after{opacity:.14}
+/* ===== 顶部导航 ===== */
+.nav{display:flex;align-items:center;flex-wrap:wrap;gap:2px;padding:6px 14px 10px}
+.brand{display:inline-flex;align-items:center;gap:9px;font-weight:700;color:var(--md3-on-surface);text-decoration:none;font-size:17px;padding:8px 4px;margin-right:auto}
+.brand .logo{width:34px;height:34px;background:var(--md3-primary);color:#fff;border-radius:12px;display:grid;place-items:center;flex:none}
+.nav-link{color:var(--md3-on-variant);text-decoration:none;font-size:14px;font-weight:500;padding:12px 10px;min-height:44px;display:inline-flex;align-items:center;border-radius:var(--radius-pill)}
+.nav-link:hover{background:var(--md3-surface-container);color:var(--md3-on-surface)}
+.nav-cta{margin-left:4px;background:var(--md3-primary);color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:12px 18px;min-height:44px;display:inline-flex;align-items:center;border-radius:var(--radius-pill)}
+/* ===== Hero：色调表面 + 有机圆 ===== */
+.hero{position:relative;overflow:hidden;background:var(--md3-surface-container);padding:40px 22px 44px;border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.blob{position:absolute;pointer-events:none}
+.b1{top:-60px;right:-52px;width:190px;height:190px;background:var(--md3-primary-container);border-radius:42% 58% 60% 40%/50% 42% 58% 50%}
+.b2{bottom:-44px;left:-36px;width:140px;height:140px;background:var(--md3-tert-container);border-radius:60% 40% 45% 55%/45% 60% 40% 55%}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--md3-primary-container);color:var(--md3-on-primary-container);font-size:13px;font-weight:500;padding:8px 14px;border-radius:var(--radius-pill);position:relative}
+h1{font-size:clamp(32px,9.5vw,40px);line-height:1.18;font-weight:400;margin:16px 0 12px;position:relative}
+h1 strong{font-weight:700;color:var(--md3-primary)}
+.sub{color:var(--md3-on-variant);font-size:17px;max-width:32ch;position:relative}
+.hero-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap;position:relative}
+/* ===== 按钮：胶囊 + 状态层 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border:0;border-radius:var(--radius-pill);font:inherit;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;transition:transform 100ms var(--ease),box-shadow var(--dur) var(--ease)}
+.btn:active{transform:scale(.95)}
+.btn-filled{background:var(--md3-primary);color:var(--md3-on-primary)}
+.btn-tonal{background:var(--md3-sec-container);color:var(--md3-on-sec-container)}
+.btn-text{background:transparent;color:var(--md3-primary)}
+.btn:disabled{background:rgba(28,27,31,.12);color:rgba(28,27,31,.38);cursor:not-allowed;transform:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+/* ===== 信息条 ===== */
+.info{display:flex;flex-wrap:wrap;gap:8px;padding:18px 20px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--md3-outline);color:var(--md3-on-variant);font-size:13px;font-weight:500;padding:11px 14px;min-height:44px;border-radius:var(--radius-pill);background:var(--md3-bg)}
+.chip.on{background:var(--md3-sec-container);color:var(--md3-on-sec-container);border-color:transparent}
+/* ===== 小节 ===== */
+.sec{padding:28px 20px}
+.sec-tag{font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--md3-primary)}
+h2{font-size:26px;font-weight:500;line-height:1.25;margin:6px 0 18px}
+/* ===== 特性卡片：色调容器层叠 ===== */
+.card{border-radius:var(--radius-lg);padding:20px;margin-bottom:12px}
+.card.c1{background:var(--md3-sec-container);color:var(--md3-on-sec-container)}
+.card.c2{background:var(--md3-surface-container)}
+.card.c3{background:#FFFFFF;box-shadow:0 1px 3px 1px rgba(0,0,0,.12)}
+.icon-box{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin-bottom:14px}
+.c1 .icon-box{background:var(--md3-primary);color:#fff}
+.c2 .icon-box{background:var(--md3-primary-container);color:var(--md3-on-primary-container)}
+.c3 .icon-box{background:var(--md3-tert-container);color:var(--md3-on-tert-container)}
+.card h3{font-size:19px;font-weight:700;margin-bottom:6px}
+.card p{font-size:16px;color:var(--md3-on-variant)}
+.card.c1 p{color:var(--md3-on-sec-container)}
+/* ===== 控件 ===== */
+.ctl-line{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--md3-surface-container);border-radius:var(--radius-md);padding:12px 16px;min-height:64px;margin-top:14px}
+.ctl-line .lab{font-weight:500;font-size:16px}
+.sw{appearance:none;-webkit-appearance:none;width:56px;height:32px;border-radius:var(--radius-pill);background:#E6E0E9;border:2px solid var(--md3-outline);position:relative;cursor:pointer;flex:none;transition:background var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+.sw::before{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:var(--md3-outline);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease)}
+.sw:checked{background:var(--md3-primary);border-color:var(--md3-primary)}
+.sw:checked::before{transform:translateX(24px);background:#fff}
+.badge{display:inline-flex;align-items:center;background:var(--md3-tert-container);color:var(--md3-on-tert-container);font-size:12px;font-weight:700;letter-spacing:.5px;padding:8px 14px;border-radius:var(--radius-pill)}
+.badge.line{background:transparent;border:1px solid var(--md3-outline);color:var(--md3-on-variant)}
+.state-note{margin-top:14px;font-size:13px;color:var(--md3-on-variant)}
+/* ===== FAB ===== */
+.fab-wrap{position:sticky;bottom:112px;z-index:30;height:0;display:flex;justify-content:flex-end;padding:0 20px}
+.fab{width:56px;height:56px;border:0;border-radius:var(--radius-md);background:var(--md3-tertiary);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--elev-3);transform:translateY(-64px);transition:transform 100ms var(--ease)}
+.fab:active{transform:translateY(-64px) scale(.95)}
+/* ===== 表单：浮动标签填充输入 ===== */
+.tf{position:relative;margin-bottom:18px}
+.tf input,.tf textarea{width:100%;min-height:56px;background:var(--md3-field);border:0;border-bottom:1px solid var(--md3-outline);border-radius:4px 4px 0 0;padding:24px 16px 8px;font:inherit;font-size:16px;color:var(--md3-on-surface);caret-color:var(--md3-primary)}
+.tf textarea{min-height:112px;resize:vertical}
+.tf input::placeholder,.tf textarea::placeholder{color:transparent}
+.tf input:focus,.tf textarea:focus{box-shadow:inset 0 -2px 0 0 var(--md3-primary)}
+.tf input:focus-visible,.tf textarea:focus-visible{outline:2px solid var(--md3-primary);outline-offset:1px;border-radius:4px}
+.tf label{position:absolute;left:16px;top:17px;font-size:16px;color:var(--md3-on-variant);pointer-events:none;transition:top 180ms var(--ease),font-size 180ms var(--ease),color 180ms var(--ease)}
+.tf :is(input,textarea):focus ~ label,.tf :is(input,textarea):not(:placeholder-shown) ~ label{top:7px;font-size:12px}
+.tf :is(input,textarea):focus ~ label{color:var(--md3-primary)}
+.hint{font-size:12px;color:var(--md3-on-variant);margin:6px 0 0 16px}
+/* ===== 配色板 ===== */
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.swatch{border:1px solid var(--md3-outline-var);border-radius:var(--radius-md);overflow:hidden;background:#fff}
+.swatch i{display:block;height:60px}
+.swatch b{display:block;padding:8px 10px;font-size:12px;font-weight:500}
+/* ===== 字体级阶 ===== */
+.type-row{border-bottom:1px solid var(--md3-outline-var);padding:14px 0}
+.type-row:last-child{border-bottom:0}
+.type-row small{display:block;color:var(--md3-on-variant);font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.t-display{font-size:40px;font-weight:400;line-height:1.12}
+.t-title{font-size:26px;font-weight:500;line-height:1.25}
+.t-body{font-size:17px;line-height:1.6}
+.t-label{font-size:12px;font-weight:500;letter-spacing:.8px}
+/* ===== 页脚 ===== */
+footer{background:var(--md3-surface-container);border-radius:var(--radius-lg) var(--radius-lg) 0 0;padding:28px 20px 20px;margin-top:8px}
+.foot-brand{font-weight:700;font-size:18px;margin-bottom:6px}
+.foot-links{display:flex;flex-wrap:wrap;gap:2px;margin:8px 0 6px}
+.foot-links a{color:var(--md3-primary);font-size:14px;font-weight:500;text-decoration:none;padding:12px 14px 12px 0;min-height:44px;display:inline-flex;align-items:center}
+.foot-links a:hover{text-decoration:underline}
+.copy{color:var(--md3-on-variant);font-size:13px}
+.gen{color:var(--md3-on-variant);font-size:12px;margin-top:6px}
+/* ===== 底部导航栏（含指示条） ===== */
+.navbar{position:sticky;bottom:0;z-index:40;background:var(--md3-surface-container);display:flex;justify-content:space-around;padding:10px 8px 20px}
+.navbar::after{content:"";position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:112px;height:4px;border-radius:2px;background:var(--md3-on-surface);opacity:.85}
+.nv{display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;color:var(--md3-on-variant);font-size:12px;font-weight:500;min-width:64px;min-height:56px;padding:2px 4px}
+.nv .ind{width:64px;height:32px;border-radius:var(--radius-pill);display:grid;place-items:center;transition:background var(--dur) var(--ease)}
+.nv:hover .ind{background:rgba(103,80,164,.10)}
+.nv[aria-current="page"]{color:var(--md3-on-surface);font-weight:700}
+.nv[aria-current="page"] .ind{background:var(--md3-sec-container);color:var(--md3-on-sec-container)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="status" aria-hidden="true">
+    <span>9:41</span>
+    <svg width="56" height="12" viewBox="0 0 56 12" fill="none" aria-hidden="true"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="1" width="3" height="11" rx="1" fill="currentColor"/><path d="M28 5a8 8 0 0 1 9 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M29.8 7.6a5 5 0 0 1 5.4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="32.5" cy="10" r="1.4" fill="currentColor"/><rect x="42.5" y="1.5" width="10" height="9" rx="2.5" stroke="currentColor" stroke-width="1.4"/><rect x="44" y="3" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="54" y="4" width="2" height="4" rx="1" fill="currentColor"/></svg>
+  </div>
+  <header>
+    <nav class="nav" aria-label="主导航">
+      <a class="brand" href="#top"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="8" r="4.5"/><circle cx="16.5" cy="15.5" r="5.5" opacity=".75"/></svg></span>材彩 You</a>
+      <a class="nav-link" href="#features">特性</a>
+      <a class="nav-link" href="#controls">控件</a>
+      <a class="nav-cta sl" href="#form">开始</a>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero" aria-label="主视觉">
+      <span class="blob b1" aria-hidden="true"></span>
+      <span class="blob b2" aria-hidden="true"></span>
+      <p class="eyebrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/></svg>MD3 · 动态取色</p>
+      <h1>色彩因你而生，<br><strong>表面随调而变</strong></h1>
+      <p class="sub">从壁纸提取的色调铺满胶囊按钮、状态层与色调表面，柔和、有序、可访问。</p>
+      <div class="hero-actions">
+        <a class="btn btn-filled sl" href="#form">立即开始</a>
+        <a class="btn btn-tonal sl" href="#features">查看规范</a>
+      </div>
+    </section>
+    <section class="info" aria-label="风格信息">
+      <span class="chip on">类别 · 移动端</span>
+      <span class="chip">年代 · Material Design 3</span>
+      <span class="chip">复杂度 · 中</span>
+      <span class="chip">最适合 · 安卓生态 / 效率工具</span>
+    </section>
+    <section class="sec" id="features" aria-label="特性卡片">
+      <p class="sec-tag">Features</p>
+      <h2>三层色调语言</h2>
+      <article class="card c1">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
+        <h3>色调表面</h3>
+        <p>海拔不靠重阴影，而用容器色的深浅层叠出空间秩序。</p>
+      </article>
+      <article class="card c2">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/></svg></span>
+        <h3>状态层叠加</h3>
+        <p>悬停 8%、按压 14% 的同色覆盖层，反馈轻柔而一致。</p>
+      </article>
+      <article class="card c3">
+        <span class="icon-box" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20c0-9.4 7.6-17 17-17"/><path d="M3 20h5"/><path d="M3 20v-5"/></svg></span>
+        <h3>强调缓动</h3>
+        <p>cubic-bezier(0.2, 0, 0, 1) 的强调曲线，100–400ms 干净利落。</p>
+      </article>
+    </section>
+    <section class="sec" id="controls" aria-label="按钮与控件">
+      <p class="sec-tag">Controls</p>
+      <h2>按钮与控件</h2>
+      <div class="btn-row">
+        <button class="btn btn-filled sl" type="button">填充按钮</button>
+        <button class="btn btn-tonal sl" type="button">色调按钮</button>
+        <button class="btn btn-text sl" type="button">文本按钮</button>
+        <button class="btn" type="button" disabled>禁用状态</button>
+      </div>
+      <div class="ctl-line">
+        <label class="lab" for="sw76">动态取色</label>
+        <input class="sw" type="checkbox" id="sw76" checked>
+      </div>
+      <div class="ctl-line">
+        <span class="lab">徽标</span>
+        <span><span class="badge">Beta 通道</span> <span class="badge line">已同步</span></span>
+      </div>
+      <p class="state-note">悬停 8% / 按压 14% 状态层 + scale 0.95，禁用为 12% 表面色。</p>
+    </section>
+    <div class="fab-wrap"><button class="fab sl" type="button" aria-label="新建对话"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+    <section class="sec" id="form" aria-label="表单示例">
+      <p class="sec-tag">Form</p>
+      <h2>加入测试计划</h2>
+      <form action="#" method="post">
+        <div class="tf">
+          <input id="n76" name="nick" type="text" placeholder=" " autocomplete="nickname">
+          <label for="n76">昵称</label>
+        </div>
+        <div class="tf">
+          <input id="e76" name="email" type="email" placeholder=" " autocomplete="email">
+          <label for="e76">邮箱</label>
+        </div>
+        <div class="tf">
+          <textarea id="m76" name="msg" placeholder=" "></textarea>
+          <label for="m76">反馈内容</label>
+        </div>
+        <p class="hint">聚焦时标签上浮、指示线加粗为主色。</p>
+        <button class="btn btn-filled sl" type="submit" style="width:100%;min-height:56px;margin-top:12px">提交申请</button>
+      </form>
+    </section>
+    <section class="sec" aria-label="配色板">
+      <p class="sec-tag">Palette</p>
+      <h2>MD3 色彩令牌</h2>
+      <div class="swatches">
+        <div class="swatch"><i style="background:#6750A4"></i><b>#6750A4</b></div>
+        <div class="swatch"><i style="background:#E8DEF8"></i><b>#E8DEF8</b></div>
+        <div class="swatch"><i style="background:#7D5260"></i><b>#7D5260</b></div>
+        <div class="swatch"><i style="background:#FFFBFE"></i><b>#FFFBFE</b></div>
+        <div class="swatch"><i style="background:#F3EDF7"></i><b>#F3EDF7</b></div>
+        <div class="swatch"><i style="background:#79747E"></i><b>#79747E</b></div>
+      </div>
+    </section>
+    <section class="sec" aria-label="字体级阶">
+      <p class="sec-tag">Type</p>
+      <h2>字体级阶</h2>
+      <div class="type-row"><small>展示级 · Roboto Regular · 40px</small><p class="t-display">轻盈的大标题</p></div>
+      <div class="type-row"><small>标题 · Roboto Medium · 26px</small><p class="t-title">小节标题稳重适中</p></div>
+      <div class="type-row"><small>正文 · Roboto Regular · 17px</small><p class="t-body">正文 17px、行高 1.6，次级信息使用 On-Surface-Variant 灰紫。</p></div>
+      <div class="type-row"><small>标签 · Roboto Medium · 12px</small><p class="t-label">Label 标签样式 · 字距 +0.8</p></div>
+    </section>
+  </main>
+  <footer>
+    <p class="foot-brand">材彩 You · Material You</p>
+    <p class="copy">你的壁纸，就是你的设计系统。</p>
+    <div class="foot-links">
+      <a href="#top">风格库</a><a href="#features">设计令牌</a><a href="#controls">无障碍</a><a href="#form">反馈</a>
+    </div>
+    <p class="copy">© 2026 Material You Demo</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 76 生成</p>
+  </footer>
+  <nav class="navbar" aria-label="底部导航栏">
+    <a class="nv" href="#top" aria-current="page"><span class="ind" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>首页</a>
+    <a class="nv" href="#features"><span class="ind" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>探索</a>
+    <a class="nv" href="#controls"><span class="ind" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>通知</a>
+    <a class="nv" href="#form"><span class="ind" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></span>我的</a>
+  </nav>
+</div>
+</body>
+</html>

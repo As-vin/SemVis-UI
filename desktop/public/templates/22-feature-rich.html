@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 功能富展示 · 风格演示</title>
+<meta name="description" content="功能富展示落地页风格演示：3–4 列功能卡网格、图标先行、收益优先文案与交替分区，适合企业级 SaaS 与复杂产品。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#2563EB;--brand-deep:#1D4ED8;--feature:#7C3AED;
+  --benefit:#047857;--benefit-bg:#ECFDF5;--problem:#C2410C;--problem-bg:#FFF7ED;
+  --ink:#0F172A;--muted:#475569;--line:#E2E8F0;--bg:#FFFFFF;--bg-alt:#F1F5F9;
+  --card-padding:2rem;--card-radius:12px;--icon-size:48px;--grid-gap:2rem;
+  --section-padding:4rem;--hover-transform:translateY(-4px);
+  --shadow-sm:0 2px 8px rgba(15,23,42,.06);--shadow-lg:0 16px 34px rgba(15,23,42,.12);
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-display:'Space Grotesk','Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg)}
+.container{max-width:1120px;margin-inline:auto;padding-inline:1.25rem}
+section{padding-block:var(--section-padding)}
+.alt{background:var(--bg-alt)}
+h2{font-family:var(--font-display);font-size:clamp(1.5rem,3.2vw,2.05rem);line-height:1.3}
+.sec-sub{color:var(--muted);max-width:40em;margin:.5rem 0 2rem}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+svg{flex:none}
+/* 导航 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:66px}
+.brand-link{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--font-display);font-weight:700;font-size:1.08rem;color:var(--ink);text-decoration:none}
+.brand-link svg{color:var(--brand)}
+.nav-links{display:none;gap:1.5rem;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.nav-links a:hover{color:var(--brand-deep)}
+.nav>.btn{margin-left:auto}
+@media(min-width:800px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border-radius:10px;border:2px solid transparent;cursor:pointer;text-decoration:none;padding:.7rem 1.4rem;transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-deep);transform:var(--hover-transform);box-shadow:0 10px 20px rgba(37,99,235,.28)}
+.btn-primary:active{transform:translateY(0) scale(.97)}
+.btn-secondary{background:#fff;color:var(--brand-deep);border-color:var(--brand)}
+.btn-secondary:hover{background:#EFF6FF;transform:var(--hover-transform)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--bg-alt);color:var(--ink)}
+.btn:disabled{background:#E2E8F0;color:#64748B;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sm{padding:.45rem 1rem;font-size:.9rem}
+.btn-lg{padding:.85rem 1.7rem;font-size:1.05rem}
+/* Hero */
+.hero{background:linear-gradient(180deg,#EFF6FF,#FFFFFF 70%);padding-block:4.5rem 4rem}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:920px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:#DBEAFE;color:#1E40AF;font-size:.85rem;font-weight:700;padding:.35rem .9rem;border-radius:999px}
+h1{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.15;letter-spacing:-.01em;margin:1rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.hero-points{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;margin-top:1.6rem}
+.hero-points span{display:inline-flex;align-items:center;gap:.4rem;font-size:.9rem;font-weight:600;color:var(--muted)}
+.hero-points svg{color:var(--benefit)}
+/* 功能拼贴装饰 */
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:430px;margin-inline:auto;width:100%}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);padding:1.1rem;display:grid;gap:.6rem;animation:float 6s ease-in-out infinite}
+.tile:nth-child(2){animation-delay:-1.6s;margin-top:1.2rem}
+.tile:nth-child(3){animation-delay:-3.2s;margin-bottom:1.2rem}
+.tile:nth-child(4){animation-delay:-4.8s}
+@keyframes float{50%{transform:translateY(-8px)}}
+.ti{width:44px;height:44px;border-radius:10px;display:grid;place-items:center}
+.ti-b{background:#DBEAFE;color:var(--brand-deep)}
+.ti-p{background:#EDE9FE;color:#6D28D9}
+.ti-g{background:#D1FAE5;color:var(--benefit)}
+.ti-o{background:#FFEDD5;color:var(--problem)}
+.bar{height:9px;border-radius:99px;background:#E2E8F0;display:block}
+.w70{width:70%}.w55{width:55%}
+/* 信息条 */
+.meta{padding-block:1.5rem;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{display:inline-flex;gap:.4rem;background:var(--bg-alt);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:700}
+/* 功能卡网格 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--grid-gap)}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--card-radius);padding:var(--card-padding);box-shadow:var(--shadow-sm);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:var(--hover-transform);box-shadow:var(--shadow-lg)}
+.icon-box{width:var(--icon-size);height:var(--icon-size);border-radius:10px;display:grid;place-items:center;margin-bottom:1.1rem}
+.card h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:.5rem}
+.card>p{color:var(--muted);font-size:.95rem}
+.card ul{list-style:none;margin-top:1.1rem;display:grid;gap:.55rem}
+.card li{display:flex;gap:.5rem;align-items:flex-start;font-size:.92rem;color:var(--muted)}
+.card li svg{color:var(--benefit);margin-top:4px}
+.pair-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:1.1rem;font-size:.85rem}
+.pair{display:inline-block;font-weight:600;padding:.28rem .65rem;border-radius:8px}
+.pair-p{background:var(--problem-bg);color:var(--problem)}
+.pair-s{background:var(--benefit-bg);color:var(--benefit)}
+.pair-arrow{color:var(--muted);font-weight:700}
+/* 滚动浮现 */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease}
+.js .rv.in{opacity:1;transform:none}
+/* 控件 */
+.control-grid{display:flex;flex-wrap:wrap;gap:2.4rem}
+.control-col{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;min-width:210px}
+.control-col h3{font-size:.98rem}
+.switch-row{display:flex;align-items:center;gap:.7rem}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch:checked{background:var(--brand)}
+.switch:checked::after{transform:translateX(21px)}
+.switch-row label{font-weight:500;font-size:.95rem}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;padding:.32rem .7rem;border-radius:999px}
+.badge-new{background:#DBEAFE;color:#1E40AF}
+.badge-beta{background:#EDE9FE;color:#5B21B6}
+.badge-save{background:var(--benefit-bg);color:var(--benefit)}
+/* 表单 */
+.form-wrap{max-width:600px}
+.field{margin-bottom:1rem}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.input,textarea{width:100%;height:48px;border:1.5px solid #CBD5E1;border-radius:10px;padding:.6rem .9rem;font:inherit;color:var(--ink);background:#fff}
+textarea{height:auto;min-height:110px;resize:vertical}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.form-msg{display:flex;gap:.5rem;align-items:center;margin-top:1rem;background:var(--benefit-bg);border:1px solid #A7F3D0;color:var(--benefit);font-weight:600;padding:.7rem .9rem;border-radius:10px;font-size:.92rem}
+.form-msg[hidden]{display:none}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{border:1px solid var(--line);border-radius:var(--card-radius);overflow:hidden;background:#fff}
+.swatch .c{height:72px}
+.swatch .t{padding:.6rem .8rem;font-size:.82rem;line-height:1.45}
+.swatch .t b{display:block;font-size:.88rem}
+.swatch .t code{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 字体级阶 */
+.type-scale{display:grid;gap:1.5rem}
+.type-row{border-bottom:1px solid var(--line);padding-bottom:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.type-row:last-child{border-bottom:0;padding-bottom:0}
+.type-meta{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.t-display{font-family:var(--font-display);font-weight:700;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.12}
+.t-h{font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1.25}
+.t-body{font-size:1.06rem;max-width:38em}
+.t-label{font-size:.84rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+/* 页脚 */
+footer{background:var(--ink);color:#E2E8F0;padding-block:2.6rem}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.brand-light{color:#fff}
+.brand-light svg{color:#93C5FD}
+.foot-links{display:flex;gap:1.3rem;flex-wrap:wrap}
+.foot-links a{color:#CBD5E1;text-decoration:none;font-size:.9rem}
+.foot-links a:hover{color:#fff;text-decoration:underline}
+.copyright{font-size:.85rem;color:#94A3B8}
+.gen{font-size:.8rem;color:#94A3B8;margin-top:.3rem}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+  <nav class="nav container" aria-label="主导航">
+    <a class="brand-link" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>功能富展示</a>
+    <div class="nav-links">
+      <a href="#features">功能网格</a><a href="#controls">控件</a><a href="#form">预约演示</a><a href="#palette">配色</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#form">免费试用</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="首屏">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg>一站式功能全景</p>
+        <h1>每一项功能，<br>都为增长而生</h1>
+        <p class="lead">功能富展示风格用 3–4 列卡片网格铺开产品能力：图标先行、收益说话、交替分区控制阅读节奏，让复杂产品一屏读懂。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#features">浏览全部功能</a>
+          <a class="btn btn-secondary btn-lg" href="#form">预约演示</a>
+        </div>
+        <div class="hero-points">
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>40+ 开箱功能</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>5 分钟接入</span>
+          <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>免费方案可用</span>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="tile"><span class="ti ti-b"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span><i class="bar"></i><i class="bar w70"></i></div>
+        <div class="tile"><span class="ti ti-p"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span><i class="bar"></i><i class="bar w55"></i></div>
+        <div class="tile"><span class="ti ti-g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 20v-7M11 20V6M16 20v-10M21 20V9"/></svg></span><i class="bar"></i><i class="bar w70"></i></div>
+        <div class="tile"><span class="ti ti-o"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.3-7 8.5-4.1-1.2-7-4.3-7-8.5V6z"/></svg></span><i class="bar"></i><i class="bar w55"></i></div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>Landing Page · 落地页</span>
+      <span class="chip"><b>年代</b>2020s Modern</span>
+      <span class="chip"><b>复杂度</b>中等 Medium</span>
+      <span class="chip"><b>最适合</b>企业级 SaaS · 工具类产品 · B2B 平台</span>
+    </div>
+  </section>
+  <section class="alt" id="features">
+    <div class="container">
+      <h2>功能网格：让能力自己说话</h2>
+      <p class="sec-sub">auto-fit 网格 + 48px 图标 + 收益文案，悬停上浮 4 像素——功能富展示的三个视觉指纹。</p>
+      <div class="cards">
+        <article class="card rv">
+          <span class="icon-box ti-b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>模块化功能网格</h3>
+          <p>网格在任何屏宽下自动重排，每张卡只讲一个能力，扫一眼即可建立对产品的全局认知。</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>每卡聚焦一个卖点</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>48px 图标统一视觉锚点</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>移动端自动单列堆叠</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <span class="icon-box ti-p"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12z"/></svg></span>
+          <h3>收益优先的文案</h3>
+          <p>标题写结果，正文才写功能——先告诉用户「能得到什么」，再解释「我们怎么做到」。</p>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>标题即收益承诺</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>数字让效果可感知</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>CTA 紧跟收益出现</li>
+          </ul>
+        </article>
+        <article class="card rv">
+          <span class="icon-box ti-g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9a8 8 0 0 1 13.7-3.5L20 8"/><path d="M20 3v5h-5"/><path d="M20 15a8 8 0 0 1-13.7 3.5L4 16"/><path d="M4 21v-5h5"/></svg></span>
+          <h3>问题—方案配对</h3>
+          <p>橙色标出用户痛点，绿色给出解决方案，一暖一冷的对照让价值主张不言自明。</p>
+          <div class="pair-row">
+            <span class="pair pair-p">痛点：报表要等一周</span>
+            <span class="pair-arrow" aria-hidden="true">→</span>
+            <span class="pair pair-s">方案：实时看板 5 分钟上手</span>
+          </div>
+          <ul>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>对照制造记忆点</li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>直击采购决策痛处</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls" aria-label="按钮与控件">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sec-sub">悬停上浮与投影加深，是功能卡与按钮共用的交互语言。</p>
+      <div class="control-grid">
+        <div class="control-col">
+          <h3>按钮状态</h3>
+          <button class="btn btn-primary" type="button">主按钮 · 免费试用</button>
+          <button class="btn btn-secondary" type="button">次按钮 · 查看文档</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 了解更多</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 即将上线</button>
+        </div>
+        <div class="control-col">
+          <h3>开关</h3>
+          <div class="switch-row">
+            <input type="checkbox" id="sw22" class="switch" checked>
+            <label for="sw22">开启新功能预览</label>
+          </div>
+        </div>
+        <div class="control-col">
+          <h3>徽章</h3>
+          <span class="badge badge-new">新功能</span>
+          <span class="badge badge-beta">Beta 内测</span>
+          <span class="badge badge-save">年付省 30%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="alt" id="form">
+    <div class="container">
+      <h2>预约 1 对 1 产品演示</h2>
+      <p class="sec-sub">告诉我们你最关心的功能，顾问会为你定制 30 分钟演示路线。</p>
+      <form class="form-wrap" data-demo action="#" method="post" novalidate>
+        <div class="field">
+          <label for="f22-name">您的称呼</label>
+          <input class="input" type="text" id="f22-name" name="name" placeholder="例如：王芳" required>
+        </div>
+        <div class="field">
+          <label for="f22-mail">工作邮箱</label>
+          <input class="input" type="email" id="f22-mail" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="f22-msg">最想了解的功能</label>
+          <textarea id="f22-msg" name="message" placeholder="例如：自动化工作流、权限管理、数据看板……"></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit">提交预约</button>
+        <p class="form-msg" role="status" aria-live="polite" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>预约成功！演示链接将发送到你的邮箱。</p>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <p class="sec-sub">蓝紫承载功能，绿橙分饰收益与问题，中性灰负责分区节奏。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#2563EB"></div><p class="t"><b>品牌蓝</b><code>#2563EB</code></p></div>
+        <div class="swatch"><div class="c" style="background:#7C3AED"></div><p class="t"><b>功能紫</b><code>#7C3AED</code></p></div>
+        <div class="swatch"><div class="c" style="background:#047857"></div><p class="t"><b>收益绿</b><code>#047857</code></p></div>
+        <div class="swatch"><div class="c" style="background:#C2410C"></div><p class="t"><b>问题橙</b><code>#C2410C</code></p></div>
+        <div class="swatch"><div class="c" style="background:#0F172A"></div><p class="t"><b>墨石黑</b><code>#0F172A</code></p></div>
+        <div class="swatch"><div class="c" style="background:#F1F5F9;border-bottom:1px solid #E2E8F0"></div><p class="t"><b>分区灰</b><code>#F1F5F9</code></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="alt" id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <p class="sec-sub">Space Grotesk 塑造科技感标题，Inter 保证长文案的可读性。</p>
+      <div class="type-scale">
+        <div class="type-row"><p class="type-meta">显示级 · Space Grotesk Bold 700 · 40–54px</p><p class="t-display">功能全景，一屏读懂</p></div>
+        <div class="type-row"><p class="type-meta">标题 · Space Grotesk Bold 700 · 28px</p><p class="t-h">让每张卡片都在替你卖货</p></div>
+        <div class="type-row"><p class="type-meta">正文 · Inter Regular 400 · 17px</p><p class="t-body">网格铺开能力，图标建立锚点，收益文案完成说服——交替的分区背景像呼吸一样控制着阅读节奏。</p></div>
+        <div class="type-row"><p class="type-meta">标签 · Inter Bold 700 · 13px · 加宽字距</p><p class="t-label">功能网格 · 收益文案 · 交替分区</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand-link brand-light" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>功能富展示</a>
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="#features">功能网格</a><a href="#controls">控件</a><a href="#form">预约演示</a><a href="#type">字体级阶</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="copyright">© 2026 功能富展示 Feature-Rich Showcase · 风格演示页 · 仅供设计学习参考</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 22 生成</p>
+  </div>
+</footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var els=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+      });
+    },{threshold:.15});
+    els.forEach(function(el,i){el.style.transitionDelay=(i%3*90)+'ms';io.observe(el);});
+  }else{
+    els.forEach(function(el){el.classList.add('in');});
+  }
+  document.querySelectorAll('form[data-demo]').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var m=form.querySelector('.form-msg');
+      if(m)m.hidden=false;
+      form.reset();
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>81 比特币 DeFi（移动端） · 风格演示</title>
+<meta name="description" content="虚空黑底 + 比特币橙金渐变 + 玻璃拟态导航 + 等宽数据的 Web3 DeFi 移动端风格演示">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-void:#030304; --bg-surface:#0F1115; --fg:#FFFFFF; --fg-muted:#94A3B8;
+  --border-dim:rgba(30,41,59,.55); --border-lit:rgba(148,163,184,.18);
+  --accent-bitcoin:#F7931A; --accent-burnt:#EA580C; --accent-gold:#FFD600;
+  --radius-card:24px; --radius-pill:999px;
+  --grad-cta:linear-gradient(135deg,var(--accent-burnt),var(--accent-bitcoin));
+  --grad-gold:linear-gradient(90deg,var(--accent-bitcoin),var(--accent-gold));
+  --glow:0 0 18px rgba(247,147,26,.45),0 6px 24px rgba(234,88,12,.35);
+  --font-heading:"Space Grotesk","Inter",sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:radial-gradient(1000px 600px at 50% -10%,rgba(234,88,12,.12),transparent 60%),#08090C;color:var(--fg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-gold);outline-offset:2px;border-radius:4px}
+.stage{min-height:100vh;display:flex;justify-content:center;padding:28px 12px 56px}
+.phone{position:relative;width:100%;max-width:430px;background:var(--bg-void);border:1px solid rgba(148,163,184,.22);border-radius:48px;box-shadow:0 0 0 8px #0B0D12,0 30px 80px rgba(0,0,0,.7),0 0 60px rgba(247,147,26,.10);overflow:hidden;overflow:clip}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 26px 8px;font-family:var(--font-mono);font-size:13px;color:var(--fg)}
+.statusbar .sicons{display:flex;gap:6px;align-items:center}
+/* 玻璃拟态导航 */
+header.nav{position:sticky;top:0;z-index:9;background:rgba(15,17,21,.55);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border-lit);padding:10px 18px 12px}
+.nav-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-heading);font-weight:700;font-size:17px}
+.brand .logo{width:34px;height:34px;border-radius:12px;background:var(--grad-cta);display:grid;place-items:center;color:#180A00;box-shadow:var(--glow)}
+.nav-links{display:flex;gap:4px;margin-top:10px}
+.nav-links a{flex:1;text-align:center;font-size:13px;color:var(--fg-muted);padding:10px 4px;min-height:40px;border-radius:10px;transition:color .2s}
+.nav-links a:hover,.nav-links a[aria-current]{color:var(--accent-bitcoin)}
+/* 按钮体系 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:var(--radius-pill);font-family:var(--font-heading);font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn-primary{background:var(--grad-cta);color:#180A00;box-shadow:var(--glow)}
+.btn-primary:hover{filter:brightness(1.1);box-shadow:0 0 26px rgba(247,147,26,.6),0 8px 30px rgba(234,88,12,.45)}
+.btn-primary:active{transform:scale(.97)}
+.btn-surface{background:var(--bg-surface);color:var(--fg);border-color:var(--border-lit)}
+.btn-surface:hover{border-color:rgba(247,147,26,.5);color:var(--accent-bitcoin)}
+.btn-surface:active{transform:scale(.97)}
+.btn-ghost{background:transparent;color:var(--fg-muted);border-color:transparent}
+.btn-ghost:hover{color:var(--accent-gold);background:rgba(247,147,26,.08)}
+.btn-ghost:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none;filter:grayscale(.4)}
+.btn-sm{min-height:44px;padding:9px 16px;font-size:13.5px}
+/* Hero */
+.hero{padding:30px 20px 26px;position:relative;background-image:linear-gradient(rgba(247,147,26,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(247,147,26,.05) 1px,transparent 1px);background-size:50px 50px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--accent-gold);border:1px solid rgba(255,214,0,.3);border-radius:var(--radius-pill);padding:6px 14px;background:rgba(255,214,0,.06)}
+.hero h1{font-family:var(--font-heading);font-size:36px;line-height:1.15;letter-spacing:-.01em;margin:16px 0 10px}
+.hero h1 .grad{background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--fg-muted);font-size:15.5px;max-width:34ch}
+.hero-actions{display:flex;gap:10px;margin:20px 0 22px;flex-wrap:wrap}
+/* 资产卡 + 账本时间线 */
+.card{background:var(--bg-surface);border:1px solid var(--border-lit);border-radius:var(--radius-card);padding:20px}
+.wallet{box-shadow:0 20px 50px rgba(0,0,0,.5),0 0 30px rgba(247,147,26,.08)}
+.wallet .label{font-size:12.5px;color:var(--fg-muted);display:flex;justify-content:space-between;align-items:center}
+.balance{font-family:var(--font-mono);font-weight:600;font-size:32px;margin:8px 0 2px;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fiat{font-family:var(--font-mono);font-size:14px;color:var(--fg-muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--accent-gold);display:inline-block;animation:pulse 2s ease-out infinite}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--accent-gold);font-family:var(--font-mono)}
+.ledger{list-style:none;margin-top:16px;position:relative;padding-left:20px}
+.ledger::before{content:"";position:absolute;left:3px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--accent-bitcoin),rgba(247,147,26,0))}
+.ledger li{position:relative;display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-family:var(--font-mono);font-size:12.5px;color:var(--fg-muted)}
+.ledger li::before{content:"";position:absolute;left:-20px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--accent-bitcoin);box-shadow:0 0 8px rgba(247,147,26,.8)}
+.ledger .in{color:var(--accent-gold)}
+/* 信息条 */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:18px 20px;border-top:1px solid var(--border-dim);border-bottom:1px solid var(--border-dim)}
+.chip{font-family:var(--font-mono);font-size:12px;color:var(--fg-muted);border:1px solid var(--border-lit);border-radius:var(--radius-pill);padding:8px 13px;background:rgba(15,17,21,.6)}
+.chip b{color:var(--accent-bitcoin);font-weight:600}
+/* 区块通用 */
+section{padding:26px 20px}
+h2{font-family:var(--font-heading);font-size:22px;letter-spacing:-.01em;margin-bottom:6px}
+.sub{color:var(--fg-muted);font-size:14px;margin-bottom:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 特性卡片 */
+.features{display:grid;gap:14px}
+.fcard{transition:border-color .25s,box-shadow .25s}
+.fcard:hover{border-color:rgba(247,147,26,.45);box-shadow:0 0 24px rgba(247,147,26,.12)}
+.fcard .ic{width:44px;height:44px;border-radius:14px;background:rgba(247,147,26,.1);border:1px solid rgba(247,147,26,.35);display:grid;place-items:center;color:var(--accent-bitcoin);margin-bottom:12px}
+.fcard h3{font-family:var(--font-heading);font-size:17px;margin-bottom:6px}
+.fcard p{color:var(--fg-muted);font-size:14px}
+/* 控件 */
+.ctrl-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.switch-line{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--bg-surface);border:1px solid var(--border-lit);border-radius:16px}
+.switch{appearance:none;-webkit-appearance:none;width:54px;height:32px;border-radius:var(--radius-pill);background:#1B2028;border:1px solid var(--border-lit);position:relative;cursor:pointer;transition:background .25s;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#3B4454;transition:transform .25s,background .25s}
+.switch:checked{background:var(--grad-cta);border-color:transparent;box-shadow:0 0 14px rgba(247,147,26,.5)}
+.switch:checked::after{transform:translateX(22px);background:#180A00}
+.badge{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-mono);font-size:12px;padding:7px 13px;border-radius:var(--radius-pill);border:1px solid rgba(255,214,0,.4);color:var(--accent-gold);background:rgba(255,214,0,.07)}
+.badge.orange{border-color:rgba(247,147,26,.4);color:var(--accent-bitcoin);background:rgba(247,147,26,.08)}
+/* 表单 */
+form .field{margin-bottom:16px}
+label{display:block;font-size:13.5px;font-weight:600;color:var(--fg);margin-bottom:7px}
+input[type=text],input[type=number],textarea{width:100%;min-height:50px;background:#0B0D11;border:1px solid var(--border-lit);border-radius:14px;color:var(--fg);font-family:var(--font-mono);font-size:14px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+textarea{min-height:88px;resize:vertical;font-family:var(--font-body)}
+input::placeholder,textarea::placeholder{color:#5B6776}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--accent-bitcoin);box-shadow:0 0 0 3px rgba(247,147,26,.25)}
+.hint{font-family:var(--font-mono);font-size:12px;color:var(--fg-muted);margin-top:6px}
+/* 配色板 */
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.swatch{border:1px solid var(--border-lit);border-radius:16px;overflow:hidden;background:var(--bg-surface)}
+.swatch .c{height:56px}
+.swatch figcaption{font-family:var(--font-mono);font-size:10.5px;color:var(--fg-muted);padding:7px 8px;line-height:1.45}
+/* 字体级阶 */
+.type-row{border-bottom:1px solid var(--border-dim);padding:14px 0}
+.type-row .meta{font-family:var(--font-mono);font-size:11px;color:var(--fg-muted);display:block;margin-bottom:4px}
+.t-display{font-family:var(--font-heading);font-size:34px;font-weight:700;letter-spacing:-.01em;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.t-h{font-family:var(--font-heading);font-size:22px;font-weight:700}
+.t-body{font-size:16px;color:var(--fg-muted)}
+.t-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--accent-bitcoin)}
+/* 页脚 + Tab */
+footer{padding:26px 20px 18px;border-top:1px solid var(--border-dim);color:var(--fg-muted);font-size:13px}
+footer .flinks{display:flex;gap:16px;margin:10px 0 14px}
+footer .flinks a{color:var(--fg-muted);padding:6px 0;min-height:32px}
+footer .flinks a:hover{color:var(--accent-gold)}
+footer .gen{font-family:var(--font-mono);font-size:11px;color:#5B6776;margin-top:6px}
+.tabbar{position:sticky;bottom:0;z-index:9;background:rgba(15,17,21,.65);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border-lit);padding:8px 10px 6px}
+.tabs{display:flex}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;min-height:52px;font-size:11px;color:var(--fg-muted);border-radius:12px}
+.tabs a[aria-current]{color:var(--accent-bitcoin)}
+.tabs a:hover{color:var(--accent-gold)}
+.home-indicator{width:130px;height:5px;border-radius:3px;background:rgba(148,163,184,.35);margin:6px auto 4px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,214,0,.55)}100%{box-shadow:0 0 0 10px rgba(255,214,0,0)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stage">
+<div class="phone">
+  <div class="statusbar" aria-hidden="true"><span>9:41</span><span class="sicons">
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1.5 10.5v-2M5.5 10.5v-4M9.5 10.5v-6M13.5 10.5v-8"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4.5a9 9 0 0 1 12 0M4.5 7a5.5 5.5 0 0 1 7 0M7 9.5a2 2 0 0 1 2 0"/></svg>
+    <svg width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="1.5" width="17" height="9" rx="2.5"/><rect x="3" y="3.5" width="10" height="5" rx="1" fill="currentColor" stroke="none"/><path d="M20 4.5v3"/></svg>
+  </span></div>
+
+  <header class="nav">
+    <div class="nav-top">
+      <a class="brand" href="#"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 7.5v9M10 7.5h3.2a2.2 2.2 0 0 1 0 4.4H10m0 0h3.8a2.3 2.3 0 0 1 0 4.6H10"/></svg></span>比特币 DeFi</a>
+      <button class="btn btn-primary btn-sm" type="button">连接钱包</button>
+    </div>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features" aria-current="page">资产</a><a href="#controls">兑换</a><a href="#form">质押</a><a href="#palette">行情</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-t">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span>WEB3 · 数字黄金协议</span>
+      <h1 id="hero-t">掌上比特币金库，<br><span class="grad">链上精度可见</span></h1>
+      <p>虚空黑底之上，橙金渐变点亮每一笔链上资产。玻璃导航、等宽数据与脉冲状态灯，构成高精度的 DeFi 移动体验。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" type="button">立即质押</button>
+        <button class="btn btn-surface" type="button">查看行情</button>
+      </div>
+      <div class="card wallet">
+        <div class="label"><span>总资产估值</span><span class="status"><span class="dot" aria-hidden="true"></span>主网已连接</span></div>
+        <p class="balance">₿ 2.4801</p>
+        <p class="fiat">≈ $186,420.55 · 24h +3.2%</p>
+        <ul class="ledger">
+          <li><span>收到转账 bc1q…9x4f</span><span class="in">+0.0421 BTC</span></li>
+          <li><span>质押收益结算</span><span class="in">+0.0009 BTC</span></li>
+          <li><span>兑换 USDT → BTC</span><span>0.1200 BTC</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chips-wrap" aria-labelledby="info-t" style="padding:0">
+      <h2 id="info-t" class="sr-only">风格信息</h2>
+      <div class="chips">
+        <span class="chip">类别 <b>Mobile 移动端</b></span>
+        <span class="chip">年代 <b>Fintech / Web3</b></span>
+        <span class="chip">复杂度 <b>高</b></span>
+        <span class="chip">最适合 <b>DeFi 仪表盘 · 钱包 · NFT 市场</b></span>
+        <span class="chip">模式 <b>仅深色</b></span>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="feat-t">
+      <h2 id="feat-t">风格特性</h2>
+      <p class="sub">三条视觉指纹，缺一不可。</p>
+      <div class="features">
+        <article class="card fcard">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5-8 4.5-8-4.5L12 3z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg></span>
+          <h3>玻璃拟态悬浮导航</h3>
+          <p>顶部与底部导航使用 blur(20px) 半透明面板，内容从其下方滑过，营造悬浮层级。</p>
+        </article>
+        <article class="card fcard">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
+          <h3>等宽高精度数据</h3>
+          <p>余额、哈希与费率一律 JetBrains Mono，数位对齐，传达账本般的精确与信任。</p>
+        </article>
+        <article class="card fcard">
+          <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <h3>橙金辉光渐变 CTA</h3>
+          <p>#EA580C→#F7931A 渐变药丸按钮外溢比特币橙辉光，金色脉冲灯标记网络状态。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="controls" aria-labelledby="ctrl-t">
+      <h2 id="ctrl-t">按钮与控件</h2>
+      <p class="sub">悬停增亮辉光，按压回缩 0.97，禁用去辉光。</p>
+      <div class="ctrl-row">
+        <button class="btn btn-primary" type="button">主按钮 · 质押</button>
+        <button class="btn btn-surface" type="button">次按钮 · 兑换</button>
+      </div>
+      <div class="ctrl-row">
+        <button class="btn btn-ghost" type="button">幽灵按钮 · 合约</button>
+        <button class="btn btn-primary" type="button" disabled>禁用状态</button>
+      </div>
+      <div class="ctrl-row">
+        <span class="badge"><span class="dot" aria-hidden="true"></span>主网 · 区块 #874,201</span>
+        <span class="badge orange">APY 5.2%</span>
+      </div>
+      <div class="switch-line">
+        <input type="checkbox" id="bio" class="switch" checked>
+        <label for="bio" style="margin:0;font-weight:500">启用生物识别签名确认</label>
+      </div>
+    </section>
+
+    <section id="form" aria-labelledby="form-t">
+      <h2 id="form-t">转账示例</h2>
+      <p class="sub">输入聚焦时点亮比特币橙描边。</p>
+      <form>
+        <div class="field">
+          <label for="addr">收款地址</label>
+          <input type="text" id="addr" name="addr" placeholder="bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh" autocomplete="off">
+          <p class="hint">仅支持 Bitcoin 主网 Bech32 地址</p>
+        </div>
+        <div class="field">
+          <label for="amt">金额（BTC）</label>
+          <input type="number" id="amt" name="amt" placeholder="0.0000" step="0.0001" min="0">
+        </div>
+        <div class="field">
+          <label for="memo">备注</label>
+          <textarea id="memo" name="memo" placeholder="写点什么，仅本地保存，不上链……"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>签名并发送
+        </button>
+      </form>
+    </section>
+
+    <section id="palette" aria-labelledby="pal-t">
+      <h2 id="pal-t">配色板</h2>
+      <p class="sub">虚空黑与暗物质承托橙金三色。</p>
+      <div class="palette">
+        <figure class="swatch"><div class="c" style="background:#F7931A"></div><figcaption>比特币橙<br>#F7931A</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#EA580C"></div><figcaption>焦橙<br>#EA580C</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#FFD600"></div><figcaption>数字金<br>#FFD600</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#030304"></div><figcaption>虚空黑<br>#030304</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#0F1115"></div><figcaption>暗物质<br>#0F1115</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#FFFFFF"></div><figcaption>纯光白<br>#FFFFFF</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#94A3B8"></div><figcaption>星尘灰<br>#94A3B8</figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:linear-gradient(135deg,#EA580C,#F7931A,#FFD600)"></div><figcaption>CTA 渐变<br>橙→金</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="type" aria-labelledby="type-t">
+      <h2 id="type-t">字体级阶</h2>
+      <div class="type-row"><span class="meta">显示级 · Space Grotesk Bold · 34px</span><p class="t-display">数字黄金时代</p></div>
+      <div class="type-row"><span class="meta">标题 · Space Grotesk Bold · 22px</span><p class="t-h">链上资产总览</p></div>
+      <div class="type-row"><span class="meta">正文 · Inter Regular · 16px</span><p class="t-body">去中心化金融把银行装进口袋，每一聪都由你自己保管。</p></div>
+      <div class="type-row" style="border:none"><span class="meta">标签 / 数据 · JetBrains Mono · 12px</span><p class="t-label">TXID 0x3F…A9C4 · GAS 12 SAT/VB</p></div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="brand" style="font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F7931A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 7.5v9M10 7.5h3.2a2.2 2.2 0 0 1 0 4.4H10m0 0h3.8a2.3 2.3 0 0 1 0 4.6H10"/></svg>比特币 DeFi · 移动端</p>
+    <div class="flinks"><a href="#">白皮书</a><a href="#">审计报告</a><a href="#">帮助中心</a></div>
+    <p>© 2026 Bitcoin DeFi Mobile · 非投资建议</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 81 生成</p>
+  </footer>
+
+  <nav class="tabbar" aria-label="底部标签栏">
+    <div class="tabs">
+      <a href="#" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 15h2"/></svg>资产</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg>兑换</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>质押</a>
+      <a href="#"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>我的</a>
+    </div>
+    <div class="home-indicator" aria-hidden="true"></div>
+  </nav>
+</div>
+</div>
+</body>
+</html>

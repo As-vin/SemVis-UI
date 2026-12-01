@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>24 社会认同导向 · 风格演示</title>
+<meta name="description" content="社会认同导向落地页风格演示：带头像的客户证言、Logo 信任墙、星级评分与滚动增长指标，让口碑替产品说话。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --trust:#1D4ED8;--trust-deep:#1E40AF;--growth:#15803D;
+  --star-color:#FBBF24;--testimonial-bg:#F9FAFB;
+  --ink:#111827;--muted:#4B5563;--line:#E5E7EB;--bg:#FFFFFF;
+  --avatar-size:64px;--logo-height:40px;--metric-font-size:3rem;
+  --blockquote-border:4px solid #1D4ED8;--radius:14px;
+  --shadow:0 4px 14px rgba(17,24,39,.06);
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-display:'Plus Jakarta Sans','Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.65;color:var(--ink);background:var(--bg)}
+.container{max-width:1080px;margin-inline:auto;padding-inline:1.25rem}
+section{padding-block:3.75rem}
+.alt{background:var(--testimonial-bg)}
+h2{font-family:var(--font-display);font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.3}
+.sec-sub{color:var(--muted);max-width:40em;margin:.5rem 0 2rem}
+:focus-visible{outline:3px solid var(--trust);outline-offset:2px;border-radius:4px}
+svg{flex:none}
+/* 导航 */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:66px}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.brand>svg{color:var(--star-color)}
+.nav-links{display:none;gap:1.5rem;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.nav-links a:hover{color:var(--trust)}
+.nav>.btn{margin-left:auto}
+@media(min-width:800px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border-radius:10px;border:2px solid transparent;cursor:pointer;text-decoration:none;padding:.7rem 1.4rem;transition:transform .18s ease,background-color .18s ease,box-shadow .18s ease}
+.btn-primary{background:var(--trust);color:#fff}
+.btn-primary:hover{background:var(--trust-deep);transform:translateY(-2px);box-shadow:0 10px 20px rgba(29,78,216,.25)}
+.btn-primary:active{transform:translateY(0) scale(.97)}
+.btn-secondary{background:#fff;color:var(--trust);border-color:var(--trust)}
+.btn-secondary:hover{background:#EFF6FF}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--testimonial-bg);color:var(--ink)}
+.btn:disabled{background:#E5E7EB;color:#6B7280;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-sm{padding:.45rem 1rem;font-size:.9rem}
+.btn-lg{padding:.85rem 1.7rem;font-size:1.05rem}
+/* Hero */
+.hero{background:linear-gradient(180deg,#EFF6FF,#FFFFFF 60%);padding-block:4.2rem 3.5rem;text-align:center}
+.hero-inner{max-width:820px;margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:#DBEAFE;color:var(--trust-deep);font-size:.85rem;font-weight:700;padding:.35rem .95rem;border-radius:999px}
+h1{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.15rem);line-height:1.16;letter-spacing:-.01em;margin:1rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:36em;margin-inline:auto}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin-top:1.6rem}
+.proof-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.9rem;margin-top:1.9rem}
+.avatars{display:flex;padding-left:10px}
+.avatars span{width:44px;height:44px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.88rem;margin-left:-10px}
+.a1{background:linear-gradient(135deg,#2563EB,#7C3AED)}
+.a2{background:linear-gradient(135deg,#0EA5E9,#2563EB)}
+.a3{background:linear-gradient(135deg,#16A34A,#0D9488)}
+.a4{background:linear-gradient(135deg,#F59E0B,#DC2626)}
+.a5{background:linear-gradient(135deg,#7C3AED,#DB2777)}
+.stars{display:inline-flex;gap:2px}
+.stars svg{fill:var(--star-color)}
+.proof-row .score{font-size:.92rem;font-weight:600;color:var(--muted)}
+/* Logo 信任墙 */
+.logos{list-style:none;display:flex;flex-wrap:wrap;gap:.8rem 2.2rem;justify-content:center;align-items:center;margin-top:2.4rem}
+.logos li{height:var(--logo-height);display:flex;align-items:center;font-family:var(--font-display);font-weight:800;letter-spacing:.08em;font-size:1.05rem;color:#6B7280;filter:grayscale(1);transition:color .2s ease,filter .2s ease}
+.logos li:hover{color:var(--ink);filter:none}
+@media(prefers-reduced-motion:no-preference){
+  .logos li{animation:rise .55s ease backwards}
+  .logos li:nth-child(2){animation-delay:.07s}.logos li:nth-child(3){animation-delay:.14s}
+  .logos li:nth-child(4){animation-delay:.21s}.logos li:nth-child(5){animation-delay:.28s}
+  .logos li:nth-child(6){animation-delay:.35s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+/* 精选证言 */
+.quote-card{max-width:640px;margin:2.4rem auto 0;background:var(--testimonial-bg);border:1px solid var(--line);border-left:var(--blockquote-border);border-radius:12px;padding:1.4rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.1rem;text-align:left}
+.avatar-lg{grid-row:1/3;width:var(--avatar-size);height:var(--avatar-size);border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.35rem;background:linear-gradient(135deg,#1D4ED8,#7C3AED)}
+.quote-card blockquote{font-size:1.05rem;font-weight:600;line-height:1.55}
+.quote-card figcaption{grid-column:2;font-size:.88rem;color:var(--muted);display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+/* 指标行 */
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:2.4rem}
+@media(min-width:760px){.metrics{grid-template-columns:repeat(4,1fr)}}
+.metric{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1rem;box-shadow:var(--shadow)}
+.metric .num,.metric .unit{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,3.5vw,var(--metric-font-size));color:var(--trust);line-height:1.1;font-variant-numeric:tabular-nums}
+.metric p{font-size:.88rem;color:var(--muted);margin-top:.35rem;font-weight:600}
+/* 信息条 */
+.meta{padding-block:1.5rem;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{display:inline-flex;gap:.4rem;background:var(--testimonial-bg);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:700}
+/* 特性卡片 + 迷你证言 */
+.cards{display:grid;gap:1.5rem}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:var(--shadow);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(17,24,39,.1)}
+.icon-box{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;margin-bottom:1rem}
+.ib-b{background:#DBEAFE;color:var(--trust-deep)}
+.ib-p{background:#EDE9FE;color:#6D28D9}
+.ib-g{background:#DCFCE7;color:var(--growth)}
+.card h3{font-size:1.12rem;margin-bottom:.45rem}
+.card>p{color:var(--muted);font-size:.95rem}
+.mini-quote{display:flex;align-items:center;gap:.65rem;margin-top:1.15rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.avatar-sm{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:.82rem;flex:none}
+.mini-quote .who{font-size:.8rem;color:var(--muted);line-height:1.4}
+.mini-quote .who b{display:block;color:var(--ink);font-size:.86rem}
+.stars-s{display:inline-flex;gap:1px;margin-left:auto}
+.stars-s svg{fill:var(--star-color)}
+/* 控件 */
+.control-grid{display:flex;flex-wrap:wrap;gap:2.4rem}
+.control-col{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;min-width:210px}
+.control-col h3{font-size:.98rem}
+.switch-row{display:flex;align-items:center;gap:.7rem}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:999px;background:#D1D5DB;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch:checked{background:var(--growth)}
+.switch:checked::after{transform:translateX(21px)}
+.switch-row label{font-weight:500;font-size:.95rem;margin:0}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;padding:.32rem .7rem;border-radius:999px}
+.badge-trust{background:#DBEAFE;color:var(--trust-deep)}
+.badge-gold{background:#FEF3C7;color:#92400E}
+.badge-roi{background:#DCFCE7;color:var(--growth)}
+/* 表单 */
+.form-wrap{max-width:600px}
+.field{margin-bottom:1rem}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.input,textarea{width:100%;height:48px;border:1.5px solid #D1D5DB;border-radius:10px;padding:.6rem .9rem;font:inherit;color:var(--ink);background:#fff}
+textarea{height:auto;min-height:110px;resize:vertical}
+.input:focus-visible,textarea:focus-visible{outline:3px solid var(--trust);outline-offset:1px;border-color:var(--trust)}
+.form-msg{display:flex;gap:.5rem;align-items:center;margin-top:1rem;background:#DCFCE7;border:1px solid #BBF7D0;color:var(--growth);font-weight:600;padding:.7rem .9rem;border-radius:10px;font-size:.92rem}
+.form-msg[hidden]{display:none}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.swatch .c{height:72px}
+.swatch .t{padding:.6rem .8rem;font-size:.82rem;line-height:1.45}
+.swatch .t b{display:block;font-size:.88rem}
+.swatch .t code{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 字体级阶 */
+.type-scale{display:grid;gap:1.5rem}
+.type-row{border-bottom:1px solid var(--line);padding-bottom:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.type-row:last-child{border-bottom:0;padding-bottom:0}
+.type-meta{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.t-display{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.12}
+.t-h{font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1.25}
+.t-body{font-size:1.06rem;max-width:38em}
+.t-label{font-size:.84rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+/* 页脚 */
+footer{background:var(--ink);color:#E5E7EB;padding-block:2.6rem}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.brand-light{color:#fff}
+.foot-links{display:flex;gap:1.3rem;flex-wrap:wrap}
+.foot-links a{color:#D1D5DB;text-decoration:none;font-size:.9rem}
+.foot-links a:hover{color:#fff;text-decoration:underline}
+.copyright{font-size:.85rem;color:#9CA3AF}
+.gen{font-size:.8rem;color:#9CA3AF;margin-top:.3rem}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="st" d="M12 2.6l2.9 5.9 6.5 1-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.5l6.5-1z"/></defs></svg>
+<header class="site-header" id="top">
+  <nav class="nav container" aria-label="主导航">
+    <a class="brand" href="#top"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#st" fill="currentColor"/></svg>社会认同导向</a>
+    <div class="nav-links">
+      <a href="#features">口碑要素</a><a href="#controls">控件</a><a href="#form">领取案例</a><a href="#palette">配色</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#form">免费试用</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="首屏">
+    <div class="container hero-inner">
+      <p class="eyebrow"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M17 14.8c2 .6 3.1 2 3.5 4.2"/></svg>12,000+ 团队的共同选择</p>
+      <h1>别只听我们说，<br>听听客户怎么讲</h1>
+      <p class="lead">社会认同导向风格把证言、评分、客户 Logo 与增长数字放在最显眼的位置——因为「别人都在用、都说好」，就是最有力的销售话术。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="#form">免费试用 14 天</a>
+        <a class="btn btn-secondary btn-lg" href="#features">查看全部评价</a>
+      </div>
+      <div class="proof-row">
+        <span class="avatars" aria-hidden="true"><span class="a1">曦</span><span class="a2">岚</span><span class="a3">远</span><span class="a4">舟</span><span class="a5">一</span></span>
+        <span class="stars" role="img" aria-label="评分 5 星，满分 5 星"><svg width="18" height="18" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="18" height="18" viewBox="0 0 24 24"><use href="#st"/></svg></span>
+        <span class="score">4.9/5 · 来自 2,341 条真实评价</span>
+      </div>
+      <ul class="logos" aria-label="客户品牌墙">
+        <li>ACME</li><li>NOVA</li><li>北斗数据</li><li>云帆科技</li><li>QUARTZ</li><li>HEXALAB</li>
+      </ul>
+      <figure class="quote-card">
+        <span class="avatar-lg" aria-hidden="true">林</span>
+        <blockquote>「上线第一个月，注册转化率提升了 38%。数字不会说谎，同行的推荐也不会。」</blockquote>
+        <figcaption>林晓 · SaaS 增长负责人<span class="stars-s" role="img" aria-label="评分 5 星，满分 5 星"><svg width="13" height="13" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="13" height="13" viewBox="0 0 24 24"><use href="#st"/></svg></span></figcaption>
+      </figure>
+      <div class="metrics">
+        <div class="metric"><span class="num" data-t="12480">12,480</span><span class="unit">+</span><p>付费团队</p></div>
+        <div class="metric"><span class="num" data-t="98">98</span><span class="unit">%</span><p>年度续费率</p></div>
+        <div class="metric"><span class="num" data-t="4.9" data-d="1">4.9</span><span class="unit">/5</span><p>平均评分</p></div>
+        <div class="metric"><span class="num" data-t="320">320</span><span class="unit">%</span><p>平均投资回报</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>Landing Page · 落地页</span>
+      <span class="chip"><b>年代</b>2020s Modern</span>
+      <span class="chip"><b>复杂度</b>中等 Medium</span>
+      <span class="chip"><b>最适合</b>B2B SaaS · 专业服务 · 成熟品牌</span>
+    </div>
+  </section>
+  <section class="alt" id="features">
+    <div class="container">
+      <h2>让口碑替你完成销售的三要素</h2>
+      <p class="sec-sub">每张卡片底部都挂着一条真实语气的迷你证言——这正是该风格的标志性做法。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="icon-box ib-b"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 12.5h5"/></svg></span>
+          <h3>真实证言前置</h3>
+          <p>带头像与姓名职位的引用，比任何广告词都可信。首屏就让老客户替你说话。</p>
+          <div class="mini-quote">
+            <span class="avatar-sm a2" aria-hidden="true">倩</span>
+            <span class="who"><b>王倩</b>电商运营总监</span>
+            <span class="stars-s" role="img" aria-label="评分 5 星，满分 5 星"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg></span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="icon-box ib-p"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></span>
+          <h3>客户 Logo 信任墙</h3>
+          <p>灰度排布的 6–12 个品牌降低视觉噪音，悬停点亮。行业头部的名字自带说服力。</p>
+          <div class="mini-quote">
+            <span class="avatar-sm a5" aria-hidden="true">默</span>
+            <span class="who"><b>陈默</b>品牌市场负责人</span>
+            <span class="stars-s" role="img" aria-label="评分 5 星，满分 5 星"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg></span>
+          </div>
+        </article>
+        <article class="card">
+          <span class="icon-box ib-g"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 7h6v6"/></svg></span>
+          <h3>数字滚动指标</h3>
+          <p>续费率与客户数在进入视口时滚动攀升。动态的大数字让「增长」变成看得见的事实。</p>
+          <div class="mini-quote">
+            <span class="avatar-sm a3" aria-hidden="true">行</span>
+            <span class="who"><b>李行</b>SaaS 创始人</span>
+            <span class="stars-s" role="img" aria-label="评分 5 星，满分 5 星"><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg><svg width="12" height="12" viewBox="0 0 24 24"><use href="#st"/></svg></span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls" aria-label="按钮与控件">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sec-sub">信任蓝承载行动，金色与绿色为荣誉和增长背书。</p>
+      <div class="control-grid">
+        <div class="control-col">
+          <h3>按钮状态</h3>
+          <button class="btn btn-primary" type="button">主按钮 · 免费试用</button>
+          <button class="btn btn-secondary" type="button">次按钮 · 查看案例</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 稍后再说</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 报名已截止</button>
+        </div>
+        <div class="control-col">
+          <h3>开关</h3>
+          <div class="switch-row">
+            <input type="checkbox" id="sw24" class="switch" checked>
+            <label for="sw24">公开展示我的评价</label>
+          </div>
+        </div>
+        <div class="control-col">
+          <h3>徽章</h3>
+          <span class="badge badge-trust">官方认证客户</span>
+          <span class="badge badge-gold"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><use href="#st" fill="currentColor"/></svg>编辑推荐</span>
+          <span class="badge badge-roi">+320% 投资回报</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="alt" id="form">
+    <div class="container">
+      <h2>领取你所在行业的客户案例</h2>
+      <p class="sec-sub">告诉我们你的行业与关注指标，24 小时内送上 3 份同行的真实成绩单。</p>
+      <form class="form-wrap" data-demo action="#" method="post" novalidate>
+        <div class="field">
+          <label for="f24-name">您的称呼</label>
+          <input class="input" type="text" id="f24-name" name="name" placeholder="例如：赵磊" required>
+        </div>
+        <div class="field">
+          <label for="f24-mail">工作邮箱</label>
+          <input class="input" type="email" id="f24-mail" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="f24-msg">行业与关注指标</label>
+          <textarea id="f24-msg" name="message" placeholder="例如：跨境电商，最关心注册转化率与续费率"></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit">发送案例给我</button>
+        <p class="form-msg" role="status" aria-live="polite" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>提交成功！案例合集正在飞往你的邮箱。</p>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <p class="sec-sub">蓝色建立信任，绿色象征增长，金色只留给星级评分。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#1D4ED8"></div><p class="t"><b>信任蓝</b><code>#1D4ED8</code></p></div>
+        <div class="swatch"><div class="c" style="background:#15803D"></div><p class="t"><b>成长绿</b><code>#15803D</code></p></div>
+        <div class="swatch"><div class="c" style="background:#FBBF24"></div><p class="t"><b>星级金</b><code>#FBBF24</code></p></div>
+        <div class="swatch"><div class="c" style="background:#111827"></div><p class="t"><b>墨黑</b><code>#111827</code></p></div>
+        <div class="swatch"><div class="c" style="background:#4B5563"></div><p class="t"><b>中性灰</b><code>#4B5563</code></p></div>
+        <div class="swatch"><div class="c" style="background:#F9FAFB;border-bottom:1px solid #E5E7EB"></div><p class="t"><b>证言灰白</b><code>#F9FAFB</code></p></div>
+      </div>
+    </div>
+  </section>
+  <section class="alt" id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <p class="sec-sub">Plus Jakarta Sans 让大数字掷地有声，Inter 让证言读来自然。</p>
+      <div class="type-scale">
+        <div class="type-row"><p class="type-meta">显示级 · Plus Jakarta Sans ExtraBold 800 · 40–54px</p><p class="t-display">98% 的客户选择续费</p></div>
+        <div class="type-row"><p class="type-meta">标题 · Plus Jakarta Sans Bold 700 · 28px</p><p class="t-h">让老客户替你完成下一单</p></div>
+        <div class="type-row"><p class="type-meta">正文 · Inter Regular 400 · 17px</p><p class="t-body">头像让引用有了面孔，星级让满意有了刻度，滚动的数字让增长有了速度——社会认同就是把「口碑」翻译成视觉证据。</p></div>
+        <div class="type-row"><p class="type-meta">标签 · Inter Bold 700 · 13px · 加宽字距</p><p class="t-label">真实证言 · 星级评分 · 增长指标</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand brand-light" href="#top"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><use href="#st" fill="#FBBF24"/></svg>社会认同导向</a>
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="#features">口碑要素</a><a href="#controls">控件</a><a href="#form">领取案例</a><a href="#type">字体级阶</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="copyright">© 2026 社会认同导向 Social Proof-Focused · 风格演示页 · 仅供设计学习参考</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 24 生成</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var nums=document.querySelectorAll('.num[data-t]');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce||!nums.length){}
+  else{
+    var fmt=function(v,d){return d?v.toFixed(d):Math.round(v).toLocaleString('zh-CN')};
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting)return;
+        io.unobserve(e.target);
+        var el=e.target,t=parseFloat(el.dataset.t),d=parseInt(el.dataset.d||'0',10),s=null;
+        var step=function(now){
+          if(s===null)s=now;
+          var p=Math.min(1,(now-s)/1300);
+          p=1-Math.pow(1-p,3);
+          el.textContent=fmt(t*p,d);
+          if(p<1)requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      });
+    },{threshold:.4});
+    nums.forEach(function(n){n.textContent=fmt(0,parseInt(n.dataset.d||'0',10));io.observe(n);});
+  }
+  document.querySelectorAll('form[data-demo]').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var m=form.querySelector('.form-msg');
+      if(m)m.hidden=false;
+      form.reset();
+    });
+  });
+})();
+</script>
+</body>
+</html>

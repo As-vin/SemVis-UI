@@ -1,0 +1,84 @@
+1|general|01-minimalism-swiss.html|极简主义与瑞士风格|Minimalism & Swiss Style|#111111|#FFFFFF|#F2F1ED|#111111|#111111|#B38B6D|0|flat
+2|general|02-neumorphism.html|新拟态|Neumorphism|#89B4DC|#E0E5EC|#E0E5EC|#3D4852|#6C63FF|#C8E0F4|14|soft
+3|general|03-glassmorphism.html|玻璃拟态|Glassmorphism|#0080FF|linear-gradient(135deg,#0062E6,#8B00FF 55%,#FF1493)|rgba(255,255,255,.22)|#FFFFFF|#FFFFFF|#20B2AA|14|glass
+4|general|04-brutalism.html|野兽派|Brutalism|#FF0000|#FFFFFF|#FFFF00|#000000|#FF0000|#0000FF|0|hard
+5|general|05-3d-hyperrealism.html|3D 与超写实|3D & Hyperrealism|#0A2A54|linear-gradient(160deg,#001F3F,#123B66)|#16457A|#F2E4B8|#FFD700|#C0C0C0|12|depth
+6|general|06-vibrant-block.html|高饱和分块|Vibrant & Block-based|#00C853|#101014|#1E1E28|#FFFFFF|#39FF14|#FF1493|12|flat
+7|general|07-dark-mode-oled.html|深色模式(OLED)|Dark Mode (OLED)|#121212|#000000|#121212|#E0E0E0|#39FF14|#0080FF|10|neon
+8|general|08-accessible-ethical.html|无障碍与伦理设计|Accessible & Ethical|#1E40AF|#FFFFFF|#EEF2F7|#0B1B34|#1E40AF|#059669|8|flat
+9|general|09-claymorphism.html|黏土拟态|Claymorphism|#F58AA0|#FFF1EC|#FFFFFF|#5B4B57|#FDBCB4|#ADD8E6|20|clay
+10|general|10-aurora-ui.html|极光 UI|Aurora UI|#8B00FF|linear-gradient(120deg,#0080FF,#8B00FF 45%,#FF1493 80%,#20B2AA)|rgba(255,255,255,.16)|#FFFFFF|#FFFFFF|#FF1493|14|gradient
+11|general|11-retro-futurism.html|复古未来主义|Retro-Futurism|#FF006E|#1A1A2E|#262147|#E4E0FF|#FF006E|#00FFFF|6|neon
+12|general|12-flat-design.html|扁平化设计|Flat Design|#2196F3|#FFFFFF|#F3F4F6|#111827|#2196F3|#FF7043|4|flat
+13|general|13-skeuomorphism.html|拟物化|Skeuomorphism|#8B4513|linear-gradient(160deg,#6B4A2E,#3E2A17)|#7C572F|#F5E9D9|#C9A05C|#8B5A2B|10|depth
+14|general|14-liquid-glass.html|液态玻璃|Liquid Glass|#FF1493|linear-gradient(120deg,#FF1493,#8B00FF 45%,#00FFFF)|rgba(255,255,255,.2)|#FFFFFF|#FFFFFF|#FFD1EC|18|glass
+15|general|15-motion-driven.html|动效驱动|Motion-Driven|#22C55E|#0F1117|#1A1E29|#FFFFFF|#22C55E|#F43F5E|12|flat
+16|general|16-micro-interactions.html|微交互|Micro-interactions|#F59E0B|#FFFFFF|#F5F6F8|#1A1D23|#F59E0B|#22C55E|10|flat
+17|general|17-inclusive-design.html|包容性设计|Inclusive Design|#1E3A8A|#FFFFFF|#EEF2F7|#0B1B34|#1E3A8A|#B45309|8|flat
+18|general|18-zero-interface.html|零界面|Zero Interface|#B38B6D|#FAFAFA|#F5F1E8|#33322E|#B38B6D|#9AB79A|12|flat
+19|general|19-soft-ui-evolution.html|进化柔性 UI|Soft UI Evolution|#5AA9D6|#EDF2F8|#FFFFFF|#26323F|#5AA9D6|#F2A7BB|10|soft
+20|landing|20-hero-centric.html|主视觉优先|Hero-Centric Design|#4F46E5|linear-gradient(135deg,#312E81,#4F46E5)|rgba(255,255,255,.14)|#FFFFFF|#FACC15|#C7D2FE|12|gradient
+21|landing|21-conversion-optimized.html|转化优化|Conversion-Optimized|#EF4444|#FFFFFF|#F8FAFC|#0F172A|#EF4444|#4F46E5|10|flat
+22|landing|22-feature-rich.html|功能富展示|Feature-Rich Showcase|#8B5CF6|#FFFFFF|#F5F3FF|#1E1B4B|#8B5CF6|#22C55E|12|flat
+23|landing|23-minimal-direct.html|极简直达|Minimal & Direct|#1A1A1A|#FFFFFF|#FAFAFA|#1A1A1A|#1A1A1A|#C9C9C4|4|flat
+24|landing|24-social-proof.html|社会认同导向|Social Proof-Focused|#2563EB|#F8FAFC|#FFFFFF|#0F172A|#2563EB|#FBBF24|12|flat
+25|landing|25-interactive-demo.html|交互式产品演示|Interactive Product Demo|#2563EB|#FFFFFF|#EFF6FF|#0F172A|#2563EB|#10B981|12|flat
+26|landing|26-trust-authority.html|信任与权威|Trust & Authority|#003366|#F6F8FB|#FFFFFF|#102A43|#1E40AF|#D4AF37|10|flat
+27|landing|27-storytelling.html|叙事驱动|Storytelling-Driven|#E0791F|linear-gradient(140deg,#B4530A,#7C3AED)|rgba(255,255,255,.16)|#FFFFFF|#FDE68A|#E9D5FF|14|gradient
+28|bi|28-data-dense-dashboard.html|高密度数据看板|Data-Dense Dashboard|#16A34A|#F5F5F5|#FFFFFF|#333333|#22C55E|#EF4444|6|flat
+29|bi|29-heatmap.html|热力图风格|Heat Map & Heatmap Style|#EF4444|#FFFFFF|#F1F5F9|#111827|#0080FF|#FF3B30|6|flat
+30|bi|30-executive-dashboard.html|高管看板|Executive Dashboard|#16A34A|#FFFFFF|#F8FAFC|#0F2A43|#22C55E|#F59E0B|10|flat
+31|bi|31-realtime-monitoring.html|实时监控|Real-Time Monitoring|#DC2626|#0B1220|#131E33|#E2E8F0|#22C55E|#EF4444|8|neon
+32|bi|32-drilldown-analytics.html|下钻分析|Drill-Down Analytics|#3B82F6|#FFFFFF|#F5F7FA|#1F2937|#3B82F6|#8B5CF6|8|flat
+33|bi|33-comparative-analysis.html|对比分析看板|Comparative Analysis Dashboard|#8B5CF6|#FFFFFF|#F8FAFC|#111827|#3B82F6|#F97316|8|flat
+34|bi|34-predictive-analytics.html|预测分析|Predictive Analytics|#6366F1|#FFFFFF|#F5F3FF|#111827|#8B5CF6|#6366F1|10|flat
+35|bi|35-user-behavior.html|用户行为分析|User Behavior Analytics|#3B82F6|#FFFFFF|#F0FDF4|#111827|#22C55E|#3B82F6|10|flat
+36|bi|36-financial-dashboard.html|财务看板|Financial Dashboard|#16A34A|#FFFFFF|#F8FAFC|#003366|#22C55E|#EF4444|8|flat
+37|bi|37-sales-intelligence.html|销售智能看板|Sales Intelligence Dashboard|#D4A017|#FFFFFF|#FFFBEB|#111827|#D4A017|#3B82F6|10|flat
+38|general|38-neubrutalism.html|新野兽派|Neubrutalism|#F5C400|#FFFDF5|#FFEB3B|#000000|#FF5252|#2196F3|0|hard
+39|general|39-bento-box-grid.html|便当盒网格|Bento Box Grid|#111111|#F5F5F7|#FFFFFF|#1D1D1F|#0071E3|#A855F7|18|flat
+40|general|40-y2k.html|Y2K 千禧美学|Y2K Aesthetic|#FF69B4|linear-gradient(135deg,#FF69B4,#00FFFF)|rgba(255,255,255,.4)|#3D0A40|#9400D3|#FF69B4|16|gradient
+41|general|41-cyberpunk-ui.html|赛博朋克 UI|Cyberpunk UI|#00C853|#0D0D0D|#151522|#C8FFC8|#00FF66|#FF00FF|2|neon
+42|general|42-organic-biophilic.html|有机亲生物|Organic Biophilic|#228B22|#F5F5DC|#FFFFFF|#2F3B2F|#228B22|#87CEEB|18|flat
+43|general|43-ai-native.html|AI 原生 UI|AI-Native UI|#6366F1|#FFFFFF|#F9FAFB|#111827|#6366F1|#10B981|12|flat
+44|general|44-memphis.html|孟菲斯设计|Memphis Design|#E85BB0|#FFF9F0|#FFCE5C|#22223A|#FF71CE|#6A7BB4|8|hard
+45|general|45-vaporwave.html|蒸汽波|Vaporwave|#C13BD0|linear-gradient(180deg,#FF71CE,#B967FF 55%,#01CDFE)|rgba(20,10,40,.3)|#FFFFFF|#05FFA1|#FFF6A9|8|gradient
+46|general|46-dimensional-layering.html|维度分层|Dimensional Layering|#6366F1|#F4F5F7|#FFFFFF|#172B4D|#6366F1|#A5B4FC|12|depth
+47|general|47-exaggerated-minimalism.html|夸张极简|Exaggerated Minimalism|#111111|#FFFFFF|#F5F5F5|#000000|#FF4D00|#000000|0|mono
+48|general|48-kinetic-typography.html|动态排版|Kinetic Typography|#8B5CF6|#14101F|#201936|#FFFFFF|#8B5CF6|#06B6D4|10|gradient
+49|general|49-parallax-storytelling.html|视差叙事|Parallax Storytelling|#4A7B7C|linear-gradient(180deg,#1B2845,#4A7B7C)|rgba(255,255,255,.13)|#EAF2F2|#9AD1D4|#F2E8CF|12|gradient
+50|general|50-swiss-modernism-2.html|瑞士现代主义 2.0|Swiss Modernism 2.0|#E30613|#FFFFFF|#F5F5F5|#000000|#E30613|#000000|0|flat
+51|general|51-hud-scifi-fui.html|HUD 科幻界面|HUD / Sci-Fi FUI|#00B8B8|#030A12|rgba(0,255,255,.07)|#9FF7FF|#00FFFF|#0080FF|0|neon
+52|general|52-pixel-art.html|像素艺术|Pixel Art|#E60012|#1A1C2C|#29366F|#FFFFFF|#E60012|#FFD700|0|pixel
+53|general|53-bento-grids.html|便当网格|Bento Grids|#111111|#F5F5F7|#FFFFFF|#1D1D1F|#1D1D1F|#86868B|20|flat
+55|general|55-spatial-ui-visionos.html|空间 UI（VisionOS）|Spatial UI (VisionOS)|#5E6AD2|linear-gradient(135deg,#3B4B8C,#7B5EA7 60%,#2E6073)|rgba(255,255,255,.28)|#FFFFFF|#FFFFFF|#C9D4FF|20|glass
+56|general|56-eink-paper.html|电子墨水/纸感|E-Ink / Paper|#1A1A1A|#FDFBF7|#FFFFFF|#1A1A1A|#1A1A1A|#FFEE58|2|paper
+57|general|57-genz-chaos.html|Z 世代混沌/极繁主义|Gen Z Chaos / Maximalism|#C400C4|#FDF2FF|#FFFF00|#111111|#FF00FF|#0000FF|6|hard
+58|general|58-biomimetic-2.html|仿生/有机 2.0|Biomimetic / Organic 2.0|#00C853|#001E3C|#0A3A50|#D9FBF2|#00FF41|#FF7F50|24|neon
+59|general|59-anti-polish-raw.html|反精致/生涩美学|Anti-Polish / Raw Aesthetic|#B08D57|#FAFAF8|#FFFFFF|#1A1A1A|#FF4D4D|#C4A77D|4|paper
+60|general|60-tactile-deformable.html|触感数字/可形变 UI|Tactile Digital / Deformable UI|#FF6FB0|#FDF6FB|#FFFFFF|#3A2B3F|#FF9ECD|#87CEEB|22|clay
+61|general|61-nature-distilled.html|自然提纯|Nature Distilled|#C67B5C|#F5F0E1|#FFFFFF|#4A3B2E|#C67B5C|#6B7B3C|14|flat
+62|general|62-interactive-cursor.html|交互光标设计|Interactive Cursor Design|#6366F1|#0E0E12|#18181F|#F2F2F5|#6366F1|#EC4899|12|neon
+63|general|63-voice-first.html|语音优先多模态|Voice-First Multimodal|#6B8FAF|#FAFAFA|#FFFFFF|#2F3A4A|#6B8FAF|#9B8FBB|16|flat
+64|general|64-3d-product-preview.html|3D 产品预览|3D Product Preview|#2563EB|#F5F5F5|#FFFFFF|#1A1A1A|#3B82F6|#D97706|14|depth
+65|general|65-gradient-mesh.html|网格渐变/极光进化|Gradient Mesh / Aurora Evolved|#C400C4|linear-gradient(120deg,#00E5FF,#FF00FF 45%,#0066FF 75%,#00FF66)|rgba(11,8,23,.45)|#FFFFFF|#FFFF00|#B7FFE0|16|gradient
+66|general|66-editorial-magazine.html|编辑网格/杂志|Editorial Grid / Magazine|#111111|#FFFFFF|#F7F7F5|#000000|#B91C1C|#000000|0|paper
+67|general|67-chromatic-aberration.html|色差/RGB 分离|Chromatic Aberration / RGB Split|#FF0000|#000000|#101010|#FFFFFF|#FF2D2D|#00FFFF|4|neon
+68|general|68-vintage-analog.html|复古胶片|Vintage Analog / Retro Film|#C08A4A|#F5E6C8|#FBF3E2|#4A3B2A|#D4A574|#4A7B7C|8|paper
+69|mobile|69-bauhaus.html|包豪斯|Bauhaus|#D02020|#F0F0F0|#FFFFFF|#121212|#D02020|#F0C020|0|hard
+70|mobile|70-minimalist-monochrome.html|极简黑白|Minimalist Monochrome|#111111|#FFFFFF|#FFFFFF|#000000|#000000|#525252|0|mono
+71|mobile|71-modern-dark-cinema.html|现代深色（影院移动端）|Modern Dark (Cinema Mobile)|#5E6AD2|linear-gradient(180deg,#0A0A0F,#020203)|rgba(255,255,255,.06)|#EDEDEF|#5E6AD2|#8A8F98|16|glass
+72|mobile|72-saas-mobile.html|SaaS 移动端（高科技精品）|SaaS Mobile|#0052FF|#FAFAFA|#FFFFFF|#0F172A|#0052FF|#4D7CFF|16|flat
+73|mobile|73-terminal-cli.html|终端命令行（移动端）|Terminal CLI (Mobile)|#1FB800|#050505|#0A0F0A|#33FF00|#33FF00|#FFB000|0|term
+74|mobile|74-kinetic-brutalism.html|动态野兽派（移动端）|Kinetic Brutalism (Mobile)|#B5B700|#09090B|#18181B|#FAFAFA|#DFE104|#52525B|0|hard
+75|mobile|75-flat-mobile.html|扁平移动端（触控优先）|Flat Design Mobile (Touch-First)|#3B82F6|#FFFFFF|#F3F4F6|#111827|#3B82F6|#10B981|8|flat
+76|mobile|76-material-you.html|Material You（MD3 移动端）|Material You (MD3 Mobile)|#6750A4|#FFFBFE|#F3EDF7|#1C1B1F|#6750A4|#E8DEF8|24|flat
+77|mobile|77-neo-brutalism.html|新野兽派（移动端）|Neo Brutalism (Mobile)|#FF6B6B|#FFFDF5|#FFFFFF|#000000|#FF6B6B|#FFD93D|0|hard
+78|mobile|78-bold-typography.html|粗体排版（移动海报）|Bold Typography (Mobile Poster)|#FF3D00|#0A0A0A|#1A1A1A|#FAFAFA|#FF3D00|#737373|0|mono
+79|mobile|79-academia.html|学院派（移动端）|Academia (Scholarly Mobile)|#C9A962|#1C1714|#251E19|#E8DFD4|#C9A962|#8B2635|6|paper
+80|mobile|80-cyberpunk-hud.html|赛博朋克移动 HUD|Cyberpunk Mobile HUD|#00C070|#0A0A0F|#12121A|#E0E0E0|#00FF88|#FF00FF|0|neon
+81|mobile|81-bitcoin-defi.html|比特币 DeFi（移动端）|Bitcoin DeFi (Mobile)|#F7931A|#030304|#0F1115|#FFFFFF|#F7931A|#FFD600|16|neon
+82|mobile|82-claymorphism-mobile.html|黏土拟态（移动端）|Claymorphism (Mobile)|#7C3AED|#F4F1FA|#FFFFFF|#332F3A|#7C3AED|#DB2777|24|clay
+83|mobile|83-enterprise-saas.html|企业级 SaaS（移动端）|Enterprise SaaS (Mobile)|#4F46E5|#F8FAFC|#FFFFFF|#0F172A|#4F46E5|#7C3AED|14|flat
+84|mobile|84-sketch-handdrawn.html|手绘草图（移动端）|Sketch Hand-Drawn (Mobile)|#FF4D4D|#FDFBF7|#FFFFFF|#2D2D2D|#FF4D4D|#FFF9C4|10|paper
+85|mobile|85-neumorphism-mobile.html|新拟态（移动端）|Neumorphism (Mobile)|#6C63FF|#E0E5EC|#E0E5EC|#3D4852|#6C63FF|#D1D9E6|16|soft

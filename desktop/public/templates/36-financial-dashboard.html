@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>36 财务看板 · 风格演示</title>
+<meta name="description" content="面向财务报告的看板风格：深蓝信任基调、现金流瀑布图、预算差异着色、合计行与审计追踪，AAA 级对比度。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --currency-symbol:"¥"; --decimal-places:2;
+  --profit-color:#22C55E; --loss-color:#EF4444; --variance-threshold:10%;
+  --profit-ink:#166534; --loss-ink:#B91C1C; --trust:#003366; --trust-2:#0B4A8B;
+  --table-header-bg:#F3F4F6;
+  --bg:#F7F8FA; --panel:#FFFFFF; --line:#E5E7EB; --ink:#111827; --ink-2:#374151; --ink-3:#4B5563;
+  --radius:10px; --shadow:0 1px 2px rgba(17,24,39,.06),0 6px 20px rgba(17,24,39,.06);
+  --font-body:"Inter",-apple-system,"Segoe UI",sans-serif; --font-num:"IBM Plex Mono",ui-monospace,monospace;
+  --dur:200ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--trust-2);outline-offset:2px;border-radius:3px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+section{padding:2.4rem 0}
+.sec-head{margin-bottom:1.5rem}
+.sec-head h2{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:700;color:var(--trust)}
+.sec-head p{color:var(--ink-2);font-size:.9375rem;margin-top:.25rem}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+/* 导航 */
+header{background:var(--trust);color:#fff;position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;gap:1rem;min-height:60px;flex-wrap:wrap;padding:.5rem 0}
+.brand{display:flex;align-items:center;gap:.55rem;font-weight:700;margin-right:auto}
+.brand .logo{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.nav ul{display:flex;gap:1.15rem;list-style:none;flex-wrap:wrap}
+.nav ul a{font-size:.9rem;color:#D6E4F5;padding:.3rem .15rem;border-bottom:2px solid transparent;transition:color var(--dur) var(--ease)}
+.nav ul a:hover{color:#fff;border-color:#8FBFEA}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:42px;padding:.55rem 1.2rem;font:inherit;font-size:.9375rem;font-weight:600;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background-color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.btn-primary{background:var(--trust);color:#fff}
+.btn-primary:hover{background:var(--trust-2);box-shadow:0 6px 16px rgba(0,51,102,.3)}
+header .btn-primary{background:#fff;color:var(--trust)}
+header .btn-primary:hover{background:#E3EEF9;box-shadow:none}
+.btn-secondary{background:var(--panel);color:var(--trust);border-color:#9DB8D4}
+.btn-secondary:hover{background:#EFF5FB;border-color:var(--trust-2)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{background:#E5E7EB;color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{background:#E5E7EB;color:#9CA3AF;cursor:not-allowed;box-shadow:none;transform:none}
+/* Hero */
+.hero{padding:3rem 0 2.4rem;background:linear-gradient(180deg,#EBF1F8,var(--bg))}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2rem;align-items:start}
+.eyebrow{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--trust);background:#D8E6F5;padding:4px 10px;border-radius:4px}
+.hero h1{font-size:clamp(1.9rem,4.6vw,2.9rem);font-weight:800;margin:.9rem 0 1rem;color:var(--trust)}
+.hero p.lead{color:var(--ink-2);max-width:30em;margin-bottom:1.5rem}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1.5rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--trust);border-radius:8px;padding:.8rem .9rem}
+.kpi .k-l{font-size:.75rem;color:var(--ink-3);letter-spacing:.04em}
+.kpi .k-v{font-family:var(--font-num);font-size:1.15rem;font-weight:600;margin-top:.15rem}
+.kpi .k-d{display:inline-flex;align-items:center;gap:3px;font-size:.72rem;font-weight:700;margin-top:.2rem}
+.kpi .k-d svg{width:10px;height:10px}
+.up{color:var(--profit-ink)} .down{color:var(--loss-ink)}
+/* 瀑布图 */
+.board{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem;min-width:0}
+.board h3{font-size:1rem;margin-bottom:.35rem;color:var(--trust)}
+.board .sub{font-size:.78rem;color:var(--ink-3);margin-bottom:1rem}
+.wf{display:flex;align-items:flex-end;gap:2.5%;height:200px;border-bottom:2px solid #D1D5DB;padding:0 .25rem}
+.wf .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-width:0}
+.wf .val{font-family:var(--font-num);font-size:.68rem;font-weight:600;text-align:center;margin-bottom:3px;white-space:nowrap}
+.wf .bar{border-radius:3px 3px 0 0;margin-bottom:var(--o,0);height:var(--h);transform-origin:bottom;animation:rise .7s var(--ease) both}
+.wf .base{background:var(--trust)}
+.wf .minus{background:var(--loss-color)}
+.wf .plus{background:var(--profit-color)}
+@keyframes rise{from{transform:scaleY(0)}}
+.wf-x{display:flex;gap:2.5%;padding-top:.5rem;font-size:.72rem;color:var(--ink-3);text-align:center}
+.wf-x span{flex:1;min-width:0}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.78rem;color:var(--ink-2);margin-top:.75rem}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:.3rem}
+/* 预算表 */
+.table-wrap{overflow:auto;max-height:280px;margin-top:1.1rem;border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;min-width:460px}
+caption{text-align:left;font-size:.8rem;color:var(--ink-3);padding:.5rem .7rem;background:#FAFBFC}
+th{position:sticky;top:0;background:var(--table-header-bg);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-2);text-align:right;padding:.55rem .7rem;border-bottom:1px solid #D1D5DB;z-index:1}
+th:first-child,td:first-child{text-align:left}
+td{padding:.5rem .7rem;border-bottom:1px solid #F3F4F6;text-align:right}
+td.n{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:#EBF1F8;border-top:2px solid var(--trust);color:var(--trust)}
+.var-ok{color:var(--profit-ink);font-weight:600}
+.var-bad{color:var(--loss-ink);font-weight:600}
+/* 信息条 */
+.meta ul{display:flex;flex-wrap:wrap;gap:.6rem;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:.45rem .95rem;font-size:.82rem;color:var(--ink-2)}
+.chip b{color:var(--trust);font-weight:600}
+.chip .dot{width:8px;height:8px;border-radius:2px;background:var(--trust)}
+/* 特性卡片 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--trust);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem;transition:box-shadow var(--dur) var(--ease),transform var(--dur) var(--ease)}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,51,102,.14)}
+.card .ico{display:grid;place-items:center;width:42px;height:42px;border-radius:8px;margin-bottom:.9rem;background:#D8E6F5;color:var(--trust)}
+.card:nth-child(2) .ico{background:#DCFCE7;color:var(--profit-ink)}
+.card:nth-child(3) .ico{background:#FEE2E2;color:var(--loss-ink)}
+.card h3{font-size:1.05rem;margin-bottom:.4rem}
+.card p{font-size:.9rem;color:var(--ink-2)}
+/* 控件 */
+.ctl-row{display:flex;align-items:center;gap:1rem 1.4rem;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem}
+.switch{display:inline-flex;align-items:center;gap:.6rem;font-size:.9rem;font-weight:500;cursor:pointer}
+.switch input{appearance:none;width:46px;height:26px;border-radius:999px;background:#9CA3AF;position:relative;cursor:pointer;margin:0;transition:background-color var(--dur) var(--ease)}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(17,24,39,.35);transition:transform var(--dur) var(--ease)}
+.switch input:checked{background:var(--trust)}
+.switch input:checked::after{transform:translateX(20px)}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;padding:4px 9px;border-radius:4px}
+.badge.audit{color:var(--trust);background:#D8E6F5;border:1px solid #B7CFE8}
+.badge.p{color:var(--profit-ink);background:#DCFCE7}
+.badge.l{color:var(--loss-ink);background:#FEE2E2}
+/* 表单 */
+.form-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.5rem;max-width:720px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.field{display:flex;flex-direction:column;gap:.4rem}
+.field.full{grid-column:1/-1}
+label{font-size:.85rem;font-weight:600;color:var(--ink)}
+input[type=text],input[type=email],textarea{font:inherit;font-size:.95rem;padding:.6rem .8rem;border:1px solid #9CA3AF;border-radius:7px;background:#fff;color:var(--ink);width:100%;transition:border-color var(--dur) var(--ease)}
+input::placeholder,textarea::placeholder{color:#6B7280}
+input:hover,textarea:hover{border-color:var(--ink-3)}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--trust-2);outline-offset:1px;border-color:var(--trust-2)}
+textarea{min-height:104px;resize:vertical}
+.hint{font-size:.78rem;color:var(--ink-3)}
+/* 配色板 */
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.swatch .c{height:76px}
+.swatch .t{padding:.6rem .75rem;font-size:.8rem;display:flex;justify-content:space-between;gap:.5rem}
+.swatch .t code{font-family:var(--font-num);color:var(--ink-3)}
+/* 字体级阶 */
+.type-list{display:grid;gap:1rem}
+.type-row{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;display:grid;grid-template-columns:210px minmax(0,1fr);gap:.75rem;align-items:baseline}
+.type-row .spec{font-size:.78rem;color:var(--ink-3);font-family:var(--font-num)}
+.t-display{font-family:var(--font-num);font-size:clamp(1.9rem,4.3vw,2.6rem);font-weight:600;letter-spacing:-.01em;color:var(--trust)}
+.t-heading{font-size:1.5rem;font-weight:700;color:var(--trust)}
+.t-body{font-size:1rem;color:var(--ink-2)}
+.t-label{font-family:var(--font-num);font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--trust-2)}
+/* 页脚 */
+footer{background:var(--trust);color:#C9DCF0;margin-top:2rem;padding:2rem 0}
+footer .cols{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+footer .f-brand{display:flex;align-items:center;gap:.5rem;color:#fff;font-weight:700}
+footer nav{display:flex;gap:1.1rem;flex-wrap:wrap;font-size:.88rem}
+footer a:hover{color:#fff;text-decoration:underline}
+footer .gen{margin-top:1.1rem;font-size:.8rem;color:#8FB4D9}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.type-row{grid-template-columns:1fr;gap:.2rem}.kpis{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9.5 21v-6h5v6"/></svg></span>财务看板</a>
+    <ul>
+      <li><a href="#features">能力</a></li>
+      <li><a href="#controls">控件</a></li>
+      <li><a href="#palette">配色</a></li>
+      <li><a href="#type">字体</a></li>
+    </ul>
+    <button class="btn btn-primary" type="button">导出报表</button>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">BI / Analytics · No.36</span>
+        <h1>每一分钱，都有来处与去向</h1>
+        <p class="lead">深蓝信任基调 + 等宽数字栅格：营收、成本、利润在瀑布图中层层核对，预算差异自动着色，审计留痕完整可查。</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" type="button">查看损益表</button>
+          <button class="btn btn-secondary" type="button">预算对比</button>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k-l">本月营收</div><div class="k-v num" data-count="4860000">¥4,860,000.00</div><span class="k-d up"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10V2m0 0L2.8 5.2M6 2l3.2 3.2"/></svg>同比 +8.6%</span></div>
+          <div class="kpi"><div class="k-l">净利率</div><div class="k-v num">25.93%</div><span class="k-d up"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 10V2m0 0L2.8 5.2M6 2l3.2 3.2"/></svg>+1.2pp</span></div>
+          <div class="kpi"><div class="k-l">经营现金流</div><div class="k-v num">¥1,120,000.00</div><span class="k-d down"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 2v8m0 0L2.8 6.8M6 10l3.2-3.2"/></svg>-3.4%</span></div>
+        </div>
+      </div>
+      <div class="board">
+        <h3>利润瀑布 · 2026 年 6 月</h3>
+        <p class="sub">单位：万元 · 保留两位小数 · 数据已对账</p>
+        <div class="wf" role="img" aria-label="瀑布图：营收 486 万，减销货成本 212 万得毛利 274 万，减运营费用 128 万、税费 38 万，加其他收益 18 万，净利润 126 万">
+          <div class="col"><span class="val">486.00</span><i class="bar base" style="--h:80%"></i></div>
+          <div class="col"><span class="val down">-212.00</span><i class="bar minus" style="--h:34.9%;--o:45.1%;animation-delay:.1s"></i></div>
+          <div class="col"><span class="val">274.00</span><i class="bar base" style="--h:45.1%;animation-delay:.2s"></i></div>
+          <div class="col"><span class="val down">-128.00</span><i class="bar minus" style="--h:21.1%;--o:24%;animation-delay:.3s"></i></div>
+          <div class="col"><span class="val down">-38.00</span><i class="bar minus" style="--h:6.3%;--o:17.8%;animation-delay:.4s"></i></div>
+          <div class="col"><span class="val up">+18.00</span><i class="bar plus" style="--h:3%;--o:17.8%;animation-delay:.5s"></i></div>
+          <div class="col"><span class="val">126.00</span><i class="bar base" style="--h:20.7%;animation-delay:.6s"></i></div>
+        </div>
+        <div class="wf-x" aria-hidden="true"><span>营收</span><span>销货成本</span><span>毛利</span><span>运营费用</span><span>税费</span><span>其他收益</span><span>净利润</span></div>
+        <p class="legend"><span><i style="background:var(--trust)"></i>小计 / 合计</span><span><i style="background:var(--loss-color)"></i>支出减项</span><span><i style="background:var(--profit-color)"></i>收益加项</span></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="预算与实际对比表，可滚动">
+          <table>
+            <caption>预算 vs 实际（差异超过 10% 自动标红）</caption>
+            <thead><tr><th scope="col">科目</th><th scope="col">预算</th><th scope="col">实际</th><th scope="col">差异</th></tr></thead>
+            <tbody>
+              <tr><td>市场投放</td><td class="n">80.00</td><td class="n">92.40</td><td class="n var-bad">+15.5%</td></tr>
+              <tr><td>人力成本</td><td class="n">150.00</td><td class="n">147.10</td><td class="n var-ok">-1.9%</td></tr>
+              <tr><td>云服务</td><td class="n">36.00</td><td class="n">38.20</td><td class="n var-ok">+6.1%</td></tr>
+              <tr class="total"><td>合计</td><td class="n">266.00</td><td class="n">277.70</td><td class="n">+4.4%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="wrap">
+      <ul>
+        <li class="chip"><span class="dot" aria-hidden="true"></span>类别 <b>BI / Analytics</b></li>
+        <li class="chip">年代 <b>2020s Modern</b></li>
+        <li class="chip">复杂度 <b>中等</b></li>
+        <li class="chip">对比度 <b>WCAG AAA</b></li>
+        <li class="chip">最适合 <b>财务报告 · 预算监控 · 组合追踪</b></li>
+      </ul>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head"><h2>风格特性</h2><p>财务界面的铁律：精确、可核对、可追溯。</p></div>
+      <div class="cards">
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 19h16M8 15v-4M12 15V8M16 15v-2M20 15V6"/></svg></span>
+          <h3>瀑布分解</h3><p>正负浮动条把净利润的构成层层拆开：藏在“合计”里的每一笔加减都摊在阳光下。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1v22M17 6.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.7 5 3.4 5 1.5 5 3.6-2.2 3-5 3-5-1.1-5-3"/></svg></span>
+          <h3>货币栅格</h3><p>IBM Plex Mono 等宽数字 + 固定两位小数 + 千分位分隔，多行金额小数点严格对齐。</p>
+        </article>
+        <article class="card">
+          <span class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg></span>
+          <h3>差异预警</h3><p>预算差异超过 10% 阈值即标红加粗，配合合计行与审计留痕，复核路径清晰完整。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="controls">
+    <div class="wrap">
+      <div class="sec-head"><h2>按钮与控件</h2><p>财务操作讲究克制：方角、深蓝、明确的禁用态。</p></div>
+      <div class="ctl-row">
+        <button class="btn btn-primary" type="button">生成月报</button>
+        <button class="btn btn-secondary" type="button">导出 Excel</button>
+        <button class="btn btn-ghost" type="button">重置筛选</button>
+        <button class="btn btn-primary" type="button" disabled>对账中…</button>
+        <label class="switch"><input type="checkbox" checked>含税口径</label>
+        <span class="badge audit"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>审计已留痕</span>
+        <span class="badge p">盈利 +126 万</span>
+        <span class="badge l">超支 15.5%</span>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="wrap">
+      <div class="sec-head"><h2>申请报表权限</h2><p>财务数据按最小权限原则开放，申请将记录于审计日志。</p></div>
+      <form class="form-card" action="#" method="post">
+        <div class="form-grid">
+          <div class="field"><label for="fname">申请人姓名</label><input type="text" id="fname" name="fname" placeholder="例：王明"></div>
+          <div class="field"><label for="fmail">企业邮箱</label><input type="email" id="fmail" name="fmail" placeholder="ming.wang@company.com"></div>
+          <div class="field full"><label for="freason">申请理由</label><textarea id="freason" name="freason" placeholder="说明需要访问的报表范围与业务用途，例如：Q3 预算复盘需要查看部门损益明细……"></textarea></div>
+          <div class="field full" style="display:flex;flex-direction:row;align-items:center;gap:1rem">
+            <button class="btn btn-primary" type="submit">提交申请</button>
+            <span class="hint">审批通过后 24 小时内生效，全程可审计</span>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+  <section id="palette">
+    <div class="wrap">
+      <div class="sec-head"><h2>配色板</h2><p>信任深蓝为体，盈亏绿红为用，灰阶为底。</p></div>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#003366"></div><div class="t"><span>信任深蓝</span><code>#003366</code></div></div>
+        <div class="swatch"><div class="c" style="background:#0B4A8B"></div><div class="t"><span>行动蓝</span><code>#0B4A8B</code></div></div>
+        <div class="swatch"><div class="c" style="background:#22C55E"></div><div class="t"><span>盈利绿</span><code>#22C55E</code></div></div>
+        <div class="swatch"><div class="c" style="background:#EF4444"></div><div class="t"><span>亏损红</span><code>#EF4444</code></div></div>
+        <div class="swatch"><div class="c" style="background:#F3F4F6"></div><div class="t"><span>表头灰</span><code>#F3F4F6</code></div></div>
+        <div class="swatch"><div class="c" style="background:#111827"></div><div class="t"><span>正文墨</span><code>#111827</code></div></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="wrap">
+      <div class="sec-head"><h2>字体级阶</h2><p>Inter 承载叙述，IBM Plex Mono 承载金额。</p></div>
+      <div class="type-list">
+        <div class="type-row"><span class="spec">Display · IBM Plex Mono 600 · 42px</span><span class="t-display">¥4,860,000.00</span></div>
+        <div class="type-row"><span class="spec">Heading · Inter 700 · 24px</span><span class="t-heading">2026 年 6 月损益速览</span></div>
+        <div class="type-row"><span class="spec">Body · Inter 400 · 16px</span><span class="t-body">本月净利润 126.00 万元，净利率 25.93%；市场投放超出预算 15.5%，已触发差异预警并进入复核流程。</span></div>
+        <div class="type-row"><span class="spec">Label · IBM Plex Mono 600 · 12px</span><span class="t-label">P&amp;L · FY2026-06 · Audited</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <span class="f-brand"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12"/></svg>财务看板</span>
+      <nav aria-label="页脚导航"><a href="#features">能力</a><a href="#controls">控件</a><a href="#palette">配色</a><a href="#type">字体</a></nav>
+      <span style="font-size:.85rem">© 2026 Finance BI Demo</span>
+    </div>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 36 生成</p>
+  </div>
+</footer>
+<script>
+// 金额数字滚动（尊重系统减弱动效设置；无 JS 时静态显示最终值）
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var el=document.querySelector('[data-count]'); if(!el) return;
+  var target=+el.getAttribute('data-count'), t0=null, fmt=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2});
+  function step(t){ t0=t0||t; var p=Math.min((t-t0)/900,1), e=1-Math.pow(1-p,3);
+    el.textContent='¥'+fmt.format(Math.round(target*e)); if(p<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+})();
+</script>
+</body>
+</html>

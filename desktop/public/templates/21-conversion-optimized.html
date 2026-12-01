@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 转化优化 · 风格演示</title>
+<meta name="description" content="转化优化落地页风格演示：单一主 CTA、首屏表单聚焦、紧迫感元素与信任信号，专为试用注册与线索收集设计。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cta-color:#4F46E5;--cta-hover:#4338CA;
+  --urgency:#B91C1C;--urgency-bg:#FEF2F2;--urgency-ink:#991B1B;
+  --success-color:#22C55E;--success-ink:#166534;--error-color:#EF4444;
+  --ink:#0F172A;--muted:#475569;--line:#E2E8F0;--bg:#FFFFFF;--bg-soft:#F8FAFC;
+  --form-max-width:600px;--input-height:48px;--focus-ring:3px solid #4F46E5;
+  --radius:12px;--shadow:0 20px 45px rgba(15,23,42,.14);
+  --font-body:'Inter','PingFang SC','Microsoft YaHei',sans-serif;
+  --font-display:'Manrope','Inter','PingFang SC','Microsoft YaHei',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg)}
+.container{max-width:1080px;margin-inline:auto;padding-inline:1.25rem}
+section{padding-block:3.75rem}
+h2{font-family:var(--font-display);font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.3;letter-spacing:-.01em}
+.sec-sub{color:var(--muted);max-width:38em;margin:.5rem 0 2rem}
+:focus-visible{outline:var(--focus-ring);outline-offset:2px;border-radius:4px}
+svg{flex:none}
+/* 顶部紧迫通告 + 粘性导航（sticky CTA） */
+.topbar{background:var(--urgency);color:#fff;text-align:center;font-size:.875rem;font-weight:600;padding:.5rem 1rem}
+.topbar strong{font-variant-numeric:tabular-nums;background:rgba(255,255,255,.18);padding:.05rem .5rem;border-radius:6px;margin-left:.3rem}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:1rem;height:64px}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.brand svg{color:var(--cta-color)}
+.nav-links{display:none;gap:1.5rem;margin-left:auto}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.95rem;font-weight:500}
+.nav-links a:hover{color:var(--ink)}
+.nav>.btn{margin-left:auto}
+@media(min-width:760px){.nav-links{display:flex}.nav>.btn{margin-left:0}}
+/* 按钮 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:inherit;font-weight:600;border-radius:10px;border:2px solid transparent;cursor:pointer;text-decoration:none;padding:.7rem 1.4rem;transition:transform .15s ease,background-color .15s ease,color .15s ease}
+.btn-primary{background:var(--cta-color);color:#fff}
+.btn-primary:hover{background:var(--cta-hover);transform:scale(1.03)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:#fff;color:var(--cta-hover);border-color:var(--cta-color)}
+.btn-secondary:hover{background:#EEF2FF}
+.btn-secondary:active{transform:scale(.97)}
+.btn-ghost{background:transparent;color:var(--muted)}
+.btn-ghost:hover{background:var(--bg-soft);color:var(--ink)}
+.btn:disabled{background:#E2E8F0;color:#64748B;border-color:transparent;cursor:not-allowed;transform:none}
+.btn-sm{padding:.45rem 1rem;font-size:.9rem}
+.btn-lg{padding:.85rem 1.6rem;font-size:1.05rem}
+.btn-block{width:100%}
+.spinner{width:18px;height:18px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:none;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.btn.loading .spinner{display:inline-block}
+/* Hero */
+.hero{background:radial-gradient(60% 80% at 80% 0%,#E0E7FF 0%,rgba(224,231,255,0) 60%),linear-gradient(180deg,#EEF2FF,#FFFFFF 72%);padding-block:4rem 3.5rem}
+.hero-grid{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.eyebrow{display:inline-flex;align-items:center;gap:.45rem;background:var(--urgency-bg);color:var(--urgency-ink);font-size:.85rem;font-weight:700;padding:.35rem .85rem;border-radius:999px;border:1px solid #FECACA}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--error-color);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-family:var(--font-display);font-size:clamp(2.1rem,5vw,3.15rem);line-height:1.15;letter-spacing:-.02em;margin:.9rem 0 .8rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:32em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.5rem}
+.trust-row{display:flex;flex-wrap:wrap;gap:.9rem 1.5rem;margin-top:1.9rem}
+.trust-item{display:inline-flex;align-items:center;gap:.45rem;font-size:.88rem;font-weight:600;color:var(--muted)}
+.trust-item svg{color:#15803D}
+/* 首屏聚焦表单卡 */
+.lead-card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:1.7rem;width:100%;max-width:440px;margin-inline:auto}
+.lead-card .urg{display:flex;align-items:center;gap:.5rem;background:var(--urgency-bg);color:var(--urgency-ink);font-size:.85rem;font-weight:700;border-radius:8px;padding:.55rem .8rem;margin-bottom:1.1rem}
+.lead-title{font-family:var(--font-display);font-size:1.35rem;margin-bottom:1rem}
+/* 表单 */
+.field{margin-bottom:1rem}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.4rem}
+.input,textarea{width:100%;height:var(--input-height);border:1.5px solid #CBD5E1;border-radius:10px;padding:.6rem .9rem;font:inherit;color:var(--ink);background:#fff}
+textarea{height:auto;min-height:110px;resize:vertical}
+.input:focus-visible,textarea:focus-visible{outline:var(--focus-ring);outline-offset:1px;border-color:var(--cta-color)}
+.hint{font-size:.8rem;color:var(--muted);margin-top:.55rem}
+.form-msg{display:flex;gap:.5rem;align-items:center;margin-top:1rem;background:#F0FDF4;border:1px solid #BBF7D0;color:var(--success-ink);font-weight:600;padding:.7rem .9rem;border-radius:10px;font-size:.92rem}
+.form-msg[hidden]{display:none}
+.form-msg svg{color:#15803D}
+/* 风格信息条 */
+.meta{background:var(--bg-soft);border-block:1px solid var(--line);padding-block:1.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600;color:var(--muted)}
+.chip b{color:var(--ink);font-weight:700}
+/* 特性卡片 */
+.cards{display:grid;gap:1.5rem}
+@media(min-width:820px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;box-shadow:0 4px 14px rgba(15,23,42,.05);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(15,23,42,.1)}
+.icon-box{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;background:#EEF2FF;color:var(--cta-color);margin-bottom:1rem}
+.card h3{font-size:1.12rem;margin-bottom:.45rem}
+.card p{color:var(--muted);font-size:.95rem}
+/* 控件区 */
+.controls{background:var(--bg-soft)}
+.control-grid{display:flex;flex-wrap:wrap;gap:2.4rem}
+.control-col{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;min-width:210px}
+.control-col h3{font-size:.98rem;color:var(--ink)}
+.switch-row{display:flex;align-items:center;gap:.7rem}
+.switch-row label{margin:0;font-weight:500;font-size:.95rem}
+.switch{appearance:none;-webkit-appearance:none;width:48px;height:27px;border-radius:999px;background:#CBD5E1;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.switch::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.switch:checked{background:var(--success-color)}
+.switch:checked::after{transform:translateX(21px)}
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;padding:.32rem .7rem;border-radius:999px}
+.badge-urgent{background:var(--urgency);color:#fff}
+.badge-trust{background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE}
+.badge-ok{background:#F0FDF4;color:var(--success-ink);border:1px solid #BBF7D0}
+/* 配色板 */
+.palette-sec{background:var(--bg-soft)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem}
+.swatch{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.swatch .c{height:72px}
+.swatch .t{padding:.6rem .8rem;font-size:.82rem;line-height:1.45}
+.swatch .t b{display:block;font-size:.88rem}
+.swatch .t code{color:var(--muted);font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+/* 字体级阶 */
+.type-scale{display:grid;gap:1.5rem}
+.type-row{border-bottom:1px solid var(--line);padding-bottom:1.3rem;display:flex;flex-direction:column;gap:.35rem}
+.type-meta{font-size:.8rem;color:var(--muted);font-weight:600;letter-spacing:.06em}
+.t-display{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.02em}
+.t-h{font-family:var(--font-display);font-weight:700;font-size:1.75rem;line-height:1.25}
+.t-body{font-size:1.06rem;max-width:38em}
+.t-label{font-size:.84rem;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+/* 页脚 */
+footer{background:var(--ink);color:#E2E8F0;padding-block:2.6rem;margin-top:1rem}
+.foot{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;margin-bottom:1.4rem}
+.brand-light{color:#fff}
+.brand-light svg{color:#A5B4FC}
+.foot-links{display:flex;gap:1.3rem;flex-wrap:wrap}
+.foot-links a{color:#CBD5E1;text-decoration:none;font-size:.9rem}
+.foot-links a:hover{color:#fff;text-decoration:underline}
+.copyright{font-size:.85rem;color:#94A3B8}
+.gen{font-size:.8rem;color:#94A3B8;margin-top:.3rem}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header" id="top">
+  <p class="topbar">限时早鸟优惠：年付方案立减 20% · 距结束仅剩 <strong id="countdown">48:00:00</strong></p>
+  <nav class="nav container" aria-label="主导航">
+    <a class="brand" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v5.5l-4 2.5v-8z"/></svg>转化优化</a>
+    <div class="nav-links">
+      <a href="#features">功能亮点</a><a href="#form">立即开始</a><a href="#palette">配色</a><a href="#type">字体</a>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#form">免费开始</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-label="首屏">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>限时优惠进行中 · 名额有限</p>
+        <h1>把每一次访问，<br>变成一次转化</h1>
+        <p class="lead">转化优化风格只做一件事：去掉所有干扰，用高对比的单一 CTA、首屏表单与信任信号，把访客稳稳送到「提交」按钮面前。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#form">立即免费试用</a>
+          <a class="btn btn-secondary btn-lg" href="#features">查看功能亮点</a>
+        </div>
+        <div class="trust-row">
+          <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>SSL 数据加密</span>
+          <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>30 天无理由退款</span>
+          <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>4.9/5 用户评分</span>
+          <span class="trust-item"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><path d="M15.5 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M17 14.8c2 .6 3.1 2 3.5 4.2"/></svg>12,000+ 团队在用</span>
+        </div>
+      </div>
+      <div class="lead-card">
+        <p class="urg"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>仅剩 17 个早鸟名额，折扣随倒计时结束</p>
+        <h2 class="lead-title">免费领取 14 天专业版</h2>
+        <form data-demo action="#" method="post" novalidate>
+          <div class="field">
+            <label for="lead-email">工作邮箱</label>
+            <input class="input" type="email" id="lead-email" name="lead-email" placeholder="you@company.com" required>
+          </div>
+          <button class="btn btn-primary btn-lg btn-block" type="submit"><span class="spinner" aria-hidden="true"></span>立即领取专业版</button>
+          <p class="hint">无需信用卡 · 随时取消 · 绝不发送垃圾邮件</p>
+          <p class="form-msg" role="status" aria-live="polite" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>提交成功！确认邮件已发送，请查收。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <section class="meta" aria-label="风格信息">
+    <div class="container chips">
+      <span class="chip"><b>类别</b>Landing Page · 落地页</span>
+      <span class="chip"><b>年代</b>2020s Modern</span>
+      <span class="chip"><b>复杂度</b>中等 Medium</span>
+      <span class="chip"><b>最适合</b>试用注册 · 线索收集 · 限时促销</span>
+    </div>
+  </section>
+  <section id="features">
+    <div class="container">
+      <h2>为「提交」而设计的三件套</h2>
+      <p class="sec-sub">转化优化风格的视觉语言：一个目标、一点稀缺、一层信任。</p>
+      <div class="cards">
+        <article class="card">
+          <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></span>
+          <h3>单一主 CTA</h3>
+          <p>整页只有一个主行动指令：它可以反复出现，但永远指向同一目标。注意力零分流，点击路径最短。</p>
+        </article>
+        <article class="card">
+          <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>紧迫感元素</h3>
+          <p>倒计时、剩余名额与限时徽章制造合理稀缺，把「以后再说」变成「现在就做」的决定。</p>
+        </article>
+        <article class="card">
+          <span class="icon-box"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.3-7 8.5-4.1-1.2-7-4.3-7-8.5V6z"/><path d="M9.2 12.4l2 2 3.6-4.2"/></svg></span>
+          <h3>信任与社会证明</h3>
+          <p>安全徽章、退款承诺与真实评分紧贴表单出现，在最后一秒打消犹豫，为提交按钮兜底。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="controls" aria-label="按钮与控件">
+    <div class="container">
+      <h2>按钮与控件</h2>
+      <p class="sec-sub">主 CTA 高对比、悬停轻微放大、按压回缩——每个状态都在暗示「可以点」。</p>
+      <div class="control-grid">
+        <div class="control-col">
+          <h3>按钮状态</h3>
+          <button class="btn btn-primary" type="button">主按钮 · 立即试用</button>
+          <button class="btn btn-secondary" type="button">次按钮 · 了解更多</button>
+          <button class="btn btn-ghost" type="button">幽灵按钮 · 稍后再说</button>
+          <button class="btn btn-primary" type="button" disabled>禁用 · 名额已满</button>
+        </div>
+        <div class="control-col">
+          <h3>开关</h3>
+          <div class="switch-row">
+            <input type="checkbox" id="sw21" class="switch" checked>
+            <label for="sw21">接收限时优惠提醒</label>
+          </div>
+        </div>
+        <div class="control-col">
+          <h3>徽章</h3>
+          <span class="badge badge-urgent">限时 -20%</span>
+          <span class="badge badge-trust">官方认证</span>
+          <span class="badge badge-ok">已验证 · 安全支付</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="form">
+    <div class="container">
+      <h2>留下信息，立即开始</h2>
+      <p class="sec-sub">3 个字段、30 秒完成——正是转化优化风格推荐的最小表单。</p>
+      <form data-demo action="#" method="post" style="max-width:var(--form-max-width)" novalidate>
+        <div class="field">
+          <label for="f21-name">您的称呼</label>
+          <input class="input" type="text" id="f21-name" name="name" placeholder="例如：李明" required>
+        </div>
+        <div class="field">
+          <label for="f21-mail">工作邮箱</label>
+          <input class="input" type="email" id="f21-mail" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="field">
+          <label for="f21-msg">想解决什么问题？</label>
+          <textarea id="f21-msg" name="message" placeholder="简单描述你的目标，例如：提升注册转化率"></textarea>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit"><span class="spinner" aria-hidden="true"></span>免费开始 14 天试用</button>
+        <p class="hint">提交即表示同意《服务条款》。我们承诺 30 天无理由退款。</p>
+        <p class="form-msg" role="status" aria-live="polite" hidden><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.4 2.4 4.6-5.4"/></svg>提交成功！顾问将在 1 个工作日内与你联系。</p>
+      </form>
+    </div>
+  </section>
+  <section class="palette-sec" id="palette">
+    <div class="container">
+      <h2>配色板</h2>
+      <p class="sec-sub">高对比主色负责行动，暖色制造紧迫，绿与红负责反馈。</p>
+      <div class="swatches">
+        <div class="swatch"><div class="c" style="background:#4F46E5"></div><p class="t"><b>行动靛蓝</b><code>#4F46E5</code></p></div>
+        <div class="swatch"><div class="c" style="background:#B91C1C"></div><p class="t"><b>紧迫深红</b><code>#B91C1C</code></p></div>
+        <div class="swatch"><div class="c" style="background:#22C55E"></div><p class="t"><b>成功绿</b><code>#22C55E</code></p></div>
+        <div class="swatch"><div class="c" style="background:#EF4444"></div><p class="t"><b>错误红</b><code>#EF4444</code></p></div>
+        <div class="swatch"><div class="c" style="background:#0F172A"></div><p class="t"><b>墨石黑</b><code>#0F172A</code></p></div>
+        <div class="swatch"><div class="c" style="background:#F8FAFC;border-bottom:1px solid #E2E8F0"></div><p class="t"><b>云雾白</b><code>#F8FAFC</code></p></div>
+      </div>
+    </div>
+  </section>
+  <section id="type">
+    <div class="container">
+      <h2>字体级阶</h2>
+      <p class="sec-sub">Manrope 负责冲击力，Inter 负责可读性。</p>
+      <div class="type-scale">
+        <div class="type-row"><p class="type-meta">显示级 · Manrope ExtraBold 800 · 40–54px</p><p class="t-display">转化，是设计出来的</p></div>
+        <div class="type-row"><p class="type-meta">标题 · Manrope Bold 700 · 28px</p><p class="t-h">让主 CTA 成为页面唯一的主角</p></div>
+        <div class="type-row"><p class="type-meta">正文 · Inter Regular 400 · 17px</p><p class="t-body">把表单放进首屏，把信任徽章放在按钮旁边，把倒计时放在视线尽头——每个像素都在为提交服务。</p></div>
+        <div class="type-row" style="border-bottom:0;padding-bottom:0"><p class="type-meta">标签 · Inter Bold 700 · 13px · 加宽字距</p><p class="t-label">限时优惠 · 立即领取 · 名额有限</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="container foot">
+    <a class="brand brand-light" href="#top"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v5.5l-4 2.5v-8z"/></svg>转化优化</a>
+    <nav class="foot-links" aria-label="页脚链接">
+      <a href="#features">功能亮点</a><a href="#form">立即开始</a><a href="#palette">配色板</a><a href="#type">字体级阶</a>
+    </nav>
+  </div>
+  <div class="container">
+    <p class="copyright">© 2026 转化优化 Conversion-Optimized · 风格演示页 · 仅供设计学习参考</p>
+    <p class="gen">由 UI/UX Pro Max 风格库 · 编号 21 生成</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var cd=document.getElementById('countdown');
+  if(cd){
+    var end=Date.now()+48*3600*1000;
+    var pad=function(n){return (n<10?'0':'')+n};
+    var tick=function(){
+      var s=Math.max(0,Math.round((end-Date.now())/1000));
+      cd.textContent=pad(Math.floor(s/3600))+':'+pad(Math.floor(s%3600/60))+':'+pad(s%60);
+    };
+    tick();setInterval(tick,1000);
+  }
+  document.querySelectorAll('form[data-demo]').forEach(function(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var b=form.querySelector('button[type=submit]'),m=form.querySelector('.form-msg');
+      if(!b||b.classList.contains('loading'))return;
+      b.classList.add('loading');b.setAttribute('aria-busy','true');
+      setTimeout(function(){
+        b.classList.remove('loading');b.removeAttribute('aria-busy');
+        if(m)m.hidden=false;
+        form.reset();
+      },900);
+    });
+  });
+})();
+</script>
+</body>
+</html>

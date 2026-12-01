@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>56 电子墨水/纸感 · 风格演示</title>
+<meta name="description" content="电子墨水/纸感风格演示：米白纸底、高对比墨字、颗粒纹理与零动效的安静阅读界面。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper-bg:#FDFBF7;
+  --paper-deep:#F5F5F5;
+  --ink-color:#1A1A1A;
+  --pencil-grey:#4A4A4A;
+  --border-color:#E0E0E0;
+  --highlight:#FFFF00;          /* 荧光笔黄，唯一亮色 */
+  --font-reading:'Noto Serif SC',Georgia,'Songti SC',serif;
+  --transition:none;            /* 电子墨水：无过渡、无动画 */
+  --radius:3px;
+}
+*{margin:0;padding:0;box-sizing:border-box;transition:var(--transition)!important;animation:none!important}
+body{font-family:var(--font-reading);font-size:17px;line-height:1.8;color:var(--ink-color);background:var(--paper-bg);overflow-x:hidden}
+/* 纸张颗粒纹理（内联 SVG 噪点，无外部图片） */
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink-color);outline-offset:3px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+/* 翻页分隔符 */
+.page-turn{display:flex;align-items:center;gap:14px;color:var(--pencil-grey);font-size:13px;letter-spacing:.3em;margin:0 auto;max-width:920px;padding:26px 20px 0}
+.page-turn::before,.page-turn::after{content:"";flex:1;border-top:1px dashed var(--border-color)}
+/* ── 顶部导航 ── */
+header{background:var(--paper-bg);border-bottom:1px solid var(--ink-color)}
+.nav{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap;padding:8px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;text-decoration:none;margin-right:auto}
+.nav a.lnk{display:none;font-size:15px;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:1px}
+.nav a.lnk:hover{border-bottom-color:var(--ink-color)}
+@media(min-width:720px){.nav a.lnk{display:inline}}
+/* 按钮：铅字块，悬停即刻反色（如墨水刷新） */
+.btn{display:inline-block;font:600 15px/1 var(--font-reading);padding:12px 22px;border:1px solid var(--ink-color);border-radius:var(--radius);background:var(--ink-color);color:var(--paper-bg);cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--paper-bg);color:var(--ink-color)}
+.btn:active{background:var(--pencil-grey);color:var(--paper-bg)}
+.btn-secondary{background:var(--paper-bg);color:var(--ink-color)}
+.btn-secondary:hover{background:var(--ink-color);color:var(--paper-bg)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--ink-color);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.btn-ghost:hover{background:var(--highlight);text-decoration:none}
+.btn:disabled{background:var(--paper-deep);border-color:var(--border-color);color:#8a8a8a;cursor:not-allowed}
+/* ── 区块1 Hero ── */
+.hero{padding:64px 0 52px;border-bottom:1px solid var(--border-color)}
+.hero-grid{display:grid;gap:44px;align-items:center}
+@media(min-width:880px){.hero-grid{grid-template-columns:1.1fr .9fr}}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:.35em;color:var(--pencil-grey);border:1px solid var(--border-color);padding:6px 14px;border-radius:var(--radius);margin-bottom:22px}
+h1{font-weight:900;font-size:clamp(34px,6vw,56px);line-height:1.3;text-wrap:balance}
+h1 mark{background:var(--highlight);color:var(--ink-color);padding:0 .1em}
+.hero .lead{margin:20px 0 30px;max-width:520px;color:var(--pencil-grey)}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+/* 阅读器示意（纯 CSS） */
+.reader{border:1px solid var(--ink-color);border-radius:10px;background:var(--paper-bg);padding:22px 22px 16px;box-shadow:4px 4px 0 var(--paper-deep),4px 4px 0 1px var(--border-color)}
+.reader .r-title{font-weight:600;font-size:15px;border-bottom:1px solid var(--border-color);padding-bottom:10px;margin-bottom:14px;display:flex;justify-content:space-between;color:var(--pencil-grey)}
+.reader .line{height:9px;background:repeating-linear-gradient(90deg,var(--ink-color) 0 7px,transparent 7px 11px);opacity:.72;border-radius:1px;margin:11px 0}
+.reader .line.short{width:62%}
+.reader .line.hl{background:var(--highlight);opacity:1;height:13px;width:78%;position:relative}
+.reader .r-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border-color);margin-top:16px;padding-top:10px;font-size:12.5px;color:var(--pencil-grey);letter-spacing:.15em}
+.reader .prog{flex:1;height:4px;background:var(--paper-deep);margin:0 12px;border:1px solid var(--border-color)}
+.reader .prog i{display:block;height:100%;width:37%;background:var(--ink-color)}
+/* ── 区块2 信息条 ── */
+.info{padding:26px 0;border-bottom:1px solid var(--border-color)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:1px solid var(--border-color);background:var(--paper-bg);border-radius:var(--radius);padding:7px 14px;font-size:14px;color:var(--pencil-grey)}
+.chip b{color:var(--ink-color);font-weight:600}
+/* ── 通用小节 ── */
+section.pad{padding:56px 0}
+.kicker{font-size:13px;letter-spacing:.35em;color:var(--pencil-grey);margin-bottom:10px}
+h2{font-weight:900;font-size:clamp(26px,4vw,36px);line-height:1.4;margin-bottom:12px}
+.sub{color:var(--pencil-grey);max-width:620px;margin-bottom:36px}
+/* ── 区块3 特性卡片 ── */
+.cards{display:grid;gap:0;grid-template-columns:1fr;border:1px solid var(--border-color);border-radius:6px;overflow:hidden;background:var(--paper-bg)}
+@media(min-width:800px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{padding:30px 26px;border-bottom:1px solid var(--border-color)}
+.card:last-child{border-bottom:none}
+@media(min-width:800px){.card{border-bottom:none;border-right:1px solid var(--border-color)}.card:last-child{border-right:none}}
+.card:hover{background:var(--paper-deep)}
+.card .ic{width:46px;height:46px;border:1px solid var(--ink-color);border-radius:50%;display:grid;place-items:center;margin-bottom:16px}
+.card h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.card p{font-size:15.5px;color:var(--pencil-grey)}
+/* ── 区块4 控件 ── */
+.controls-demo{display:flex;flex-wrap:wrap;align-items:center;gap:20px;border:1px solid var(--border-color);border-radius:6px;padding:30px 24px;background:var(--paper-bg)}
+.toggle-field{display:flex;align-items:center;gap:12px}
+.toggle-input{position:absolute;opacity:0;width:50px;height:26px}
+.toggle{width:50px;height:26px;border:1px solid var(--ink-color);border-radius:999px;background:var(--paper-bg);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--paper-bg);border:1px solid var(--ink-color)}
+.toggle-input:checked+.toggle{background:var(--ink-color)}
+.toggle-input:checked+.toggle::after{left:26px;background:var(--paper-bg);border-color:var(--paper-bg)}
+.toggle-input:focus-visible+.toggle{outline:2px solid var(--ink-color);outline-offset:3px}
+.toggle-field label{margin:0;font-size:15.5px}
+.badge{display:inline-block;border:1px solid var(--ink-color);border-radius:var(--radius);padding:5px 12px;font-size:13px;letter-spacing:.1em}
+.badge.hl{background:var(--highlight);border-color:var(--ink-color)}
+/* ── 区块5 表单 ── */
+form{border:1px solid var(--border-color);border-radius:6px;background:var(--paper-bg);padding:34px 28px;display:grid;gap:22px;max-width:640px}
+label{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+input,textarea{width:100%;font:400 16.5px/1.7 var(--font-reading);color:var(--ink-color);background:var(--paper-bg);border:none;border-bottom:1px solid var(--pencil-grey);border-radius:0;padding:8px 2px;caret-color:var(--ink-color)}
+input::placeholder,textarea::placeholder{color:#9a9a9a}
+input:hover,textarea:hover{border-bottom-color:var(--ink-color)}
+input:focus-visible,textarea:focus-visible{outline:none;border-bottom:2px solid var(--ink-color);background:var(--paper-deep)}
+textarea{min-height:110px;resize:vertical}
+.form-hint{font-size:13.5px;color:var(--pencil-grey)}
+/* ── 区块6 配色板 ── */
+.swatches{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.swatches{grid-template-columns:repeat(5,1fr)}}
+.swatch{border:1px solid var(--border-color);border-radius:6px;overflow:hidden;background:var(--paper-bg)}
+.swatch .c{height:72px;border-bottom:1px solid var(--border-color)}
+.swatch figcaption{padding:10px 12px;font-size:13px;line-height:1.6}
+.swatch code{display:block;color:var(--pencil-grey);font-size:12px;font-family:Georgia,serif}
+/* ── 区块7 字体级阶 ── */
+.type-row{border-top:1px solid var(--border-color);padding:26px 4px;display:grid;gap:8px}
+.type-meta{font-size:13px;color:var(--pencil-grey);letter-spacing:.1em}
+.t-display{font-weight:900;font-size:clamp(32px,5vw,50px);line-height:1.35}
+.t-h{font-weight:600;font-size:27px;line-height:1.5}
+.t-body{font-size:17px;max-width:600px}
+.t-body::first-letter{font-size:2.6em;font-weight:900;float:left;line-height:1;padding:2px 8px 0 0}
+.t-label{font-size:13px;letter-spacing:.35em;color:var(--pencil-grey)}
+/* ── 页脚 ── */
+footer{border-top:1px solid var(--ink-color);background:var(--paper-deep);padding:44px 0 36px}
+.f-grid{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+footer a{font-size:14px;text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--ink-color)}
+.f-meta{margin-top:24px;border-top:1px dashed var(--border-color);padding-top:16px;font-size:13px;color:var(--pencil-grey);display:grid;gap:4px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media print{header,footer,.hero-cta,.controls-demo{display:none}body::before{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h7M9 11h7"/></svg>
+      纸上读报
+    </a>
+    <a class="lnk" href="#features">版面</a>
+    <a class="lnk" href="#controls">控件</a>
+    <a class="lnk" href="#form">订报</a>
+    <a class="btn" href="#form">订一份晨报</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 区块1 Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">第 2026 期 · 晨间版</span>
+        <h1>把屏幕调成<br><mark>纸的温度</mark></h1>
+        <p class="lead">米白纸底、颗粒噪点、高对比墨字——没有一毫秒的动画，只有翻页般干脆的切换。适合久读，不适合喧哗。</p>
+        <div class="hero-cta">
+          <a class="btn" href="#features">开始阅读</a>
+          <a class="btn btn-secondary" href="#palette">查看墨色</a>
+        </div>
+      </div>
+      <div class="reader" role="img" aria-label="电子墨水阅读器示意：一页带荧光笔标注的文章，阅读进度 37%">
+        <div class="r-title" aria-hidden="true"><span>慢读周刊 · 第三章</span><span>E-INK</span></div>
+        <div aria-hidden="true">
+          <div class="line"></div><div class="line"></div><div class="line short"></div>
+          <div class="line hl"></div>
+          <div class="line"></div><div class="line"></div><div class="line short"></div>
+        </div>
+        <div class="r-foot" aria-hidden="true"><span>P.37</span><span class="prog"><i></i></span><span>37%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块2 风格信息条 -->
+  <section class="info">
+    <h2 class="sr-only">风格信息</h2>
+    <div class="wrap chips">
+      <span class="chip"><b>类别</b>：通用风格</span>
+      <span class="chip"><b>年代</b>：2020s 数字健康</span>
+      <span class="chip"><b>复杂度</b>：低</span>
+      <span class="chip"><b>最适合</b>：阅读应用 · 数字报刊 · 极简日志 · 专注写作</span>
+    </div>
+  </section>
+
+  <p class="page-turn" aria-hidden="true">· 第 2 页 ·</p>
+
+  <!-- 区块3 特性卡片 -->
+  <section class="pad" id="features">
+    <div class="wrap">
+      <p class="kicker">版面三原则</p>
+      <h2>安静，是一种设计</h2>
+      <p class="sub">电子墨水的视觉指纹：纸色、墨色、颗粒，以及「刷新式」的瞬间状态切换。</p>
+      <div class="cards">
+        <article class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+          <h3>纸底墨字</h3>
+          <p>#FDFBF7 的米白配 #1A1A1A 的浓墨，对比度直达 AAA，长文久读不刺眼。</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="1"/><circle cx="14" cy="5" r="1"/><circle cx="19" cy="9" r="1"/><circle cx="5" cy="14" r="1"/><circle cx="11" cy="12" r="1"/><circle cx="17" cy="16" r="1"/><circle cx="8" cy="19" r="1"/><circle cx="14" cy="20" r="1"/></svg></div>
+          <h3>颗粒纹理</h3>
+          <p>一层 SVG 噪点铺满页面，屏幕便有了纸张的肌理与哑光的质感。</p>
+        </article>
+        <article class="card">
+          <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 8V5h14v3"/><path d="M9 21h6"/></svg></div>
+          <h3>零动效</h3>
+          <p>transition: none——悬停即反色、翻页即换面，像墨水粒子一次到位的翻转。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <p class="page-turn" aria-hidden="true">· 第 3 页 ·</p>
+
+  <!-- 区块4 按钮与控件 -->
+  <section class="pad" id="controls" style="padding-top:44px">
+    <div class="wrap">
+      <p class="kicker">铅字工具箱</p>
+      <h2>按钮与控件</h2>
+      <p class="sub">按钮像铅字：按下就是按下，没有渐隐渐现。唯一的颜色是一支荧光笔。</p>
+      <div class="controls-demo">
+        <button class="btn" type="button">主按钮 · 付印</button>
+        <button class="btn btn-secondary" type="button">次按钮 · 校样</button>
+        <button class="btn btn-ghost" type="button">幽灵按钮 · 批注</button>
+        <button class="btn" type="button" disabled>禁用 · 停印</button>
+        <div class="toggle-field">
+          <input class="toggle-input" type="checkbox" id="serif" checked>
+          <span class="toggle" aria-hidden="true"></span>
+          <label for="serif">衬线阅读模式</label>
+        </div>
+        <span class="badge">墨量 87%</span>
+        <span class="badge hl">重点标注</span>
+      </div>
+    </div>
+  </section>
+
+  <p class="page-turn" aria-hidden="true">· 第 4 页 ·</p>
+
+  <!-- 区块5 表单 -->
+  <section class="pad" id="form" style="padding-top:44px">
+    <div class="wrap">
+      <p class="kicker">读者来函</p>
+      <h2>订一份安静的晨报</h2>
+      <p class="sub">填好这张单子，报童每周一清晨把电子墨水版投进你的邮箱。</p>
+      <form action="#" method="post">
+        <div>
+          <label for="name">订户姓名</label>
+          <input id="name" name="name" type="text" placeholder="例如：沈从文" autocomplete="name">
+        </div>
+        <div>
+          <label for="email">投递邮箱</label>
+          <input id="email" name="email" type="email" placeholder="reader@paper.press" autocomplete="email">
+        </div>
+        <div>
+          <label for="note">想读的栏目</label>
+          <textarea id="note" name="note" placeholder="随笔、书评、城市观察……写下你想在晨报里读到的内容。"></textarea>
+        </div>
+        <p class="form-hint">我们不发促销邮件，正如报纸不会在半夜响铃。</p>
+        <div><button class="btn" type="submit">寄出回执</button></div>
+      </form>
+    </div>
+  </section>
+
+  <p class="page-turn" aria-hidden="true">· 第 5 页 ·</p>
+
+  <!-- 区块6 配色板 -->
+  <section class="pad" id="palette" style="padding-top:44px">
+    <div class="wrap">
+      <p class="kicker">墨与纸</p>
+      <h2>配色板</h2>
+      <p class="sub">全页几乎无彩色，荧光黄只用于标注重点。</p>
+      <div class="swatches">
+        <figure class="swatch"><div class="c" style="background:#FDFBF7"></div><figcaption>米白纸<code>#FDFBF7</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#F5F5F5"></div><figcaption>纸灰面<code>#F5F5F5</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#1A1A1A"></div><figcaption>浓墨黑<code>#1A1A1A</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#4A4A4A"></div><figcaption>铅笔灰<code>#4A4A4A</code></figcaption></figure>
+        <figure class="swatch"><div class="c" style="background:#FFFF00"></div><figcaption>荧光笔黄<code>#FFFF00</code></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 区块7 字体级阶 -->
+  <section class="pad" style="padding-top:44px">
+    <div class="wrap">
+      <p class="kicker">铅字字阶</p>
+      <h2>字体级阶</h2>
+      <div class="type-row"><span class="type-meta">显示级 · Noto Serif SC Black 900 · 50px</span><p class="t-display">晨光与油墨</p></div>
+      <div class="type-row"><span class="type-meta">标题 · Noto Serif SC SemiBold 600 · 27px</span><p class="t-h">第三章：纸张的呼吸</p></div>
+      <div class="type-row"><span class="type-meta">正文 · Noto Serif SC / Georgia · 17px / 1.8 · 首字下沉</span><p class="t-body">读一页纸的时间，页面不会闪烁、不会弹窗、不会催促你去别处。衬线字稳稳落在米白底上，行距宽绰，像老编辑排出来的版。</p></div>
+      <div class="type-row"><span class="type-meta">标签 · Noto Serif SC · 13px · 字距 0.35em</span><p class="t-label">慢读 · 第 2026 期</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <a class="brand" href="#top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/><path d="M9 7.5h7M9 11h7"/></svg>
+        纸上读报
+      </a>
+      <nav aria-label="页脚导航">
+        <a href="#features">版面</a>
+        <a href="#controls">控件</a>
+        <a href="#form">订报</a>
+        <a href="#top">回到头版</a>
+      </nav>
+    </div>
+    <div class="f-meta">
+      <span>© 2026 E-Ink / Paper Demo · 本页可直接付印</span>
+      <span>由 UI/UX Pro Max 风格库 · 编号 56 生成</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
